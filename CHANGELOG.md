@@ -2,6 +2,10 @@
 
 本文件记录本仓库归档的阶段版本。版本号沿用原工作区的里程碑命名（M7.x），不表示上游 fechan/SIGILS 的版本号。日期均为 2026 年，时区为 Asia/Shanghai。
 
+## 文档修订 — 2026-12-18
+
+- 修正来源说明：SIGILS v4.3 的 CC Lua 控制器由本项目作者在 fechan/SIGILS 源码基础上逐代迭代修改与优化形成，并非取自其他第三方来源；同步更新 [README.md](README.md) 与 [NOTICE.md](NOTICE.md)。
+
 ## [M7.6 R1 / R2] — 2026-12-17
 
 ### 新增

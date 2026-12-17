@@ -1,10 +1,10 @@
 # SIGILS 开发工作区（SIGILS Development Workspace）
 
-本仓库是基于 [fechan/SIGILS](https://github.com/fechan/SIGILS) 的独立二次开发工作区归档，收录 **M7.3-Lab 至 M7.6-R2** 四个阶段版本：阶段文档、Web 编辑器与中继源码、CC Lua 源码、部署包、真机验收记录和截图。
+本仓库是基于 [fechan/SIGILS](https://github.com/fechan/SIGILS) 的二次开发工作区归档，收录 **M7.3-Lab 至 M7.6-R2** 四个阶段版本：阶段文档、Web 编辑器与中继源码、CC Lua 源码、部署包、真机验收记录和截图。
 
 上游 SIGILS（Shack Industries Graphical Item Logistics Software）是运行在 Minecraft ComputerCraft（CC:Tweaked）上的工厂物流管理程序：在浏览器中配置虚拟的物品、液体和包裹管道，由游戏内 CC 控制器执行物流。本工作区在 M7 阶段开发了虚拟工厂 Lab、整机拖拆、管道运输控制、HBF 打包机支持、V2 存档与分片、只读物流监控等内容。
 
-> **来源声明**：本项目参考并基于 fechan/SIGILS 开发，与上游作者及项目无官方关联，也未获其背书。详见 [NOTICE.md](NOTICE.md)。
+> **来源声明**：本项目基于 [fechan/SIGILS](https://github.com/fechan/SIGILS) 开发。SIGILS v4.3 的 ComputerCraft Lua 控制器由本项目作者在 fechan/SIGILS 源码的基础上逐代迭代修改与优化而成，并非从其他第三方获得；Web 编辑器与中继为本项目自行开发。本项目与上游作者及项目无官方关联，也未获其背书。详见 [NOTICE.md](NOTICE.md)。
 > **许可证**：整体按 GNU GPL v3.0（GPL-3.0）发布，全文见 [LICENSE](LICENSE)。
 > **当前进度**：M8 系列正在开发中，未纳入本仓库。
 
