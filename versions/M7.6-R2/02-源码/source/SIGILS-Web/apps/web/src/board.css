@@ -1,0 +1,24 @@
+.canvas-app .react-flow { background:#050505; }
+.board-surface { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.board-outline { stroke:#666; stroke-width:1.5; }
+.board-outline.near-limit { stroke:#e1e16e; stroke-width:2; stroke-dasharray:8 5; }
+.canvas-app .react-flow__minimap.board-map { width:148px; padding:6px; background:#1a1a1a; }
+.board-map svg { display:block; width:100%; aspect-ratio:1; touch-action:none; cursor:crosshair; }
+.board-map .map-window { cursor:grab; }
+.board-map div { display:flex; justify-content:space-between; font-size:11px; line-height:18px; padding-top:3px; color:#bcbcbc; }
+.board-map b { color:var(--signal); }
+.board-map div { flex-wrap:wrap; gap:0 3px; font-variant-numeric:tabular-nums; }
+.canvas-app .react-flow__controls-button { color:#ddd; }
+.canvas-app .react-flow__controls-button:enabled:hover { color:#111; }
+@media(min-width:930px) {
+  .canvas-app .float-col { max-height:calc(var(--available) - 192px - var(--gap)); }
+}
+@media(max-width:929px) {
+  .canvas-app .react-flow__minimap.board-map { width:118px; }
+  .canvas-app .react-flow__controls-button { padding:5px; }
+}
+.machine-node .machine-fold { font: 11px/17px var(--mono); color:var(--signal); border:1px solid #747442; padding:0 6px; background:#29291a; position:absolute; right:8px; top:4px; }
+.machine-node .machine-fold:hover { color:#111; background:var(--signal); }
+.machine-node:has(.machine-fold) .machine-title { padding-right:67px; }
+.machine-node.is-missing:has(.machine-fold) .node-missing { top:25px; }
+

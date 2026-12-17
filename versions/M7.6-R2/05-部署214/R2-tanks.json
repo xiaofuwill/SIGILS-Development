@@ -1,0 +1,89 @@
+{
+  "basin_170:fluids": {
+    "items": {},
+    "total": 0,
+    "fluid": true,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_61:fluids": {
+    "items": [
+      {
+        "name": "minecraft:lava",
+        "count": 8000
+      }
+    ],
+    "total": 8000,
+    "fluid": true,
+    "capacity": 8000,
+    "state": "ok",
+    "other": 0
+  },
+  "basin_171:fluids": {
+    "items": {},
+    "total": 0,
+    "fluid": true,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_59:fluids": {
+    "items": [
+      {
+        "name": "minecraft:water",
+        "count": 16000
+      }
+    ],
+    "total": 16000,
+    "fluid": true,
+    "capacity": 16000,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_62:fluids": {
+    "items": [
+      {
+        "name": "minecraft:water",
+        "count": 8000
+      }
+    ],
+    "total": 8000,
+    "fluid": true,
+    "capacity": 8000,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_60:fluids": {
+    "items": [
+      {
+        "name": "minecraft:lava",
+        "count": 8000
+      }
+    ],
+    "total": 8000,
+    "fluid": true,
+    "capacity": 8000,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_57:fluids": {
+    "items": [
+      {
+        "name": "minecraft:lava",
+        "count": 16000
+      }
+    ],
+    "total": 16000,
+    "fluid": true,
+    "capacity": 16000,
+    "state": "ok",
+    "other": 0
+  },
+  "fluidTank_58:fluids": {
+    "items": {},
+    "total": 0,
+    "fluid": true,
+    "capacity": 40000,
+    "state": "ok",
+    "other": 0
+  }
+}

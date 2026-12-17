@@ -1,0 +1,31 @@
+{
+  "state": {
+    "id": 214,
+    "instance": "165f020a-49db-4611-b04c-6fc52f6f3ac1",
+    "label": null,
+    "family": "advanced",
+    "on": true,
+    "dimension": "minecraft:overworld",
+    "pos": [
+      226,
+      -60,
+      -325
+    ],
+    "attached": false
+  },
+  "match": {
+    "factory-v2.json": true,
+    "factory-v2.json.bak": true
+  },
+  "screen": [
+    "CraftOS 1.9",
+    "You can use \"wget\" to download a file from the",
+    "internet.",
+    "Welcome to SIGILS M7.5 V2! Press Q to stop all",
+    "pipes and quit.",
+    "[SIGILS] factory-v2.json backup refreshed:",
+    "factory-v2.json.bak",
+    "Press E to create a factory editing session."
+  ],
+  "release": true
+}

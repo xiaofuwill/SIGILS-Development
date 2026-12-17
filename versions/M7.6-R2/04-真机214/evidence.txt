@@ -1,0 +1,4 @@
+{"inventory":{"create:item_vault":64000},"total":0,"read74":0,"calls":0}
+{"inventory":{"create:item_vault":64000},"total":1024,"last":16,"calls":64,"elapsed":14401,"read74":13,"snapshot":{"state":"disabled","total":1024,"ageMs":887,"recent60":1024,"recent5":288,"last":16,"unit":"item"}}
+{"inventory":{"create:item_vault":64000},"total":1024,"elapsed":14401,"read74":13,"remaining":0,"calls":64,"ok":true,"last":16,"snapshot":{"state":"disabled","total":1024,"ageMs":887,"recent60":1024,"recent5":288,"last":16,"unit":"item"}}
+{"inventory":{"create:item_vault":64000},"total":1024,"elapsed":14401,"read74":13,"remaining":0,"last":16,"calls":64,"finished":true,"ok":true,"error":"nil","snapshot":{"state":"disabled","total":1024,"ageMs":887,"recent60":1024,"recent5":288,"last":16,"unit":"item"}}
