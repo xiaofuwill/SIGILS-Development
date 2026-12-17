@@ -1,0 +1,2 @@
+# Store every file byte-for-byte: original manifests and checksums depend on exact bytes (including CRLF).
+* -text

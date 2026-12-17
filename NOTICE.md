@@ -1,0 +1,33 @@
+# NOTICE — 来源、修改与许可说明
+
+## 1. 上游项目
+
+- 项目：**SIGILS — Shack Industries Graphical Item Logistics Software**
+- 仓库：<https://github.com/fechan/SIGILS>
+- 作者/版权：fechan 及 SIGILS 贡献者
+- 许可证：GNU General Public License v3.0（GPL-3.0）；上游仓库根目录的 LICENSE 为 GPLv3 全文。
+
+本仓库是上述项目的衍生开发工作区，**不是上游官方仓库，未获上游作者认可或背书**。上游名称仅用于说明来源与兼容性。
+
+## 2. 本项目的来源与修改
+
+- 上游 SIGILS v4.3 的 ComputerCraft Lua 控制器（`CC-v4.3`）以及公开的服务端/协议契约是本项目的开发基础。各版本 `02-源码/source/CC-v4.3` 的 Lua 代码、安装与打包脚本来自上游 v4.3，并在此后被修改。
+- Web 编辑器（TypeScript/Vite，`SIGILS-Web`）、WebSocket 中继、Lab 虚拟工厂、测试与本项目文档为独立实现；未复制上游 Web 客户端实现。协议与兼容性契约参考了上游公开服务端接口（见源码中的 `docs/PROTOCOL-BASELINE.md`）。
+- 修改自 2026-12 起，覆盖 M7.3-Lab 至 M7.6-R2 四个阶段，详见 [CHANGELOG.md](CHANGELOG.md) 与各版本目录。
+- 各版本的部署包与源码包一同归档；对应的完整源码随本仓库提供（`02-源码/` 与 source ZIP）。
+- 本项目新增与修改部分的版权归本仓库维护者（GitHub: xiaofuwill）及贡献者所有；上游部分版权归其原作者所有。两部分均按 GPL-3.0 授权。
+
+## 3. 许可证与再分发
+
+- 本仓库统一按 **GPL-3.0** 分发，许可证全文见 [LICENSE](LICENSE)。你可以按 GPL-3.0 使用、修改和再分发，但须保留许可证与来源声明、标明修改，并按 GPL-3.0 提供对应源码。
+- 上游仓库当前的许可证标识为 GPL-3.0，根目录 LICENSE 为 GPLv3 全文。上游仓库内的 `SIGILS-Web/README.md` 有一则历史说明：上游仓库根目录标识为 GPL-3.0-or-later，而其 client 包声明 MIT；该说明同时指出项目的兼容性契约是独立定义的，未复制上游 UI 实现。本仓库的 Web 编辑器与中继为独立实现，未复制上游客户端文件，整体仍按 GPL-3.0 分发。若未来引入上游客户端文件或其他文件，请先核对该具体文件的许可。
+- 本仓库按“现状”提供，不提供任何明示或暗示的担保，详见 LICENSE。
+
+## 4. 第三方组件
+
+- 各 `02-源码` 的开发依赖列在 `package-lock.json` 中，未随仓库复制 `node_modules`。`01-部署` 中包含必要的第三方运行时文件（例如 `runtime/node_modules/ws`，MIT 许可，其 LICENSE 文件随包保留），并在 `01-部署/licenses/` 下保留了对应的第三方许可文本。
+- 部署包中依赖的 Minecraft、CC:Tweaked 及相关模组属于第三方项目，未包含在本仓库中。
+
+## 5. 无关联声明
+
+本仓库及其维护者与 fechan、Shack Industries 或上游 SIGILS 项目不存在隶属、合作、赞助或背书关系。任何对上游名称的使用仅为说明来源。

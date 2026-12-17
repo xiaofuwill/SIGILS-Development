@@ -1,0 +1,75 @@
+# SIGILS 开发工作区（SIGILS Development Workspace）
+
+本仓库是基于 [fechan/SIGILS](https://github.com/fechan/SIGILS) 的独立二次开发工作区归档，收录 **M7.3-Lab 至 M7.6-R2** 四个阶段版本：阶段文档、Web 编辑器与中继源码、CC Lua 源码、部署包、真机验收记录和截图。
+
+上游 SIGILS（Shack Industries Graphical Item Logistics Software）是运行在 Minecraft ComputerCraft（CC:Tweaked）上的工厂物流管理程序：在浏览器中配置虚拟的物品、液体和包裹管道，由游戏内 CC 控制器执行物流。本工作区在 M7 阶段开发了虚拟工厂 Lab、整机拖拆、管道运输控制、HBF 打包机支持、V2 存档与分片、只读物流监控等内容。
+
+> **来源声明**：本项目参考并基于 fechan/SIGILS 开发，与上游作者及项目无官方关联，也未获其背书。详见 [NOTICE.md](NOTICE.md)。
+> **许可证**：整体按 GNU GPL v3.0（GPL-3.0）发布，全文见 [LICENSE](LICENSE)。
+> **当前进度**：M8 系列正在开发中，未纳入本仓库。
+
+## 版本总览
+
+| 版本 | Tag / Release | 日期 | 状态 | 主要内容 |
+|---|---|---|---|---|
+| [M7.3-Lab](versions/M7.3-Lab/README.md) | `v7.3-lab-r3` | 2026-12-15～16 | 阶段归档；非生产签核，未部署真实游戏或公网 | 虚拟工厂 Lab、画布导航与拖拆、过滤规则 r3；Web 356/359 项测试、Lua 11 文件 |
+| [M7.4-R5](versions/M7.4-R5/README.md) | `v7.4-r5` | 2026-12-16 | 封版可试用；213 部分真机通过；存在未修复的 P0 大回执问题 | 管道启用/优先级/单次上限、HBF 打包机、整机拖出与布局；213 打包机实收 768 块圆石；Web 28 文件 386 项 |
+| [M7.5-R1](versions/M7.5-R1/README.md) | `v7.5-r1` | 2026-12-17 | 隔离试用；214 三保险库专项通过；非 213 签核 | V2 存档/快照/分片、UTF-8 紧凑编码、可选区间模式；64,620 格合并回执 515 B；Web 404 项 |
+| [M7.6-R2](versions/M7.6-R2/README.md) | `v7.6-r2` | 2026-12-17 | 214 最新真机部署；M7.6 封版 | 只读物流监控（库存摘要、管道统计）；Web 414 项、Lua 22 文件 |
+
+| ![M7.6 R2 物流监控](versions/M7.6-R2/04-真机214/monitor.png) | ![M7.4 R5 管道卡片](versions/M7.4-R5/R5-pipes.png) |
+|---|---|
+| M7.6 R2 · 214 真机运输过程（截图累计 80 件） | M7.4 R5 · 浏览器模拟数据的管道卡片对照 |
+
+截图均来自各版本原始验收记录。图示效果不代表所有运输模式均已验证；更多截图见各版本目录。
+
+## 仓库结构
+
+```
+.
+├── README.md  CHANGELOG.md  LICENSE  NOTICE.md
+├── docs/
+│   ├── WORKSPACE-STRUCTURE.md   原工作区结构与本仓库的映射、取舍
+│   ├── VERSIONS.md              版本、修订、tag 与兼容性
+│   └── LIMITATIONS.md           已知限制与风险
+└── versions/
+    ├── M7.3-Lab/
+    ├── M7.4-R5/
+    ├── M7.5-R1/
+    └── M7.6-R2/
+        ├── README.md              版本导读
+        ├── 阶段文档 / 验收记录 / 截图
+        ├── 01-部署/               按原始 MANIFEST 校验的部署文件
+        ├── 02-源码/               按原始 MANIFEST 校验的源码文件
+        ├── *.zip                  原始 deploy/source 包（含历史修订）
+        └── SHA256SUMS.txt         原阶段校验清单
+```
+
+## 版本区分与使用
+
+- 每个版本是独立的阶段快照。**不要混用 Web、中继和 CC 程序**；M7.4 相对 M7.3-Lab 需要成套升级，M7.5 起使用 V2 存档与分片协议，不能与旧工厂或旧程序混用。
+- **M7.6 R2** 是 214 的最新真机部署，也是 M7.6 的封版；**M7.4 R5** 是 213 的试用基线，存在未修复的大回执 P0；**M7.3-Lab** 仅为阶段归档，未部署真实游戏或公网。
+- 每个阶段的历史修订（如 r1–r4）以原始 ZIP 保存在对应版本目录中；GitHub Release 附件取该版本的最新修订。
+- 所有版本均为开发/试验阶段产物，不是正式生产版，按 GPL-3.0“现状”提供、不附担保。升级或试机前请先备份，并阅读对应版本 README 与原始验收文档。详见 [docs/VERSIONS.md](docs/VERSIONS.md) 和 [docs/LIMITATIONS.md](docs/LIMITATIONS.md)。
+
+## 快速开始（以 M7.6 R2 为例）
+
+1. 下载 [M7.6 R2 部署包](versions/M7.6-R2/sigils-M7.6-deploy-20261217-r2.zip)，或直接使用 [01-部署](versions/M7.6-R2/01-部署/README.md) 目录。
+2. 在 Windows 解压整个包并保持目录关系；按 [01-部署/README.md](versions/M7.6-R2/01-部署/README.md) 准备环境。
+3. 仅试虚拟工厂：安装 Node.js（验证用 24.16）、Python（验证用 3.13）和 lupa.lua54（验证用 2.8），双击 `Start-Lab.cmd`，打开 http://127.0.0.1:8209/（控制器 3209，会话 LABX）。
+4. 独立站点与 CC：`Start-Relay.cmd` 默认在 127.0.0.1:3076 启动中继，其余按部署 README；V2 网页、中继、CC 必须同版，且不要与原电脑或原程序目录混用。
+
+其他版本的端口、启动脚本和试用步骤各不相同，请以各版本 `01-部署/README.md` 及版本 README 为准。
+
+## 原始记录与省略说明
+
+- 各版本 `01-部署`、`02-源码` 的文件按原工作区 `MANIFEST.sha256` 白名单复制；复制时逐文件比对 SHA-256，共 1,593 个清单条目全部一致（各版本计数见 [docs/WORKSPACE-STRUCTURE.md](docs/WORKSPACE-STRUCTURE.md)）。
+- 未发布的内容包括：`_work` 与真机原始 JSON/JSONL/现场脚本（M7.6 R2 仅保留验收报告直接引用的少量证据文件）、个人布局快照、开发依赖与构建缓存（部署包原有的 `runtime/node_modules/ws` 除外）、内部开发工具/经验文档、旧版本归档目录、独立项目以及开发中的 M8 系列。
+- 因此，部分阶段文档中指向原始取证数据、内部资料或 M8 页面的相对链接无法在本仓库解析；这是有意取舍，详见 [docs/WORKSPACE-STRUCTURE.md](docs/WORKSPACE-STRUCTURE.md)。为适配归档目录，M7.6 R1 报告中的 `stock.png` 图片链接改到了同目录的 `04-真机214/stock.png`，其余阶段文档按原文件复制。
+- 验收文档包含单人试验世界的坐标、电脑/实例标识和测试存档数值，不含账号密码或令牌；源码包内部分历史文档带有作者早期开发机路径。公开转载前可按需自行评估脱敏。
+
+## 许可证与致谢
+
+- 本仓库整体按 **GNU GPL v3.0（GPL-3.0）** 发布，见 [LICENSE](LICENSE)。上游项目为 [fechan/SIGILS](https://github.com/fechan/SIGILS)（GPL-3.0）；来源、修改与第三方组件说明见 [NOTICE.md](NOTICE.md)。
+- 再分发时请保留 LICENSE、NOTICE 与来源声明，标明修改，并按 GPL-3.0 提供对应源码。
+- 感谢 fechan 及上游 SIGILS 贡献者、CC:Tweaked 与相关模组社区。

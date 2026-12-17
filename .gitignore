@@ -1,0 +1,17 @@
+# Local dependencies and build outputs (not part of the recorded release trees;
+# files required by an original MANIFEST are force-added when committed)
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Local environment files (.env.local files listed in original manifests are force-added)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
