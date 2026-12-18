@@ -14,7 +14,7 @@
 - **SIGILS v4.3 的 ComputerCraft Lua 控制器（目录名 `CC-v4.3`，源码目录 `SIGILS-v4.3-source`）是本项目作者（GitHub: xiaofuwill）在 [fechan/SIGILS](https://github.com/fechan/SIGILS) 源码的基础上逐代迭代修改与优化而成，并非从其他第三方获得。** 各版本 `02-源码/source/CC-v4.3` 的 Lua 代码、安装与打包脚本均属这一持续迭代的成果；相对于上游源码的修改与新增见 [CHANGELOG.md](CHANGELOG.md)、各版本交付/验收文档及源码中的说明。SIGILS v4.3 是上游源码的修改版本，继续按 GPL-3.0 授权。
 - Web 编辑器（TypeScript/Vite，`SIGILS-Web`）、WebSocket 中继、Lab 虚拟工厂、测试与本项目文档为本项目自行开发；未复制上游 Web 客户端实现。协议与兼容性契约参考了 fechan/SIGILS 公开的服务端接口及上游服务端实现（见源码中的 `docs/PROTOCOL-BASELINE.md`）。
 - 开发方式：本项目的开发、迭代与文档整理基本借助 AI 辅助完成。
-- 修改自 2026-12 起，覆盖 M7.3-Lab 至 M7.6-R2 四个阶段，详见 [CHANGELOG.md](CHANGELOG.md) 与各版本目录。
+- 修改自 2026-12 起，覆盖 M7.3-Lab 至 M8.0-R1 五个阶段，详见 [CHANGELOG.md](CHANGELOG.md) 与各版本目录。
 - 各版本的部署包与源码包一同归档；对应的完整源码随本仓库提供（`02-源码/` 与 source ZIP）。
 - 本项目新增与修改部分的版权归本仓库维护者（GitHub: xiaofuwill）及贡献者所有；上游部分版权归其原作者所有。两部分均按 GPL-3.0 授权。
 

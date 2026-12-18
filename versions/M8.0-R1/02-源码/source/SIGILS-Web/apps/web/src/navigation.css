@@ -1,0 +1,22 @@
+.canvas-app .react-flow__panel.tools { margin-top:12px; z-index: 12; width: clamp(260px, 28vw, 440px); }
+.finder, .operation-note, .find-hits { font: 12px/1.5 Consolas, 'Microsoft YaHei', monospace; color:#ddd; background:#151515; border:1px solid #555; }
+.find-line { display:flex; gap:9px; align-items:center; padding:5px 10px; }
+.find-line b { font-size:18px; color:#dede6c; }
+.find-line input { min-width:0; flex:1; background:transparent; border:0; outline:none; color:white; font:inherit; }
+.finder:focus-within { border-color:#dede6c; }
+.finder kbd { border:1px solid #626262; padding:0 6px; color:#ccc; }
+.find-hits { position:absolute; width:100%; max-height:45vh; overflow:auto; padding:5px; }
+.find-hits small { display:block; color:#aaa; padding:3px 6px; font-size:11px; }
+.find-hits button, .link-row { display:block; width:100%; padding:6px; background:#1a1a1a; color:#eee; border:0; text-align:left; cursor:pointer; font:inherit; overflow-wrap:anywhere; }
+.find-hits button span { color:#dede6c; }
+.find-hits button.current, .find-hits button:hover, .link-row:hover { background:#393923; color:#ffffa2; }
+.operation-note { padding:8px 12px; border-left:3px solid #dede6c; overflow-wrap:anywhere; pointer-events:none; }
+.operation-note.issue { border-color:#e2534b; color:#ffb3ac; }
+.relations { margin:9px 0; font-size:11px; border-top:1px solid #444; padding-top:6px; overflow-wrap:anywhere; }
+.relations .link-row { font-size:11px; margin:3px 0; color:#9ed4e7; }
+.manual-review { position:fixed; bottom:55px; left:50%; transform:translateX(-50%); padding:10px; background:#241b11; color:#ffd7aa; font-size:12px; z-index:20; }
+.manual-review button { margin-left:10px; padding:5px; cursor:pointer; }
+.canvas-app .lab-label { color:#dede6c; letter-spacing:1px; }
+.canvas-app .slot-origin { position:absolute; left:1px; top:0; font-size:8px; line-height:1; opacity:.9; }
+.canvas-app .group-slot { position:relative; }
+@media(max-width:1000px){ .canvas-app .react-flow__panel.tools { margin-top:5px; width:min(320px,85vw); } }
