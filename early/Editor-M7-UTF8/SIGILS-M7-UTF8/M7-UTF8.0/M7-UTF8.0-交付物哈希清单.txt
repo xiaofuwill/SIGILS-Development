@@ -1,0 +1,40 @@
+# SIGILS M7-UTF8.0 交付物哈希清单（SHA-256）
+# 生成时间：2026-11-14 12:35:25（Asia/Shanghai）
+# 文件数：32    总字节：1,950,302
+# 覆盖：M7-UTF8.0/ 下全部文件
+# 排除：本清单自身
+# 校验示例：Get-FileHash <文件> -Algorithm SHA256，与本行哈希逐条比对。
+# 基线（未改动）：167 文件 / 2,688,947 B，见 M7.0-基线文件哈希清单.txt
+# 格式：<sha256 小写>  <相对路径，正斜杠>
+b65a61e584dd03e0e0bd9b032be17842a95f459e3b687913cc6ac60c6dcae7bb  M7-UTF8.0-基线记录更正（Forge）.md
+f620b783fada69d357152b3869ab8f7733d40b3eb6c7724b0df5c03519172668  M7-UTF8.0-审计报告.md
+22e7395e723ee9f25c52015c6598463625cc1abb95926d4385ae47f45c8749c4  M7-UTF8.0-损坏数据救援指南.md
+d88bc5a9b96d7d5f4aa76558b24cd20e9da2a97b1d2508929caf37f902b3942c  M7-UTF8.0-数据链路图.md
+9e018446338aafa6679a386b262b834dfd6cdaf8acfe2d666225c37382f28511  M7-UTF8.1-实施记录.md
+e5e815b15630d95dbe9d7f1794ab9ffaa0951075471522f0b2edaa12896badb6  M7-UTF8.1-最小修复提案.md
+904f7906ec63d94cf01bdb7183cf21a771ecf8abb999fa736ee319b61da76101  M7-UTF8.3-实机验收报告.md
+4d3b77b17003819fa5bf47cb7094dfdcebad8fc03b9f8a63835ef521263131a3  README.md
+17521eb43f824c1c7f2539b17c6b475f559f13ad3d181a9a22193dd0242918a3  evidence/README.md
+712d0b8d8be991ab9b8daef12be84eed600e0470e71e2ddcec5a5b69c2397e22  evidence/cc-utf8.patch
+83b7450e19c5bbccc1193caa5ead2116584ec394cb015094f7c214592fa39cdc  evidence/factory-corrupt-archive-200B.bin
+e8e22729fa7be633838692f46ae19b17389e973acdfbbc84f548b7a45d1c8f23  evidence/factory-utf8-final.json
+bfd0a0b61bece302a6c0509bd63bbbd45e593e99d7034e3a9f3c167314f9888b  evidence/factory-utf8-live.json
+0bde7309ad0349b45a2bc8da88fb668df4a528ef6f56ca352ca75ff1863a6969  evidence/probe-dryrun.txt
+4d7b79c0d0a78457848f3f2d05e29d81827cabf2029a1878023ae9dcde9fd9d1  evidence/sigils-log-after-t3.txt
+3f980987640f7119be5f7bac7a6f1428502b92d164c6a344601e0ed61c4882a7  evidence/t3-1-connected.png
+29b25dc0384dc7b44802361499245a42cd1f5563e6bbb1af4facf89176b64977  evidence/t3-2-renamed.png
+57a115f0e68c799349c2972b6bcf4feeb898b1b2101fefe61947161134a8d090  evidence/t3-3-reject.png
+65529c42e17e6a422dbe9f477c4c29b2ddf7f4b09d82c9831e08df24015b15c5  evidence/t3-U09-清空.png
+3da62c88cacbd9f64902d28c99040494c05c5fb8a10a063a2a99f3ad323de0bf  evidence/t3-U10-繁体.png
+9df1b4dd18c5d2be9a3de18c920aa53a9f10144a9a76a03a183dc446508c9a5c  evidence/t3-U11-merge-dialog.png
+a2631493d5aa57ecc3ea669fec3444f02a99ff0346b48af3db65c829f551124b  evidence/t3-U11-merged.png
+d7f6071cb5f6540927de1ac91d22c8ac3a09ef2279ac3409bc492ec65294db49  evidence/t3-U11-pipe.png
+ebd43f04e9e6cdce6c875d8155e2f38924cd277da7535adc27aa3b6f73a5cd5c  evidence/t3-U11-split.png
+29b25dc0384dc7b44802361499245a42cd1f5563e6bbb1af4facf89176b64977  evidence/t3-U15-复原.png
+f650da3cbb9b15fa7240d9128f482cb965d671c70c2171927f24e687fd9daebb  evidence/t3-debug-groups.png
+2e5df46ef80ffa067b7f43cda99f6b1cb24f5760641bc3ff26d011f7075b90fa  evidence/utf8-roundtrip.mjs
+d28fce4b4ff24c1f153c845db45c71fbc5486c1ad43b1b2ab619afc1539d6097  evidence/utf8-roundtrip.txt
+b9e8af7e475d455d203a8d0be5f78a16e32f0ed66a2fe2f930361124fdbe6c95  probes/_syntax_check.py
+a7405c7346b4a615fa1cf70231f2c7ece24066a503a6626abae0c966ab3169f0  probes/harness_lupa.py
+fb902c2d38ddbbaed80493e75105c7eaf0745b9f1d73c64ce59c60c1dba47063  probes/probe-utf8.lua
+480656e6e5082b10ea6f3d0f55b192eda3c08476555de632ce743341b77a54ce  tools/repair-factory-nicknames.mjs

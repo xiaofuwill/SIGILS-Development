@@ -1,0 +1,29 @@
+--- a/tests/controllerBatch.test.lua
++++ b/tests/controllerBatch.test.lua
+@@ -884,4 +884,26 @@
+ assertRejectedBeforeExecution('PD-12 batch incomplete final state')
+ assertResponseMessage('to group not found', 'PD-12 batch incomplete final state')
+ 
+-print('controller batch tests: 52 passed')+-- 53) M6.2.2.4.3: malformed Group.slots must be rejected before handler/save.
++resetState()
++factory = delFactory()
++factory.groups.g1.slots = 'corrupt-slots'
++local originalMalformedSlots = factory.groups.g1.slots
++run({ { 'ccpipes-PeriphDel', { type = 'PeriphDel', reqId = 'pd13', periphId = 'c1' } } }, factory)
++assertRejectedBeforeExecution('PD-13 malformed Group.slots')
++assertResponseMessage('Unable to determine affected Factory scope', 'PD-13 malformed Group.slots')
++assert(factory.groups.g1.slots == originalMalformedSlots, 'PD-13 must leave malformed Factory data untouched')
++
++-- 54) M6.2.2.4.3: malformed Machine.groups in Batch must reject cleanly without commit.
++resetState()
++factory = delFactory()
++factory.machines.m1.groups = 'corrupt-groups'
++local originalMalformedMachineGroups = factory.machines.m1.groups
++run({ { 'ccpipes-BatchRequest', { type = 'BatchRequest', reqId = 'pd14',
++  requests = { { type = 'PeriphDel', reqId = 'c1', periphId = 'c1' } } } } }, factory)
++assertRejectedBeforeExecution('PD-14 malformed Machine.groups')
++assertResponseMessage('Unable to determine affected Factory scope', 'PD-14 malformed Machine.groups')
++assert(factory.machines.m1.groups == originalMalformedMachineGroups,
++  'PD-14 must leave malformed Factory data untouched')
++
++print('controller batch tests: 54 passed')

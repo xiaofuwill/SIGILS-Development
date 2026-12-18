@@ -1,0 +1,50 @@
+SIGILS v4.3 测试版 0.2 部署包
+================================
+
+与测试版 0.1 的唯一区别：服务端地址已改为本机独立 relay。
+
+    ws://10.41.125.187:3000
+
+改动位置
+--------
+1. sigils-v4.3.pkg 内的 sigils/sigils-config.dist.json
+2. sigils-v4.3.pkg 内的 sigils.lua（DEFAULT_SERVER_URL 兜底值）
+3. 新增根目录 sigils-config.json（优先于包内默认值，之后改地址只改这个文件）
+
+安装步骤
+--------
+1. 把本压缩包里的全部文件复制到电脑根目录（/），包括：
+   startup.lua
+   sigils-v4.3-packager.lua
+   sigils-v4.3.pkg
+   sigils-config.json
+2. 在该目录运行：
+   sigils-v4.3-packager.lua unpack sigils-v4.3.pkg .sigils
+3. 执行 reboot（或重新运行 startup）。
+4. 终端出现 "Press E to create a factory editing session." 后按 E，记下四位大写字母。
+5. 浏览器打开编辑器（默认 http://localhost:5173），填入四位码并 Connect。
+
+换服务端地址
+------------
+只改 /sigils-config.json 里的 server 字段，然后 reboot。例如换回公网或换一台机器：
+
+    { "server": "ws://192.168.1.50:3000", "logLevel": 1, "minCycleInterval": 0.025 }
+
+注意：本包内 .sigils/sigils/sigils-config.dist.json 也已指向 10.41.125.187。
+如果删除根目录 sigils-config.json，程序会用它作为默认值。换地址时建议同时保留根目录文件。
+
+前置条件
+--------
+- relay 已启动（在 SIGILS-Web 目录运行 npm.cmd run dev:server 或 node apps/server/dist/index.js）。
+- 电脑能访问 10.41.125.187:3000（同一台机器上的单人存档同样可用）。
+- Windows 防火墙已放行 3000 端口。
+- 该 IP 为 DHCP 分配，路由器重连后可能变化；变化后按上面的方法改 server。
+- 会话码是 4 位大写英文字母，由电脑端生成，与网站无关。
+
+升级与回退
+----------
+- 升级前备份电脑上的 factory.json。
+- 本版不修改 WebSocket 协议、factory.json 结构、过滤语义与配置字段。
+- 回退：用测试版 0.1 的 pkg 重新 unpack，并删除根目录 sigils-config.json。
+
+本地联机验证尚未在真实 Minecraft 世界完成；实际外设时序与断线重连仍需游戏内测试。

@@ -1,6 +1,20 @@
 # 更新记录（CHANGELOG）
 
-本文件记录本仓库归档的阶段版本。版本号沿用原工作区的里程碑命名（M7.x / M8.x），不表示上游 fechan/SIGILS 的版本号。日期均为 2026 年，时区为 Asia/Shanghai。
+本文件记录本仓库归档的版本。版本号沿用原工作区的里程碑命名（M7.x / M8.x；早期快照使用作者当时的 CC v3–v4.3、M0–M7-UTF8 等名称），不表示上游 fechan/SIGILS 的版本号。日期均为 2026 年，时区为 Asia/Shanghai。
+
+## 早期开发快照归档 — 2026-12-18
+
+### 新增
+
+- 新增 `early/`，来源为桌面两个历史资料目录 `sigils独立编辑器开发系列` 与 `sigils系列`；收录 17 个目录：**CC v3、CC v3.1、CC v4.3-Unicode、CC-v4.3-test-deployments（0.1/0.2）、Editor-M0-M4、Editor-M5.1-M5.4、Editor-M5.5、Editor-M6.2.1、Editor-M6.2.2、Editor-M6.2.2.2、Editor-M6.2.2.4、Editor-M6.2.2.4.1、Editor-M6.2.2.4.2、Editor-M6.2.2.4.3、Editor-M7-UTF8**，以及开发基线包 **Baseline-B0** 与 M0–M4 交接资料 **Handoff**。
+- 两个桌面目录的 172 个原始文件逐字节保留在 `early/originals/`，清单见 `early/ORIGINAL-FILES.sha256`；各版本目录提供解压副本与原始 ZIP，并附带归档新增的 18 个 README 与校验文件。归档只修复 ZIP 中文文件名编码，不改动 ZIP 内文件字节。
+- 早期版本内容涵盖：CC v3 基础与 v3.1 优化、v4.3 Create 6.0.8 包裹运输与 Unicode 源码；独立 Web 编辑器从 M0 协议/模型到 M7-UTF8 序列化修复；M5.1–M5.4 首批可构建交付、M5.5 缺陷收敛、M6.2.1 同步安全、M6.2.2 保存与确认语义、M6.2.2.2 深层字段校验、M6.2.2.4 / .4.1 / .4.2 / .4.3 数据完整性与异常保护补丁；M7-UTF8 修复中文保存字节翻倍问题。
+
+### 验证与范围
+
+- 归档校验：17 个目录的原始文件副本、ZIP 副本与解压文件均与桌面原件比对；早期资料没有原阶段的 MANIFEST，归档新增了对应的 SHA-256 清单。
+- 历史验证状态（不因归档而改变）：M0–M4 当时未完成安装、构建与测试；M5.1–M5.4 首次通过 Web 54 项/9 文件；M5.5 为缺陷修复；M6.2.1 109 项/12 文件、M6.2.2 110 项/12 文件、M6.2.2.2 173 项/13 文件、M6.2.2.4 192 项/13 文件、M6.2.2.4.1 209 项/13 文件、M6.2.2.4.2 223 项/13 文件；M6.2.2.4.3 交付时未运行 Lua 测试，后续 Baseline-B0 的独立报告记录 Lua 251+54+6+9 与 Web 223 项/13 文件通过；M7-UTF8 Web 235 项/15 文件、8 个 Lua 测试通过，并在实机 computer #192（CC:Tweaked 1.120.2）验证 U01–U15 UTF-8 生命周期。
+- **M5–M6 的真实 CC:Tweaked / Minecraft / Create 联机验收均未执行**；M7-UTF8 实机只覆盖 UTF-8 生命周期，不等同于完整物流验收；测试部署 0.1/0.2 未在真实 Minecraft 联机验证。早期快照不单独打 tag 或发布 Release，不作为当前部署包。详见 [early/README.md](early/README.md) 与 [docs/LIMITATIONS.md](docs/LIMITATIONS.md)。
 
 ## [M8.1] — 2026-12-18
 

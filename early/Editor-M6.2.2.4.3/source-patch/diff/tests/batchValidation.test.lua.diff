@@ -1,0 +1,37 @@
+--- a/tests/batchValidation.test.lua
++++ b/tests/batchValidation.test.lua
+@@ -473,4 +473,34 @@
+ ok(refOk2 == false and string.find(refErr2, 'references missing group', 1, true) ~= nil,
+   'affected Machine must be checked even when its Group was deleted: ' .. tostring(refErr2))
+ 
++-- M6.2.2.4.3: malformed persisted structures must fail closed during scope collection.
++local malformedSlotsFactory = matrixFactory()
++malformedSlotsFactory.groups.g1.slots = 'not-an-array'
++local badGroups, badMachines, badPipes, badScopeErr =
++  BatchValidation.collectPeriphDelScope(malformedSlotsFactory, 'c1')
++ok(badGroups == nil and badMachines == nil and badPipes == nil and
++  string.find(badScopeErr or '', '.slots must be an array', 1, true) ~= nil,
++  'PeriphDel scope must reject malformed Group.slots')
++
++local malformedSlotFactory = matrixFactory()
++malformedSlotFactory.groups.g1.slots[1] = false
++local _, _, _, malformedSlotErr =
++  BatchValidation.collectPeriphDelScope(malformedSlotFactory, 'c1')
++ok(string.find(malformedSlotErr or '', 'slots[1] must be a table', 1, true) ~= nil,
++  'PeriphDel scope must reject malformed Slot records')
++
++local malformedMachineFactory = matrixFactory()
++malformedMachineFactory.machines.m1.groups = 'not-an-array'
++local _, _, _, malformedMachineErr =
++  BatchValidation.collectPeriphDelScope(malformedMachineFactory, 'c1')
++ok(string.find(malformedMachineErr or '', 'machine m1.groups must be an array', 1, true) ~= nil,
++  'PeriphDel scope must reject malformed Machine.groups')
++
++local malformedPipeFactory = matrixFactory()
++malformedPipeFactory.pipes.p1 = false
++local _, _, _, malformedPipeErr =
++  BatchValidation.collectPeriphDelScope(malformedPipeFactory, 'c1')
++ok(string.find(malformedPipeErr or '', 'pipe p1 must be a table', 1, true) ~= nil,
++  'PeriphDel scope must reject malformed Pipe records')
++
+ print('batch validation tests: ' .. tostring(passed) .. ' assertions passed')

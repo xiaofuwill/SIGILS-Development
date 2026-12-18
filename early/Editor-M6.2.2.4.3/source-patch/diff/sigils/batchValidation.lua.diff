@@ -1,0 +1,84 @@
+--- a/sigils/batchValidation.lua
++++ b/sigils/batchValidation.lua
+@@ -398,9 +398,37 @@
+ ---@return table<string, boolean> machines
+ ---@return table<string, boolean> pipes
+ function BatchValidation.collectPeriphDelScope(factory, periphId)
++  if type(factory) ~= 'table' then
++    return nil, nil, nil, 'factory state is required for PeriphDel scope collection'
++  end
++  if type(factory.groups) ~= 'table' then
++    return nil, nil, nil, 'factory.groups must be a table for PeriphDel scope collection'
++  end
++  if type(factory.machines) ~= 'table' then
++    return nil, nil, nil, 'factory.machines must be a table for PeriphDel scope collection'
++  end
++  if type(factory.pipes) ~= 'table' then
++    return nil, nil, nil, 'factory.pipes must be a table for PeriphDel scope collection'
++  end
++
+   local groups = {}
+-  for groupId, group in pairs(factory.groups or {}) do
+-    for _, slot in ipairs(group.slots or {}) do
++  for groupId, group in pairs(factory.groups) do
++    if not isString(groupId) then
++      return nil, nil, nil, 'factory.groups contains an invalid Group id'
++    end
++    if type(group) ~= 'table' then
++      return nil, nil, nil, 'group ' .. tostring(groupId) .. ' must be a table'
++    end
++    local slotCount, slotErr = countArray(group.slots, 'group ' .. tostring(groupId) .. '.slots')
++    if not slotCount then return nil, nil, nil, slotErr end
++    for index = 1, slotCount do
++      local slot = group.slots[index]
++      if type(slot) ~= 'table' then
++        return nil, nil, nil, 'group ' .. tostring(groupId) .. '.slots[' .. tostring(index) .. '] must be a table'
++      end
++      if not isString(slot.periphId) then
++        return nil, nil, nil, 'group ' .. tostring(groupId) .. '.slots[' .. tostring(index) .. '].periphId must be a non-empty string'
++      end
+       if slot.periphId == periphId then
+         groups[groupId] = true
+         break
+@@ -408,9 +436,39 @@
+     end
+   end
+ 
+-  local machines = collectMachineIdsForGroups(factory, groups)
++  local machines = {}
++  for machineId, machine in pairs(factory.machines) do
++    if not isString(machineId) then
++      return nil, nil, nil, 'factory.machines contains an invalid Machine id'
++    end
++    if type(machine) ~= 'table' then
++      return nil, nil, nil, 'machine ' .. tostring(machineId) .. ' must be a table'
++    end
++    local groupCount, groupErr = countArray(machine.groups, 'machine ' .. tostring(machineId) .. '.groups')
++    if not groupCount then return nil, nil, nil, groupErr end
++    for index = 1, groupCount do
++      local groupId = machine.groups[index]
++      if not isString(groupId) then
++        return nil, nil, nil, 'machine ' .. tostring(machineId) .. '.groups[' .. tostring(index) .. '] must be a non-empty string'
++      end
++      if groups[groupId] then
++        machines[machineId] = true
++        break
++      end
++    end
++  end
++
+   local pipes = {}
+-  for pipeId, pipe in pairs(factory.pipes or {}) do
++  for pipeId, pipe in pairs(factory.pipes) do
++    if not isString(pipeId) then
++      return nil, nil, nil, 'factory.pipes contains an invalid Pipe id'
++    end
++    if type(pipe) ~= 'table' then
++      return nil, nil, nil, 'pipe ' .. tostring(pipeId) .. ' must be a table'
++    end
++    if not isString(pipe.from) or not isString(pipe.to) then
++      return nil, nil, nil, 'pipe ' .. tostring(pipeId) .. ' must have valid from/to Group ids'
++    end
+     if groups[pipe.from] or groups[pipe.to] then pipes[pipeId] = true end
+   end
+ 

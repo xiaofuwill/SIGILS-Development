@@ -1,0 +1,49 @@
+== SIGILS M7-UTF8 probe ==
+os.version()      : Cobalt 1.120.2 (dry-run)
+_CC_VERSION       : CraftOS 1.8
+_HOST             : ComputerCraft 1.120.2 (dry-run harness)
+computer id       : 192
+has utf8 lib      : true
+has utf8.len      : true
+has utf8.codes    : true
+has utf8.char     : true
+
+-- A. serializeJSON 能力 --
+sample bytes      : 9 B -> E4 B8 BB E4 BB 93 E5 BA 93
+default ok        : true  {"nickname":"\u00E4\u00B8\u00BB\u00E4\u00BB\u0093\u00E5\u00BA\u0093"}
+unicode ok        : true  {"nickname":"\u4E3B\u4ED3\u5E93"}
+unicode_strings   : SUPPORTED
+
+-- B. 默认分支往返 --
+decoded bytes     : 18 B -> C3 A4 C2 B8 C2 BB C3 A4 C2 BB C2 93 C3 A5 C2 BA C2 93
+byte identical    : false
+#string is bytes  : true (true means amplification)
+
+-- C. unicode_strings 往返 --
+decoded bytes     : 9 B -> E4 B8 BB E4 BB 93 E5 BA 93
+byte identical    : true
+
+-- D. 样本字节/码点 --
+简体 主仓库             bytes=9   codepoints=3
+繁体 主倉庫             bytes=9   codepoints=3
+中英 一号仓库 Warehouse 1 bytes=24  codepoints=16
+ASCII A_B-01                 bytes=6   codepoints=6
+空昵称 ""                 bytes=0   codepoints=0
+
+-- E. Emoji / 代理对（高危，仅探测）--
+emoji encode ok   : true  {"nickname":"\uD83D\uDCE6"}
+emoji decode ok   : false  err=utf8.char: invalid surrogate code point 0xD83D
+utf8.char(0xD83D) : ok=true  ED A0 BD  len=3
+utf8.char(0x1F4E6) : ok=true  F0 9F 93 A6  len=4
+
+-- F. 文件字节保真 --
+written bytes     : E4 B8 BB E4 BB 93 E5 BA 93
+read back bytes   : E4 B8 BB E4 BB 93 E5 BA 93
+fs byte identical : true
+
+-- G. 非法 UTF-8 检测 --
+utf8.len(invalid) : ok=true n=nil badPos=1
+serialize invalid : ok=false 'utf-8' codec can't decode bytes in position 0-1: unexpected end of data
+
+== end ==
+report written: /probe/utf8-probe.txt

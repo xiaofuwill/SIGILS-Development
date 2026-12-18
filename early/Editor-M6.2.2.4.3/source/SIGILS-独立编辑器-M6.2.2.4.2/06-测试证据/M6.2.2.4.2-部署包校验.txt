@@ -1,0 +1,14 @@
+M6.2.2.4.2 部署包校验原始日志
+日期：2026-11-13
+包文件：d:\CC代码\Taer\temp_20261111_01\sigils-v4.3-deploy\sigils-v4.3.pkg
+格式：SIGILS-V4.0-PACKAGE-2
+
+files=30
+mismatches=none
+package_sha256=2ba36a9e065ceb18c9cb2e4ce9944d864e8a47def7bc34869c0bc5948496a23d
+f933259fbb812cd23102de57454108b6251a9b266a3853538bf96b6b9b64136b  sigils/batchValidation.lua
+2bbd1498064b092b4026a72d92e23be7f58457186493d93cba5029c0a682118a  sigils/controller.lua
+c8b702517cf1cd279f7d8ddf32914cb3d631b51b8932d773972e6f2f2c9eac1a  sigils/factory.lua
+
+校验方法：解析 .pkg 的 hex 路径与内容，逐文件计算 SHA-256 并和源码比较。
+未在真实 CC:T 电脑执行 unpack。

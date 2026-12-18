@@ -1,0 +1,5 @@
+{
+  "server": "wss://sigils.fredchan.org",
+  "logLevel": 1,
+  "minCycleInterval": 0.025
+}

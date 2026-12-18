@@ -1,0 +1,15 @@
+# SIGILS 基础基准包 B0 文件清单
+
+- `00-基准包说明.md` — SHA-256 `981998114710583ffa0ffcc72ecef7073fcc253bef11fa1ec1664bde30ec323b`
+- `01-项目定位与范围.md` — SHA-256 `1bbf9b3649f96939dea9dc8fb2ab7445aba7142986942fb9cd7da9d736f836c1`
+- `02-系统架构与权责.md` — SHA-256 `4fccdc9c92604d975660119f7fbe38c94c5087b479144b4d7486e385093558e4`
+- `03-数据模型与交互语义.md` — SHA-256 `303956449bf61d8d3266222ef1ca95a85f567d91b9f74505f0f1cbd8079603b2`
+- `04-协议与一致性约束.md` — SHA-256 `5f01cad575b25eb6ef336f7eb18e3fe814806e70df619658246cb1e964ebc37d`
+- `05-部署与安全基线.md` — SHA-256 `39202653ea79f2df818c5cf407e9b2653169aeae8824cf2f795aec4333540f43`
+- `06-测试基线与已知限制.md` — SHA-256 `cf558e0f70d8e8905b1324dca7e7d2c73361c2f423c850e34595f05df9b87aeb`
+- `07-开发规则与禁止事项.md` — SHA-256 `5ebab63cbbd93f66fff60da235920f79496977f91da2d9f4a4081992a44c3cef`
+- `08-版本冻结与交付清单.md` — SHA-256 `0ed254e2161336c27b61732ae2f1422e097dee9b95d6708c8e7bac59491fa685`
+- `09-后续开发启动模板.md` — SHA-256 `abb344dd35c13437b90072bc61a8bece00aaff52818ad21119b7f98b85604e62`
+- `README.md` — SHA-256 `869f50ba7395a6ffde99c43f2938a1b68c356877eb2df977799997c60a368053`
+- `baseline-artifacts/M6.2.2.4.3-测试结果报告.md` — SHA-256 `8df90ab83f66faa64b295df4a9221d9f82999f42547e90799cc579a421f50975`
+- `baseline-artifacts/SIGILS-M6.2.2.4.3-异常保护修复交付包.zip` — SHA-256 `dda72a6b1d4751ec70ab9e692b523411483b0ca79d4b2e505efb0c73c2a3bf49`

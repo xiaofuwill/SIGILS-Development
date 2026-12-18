@@ -1,0 +1,5 @@
+{
+  "server": "ws://10.41.125.187:3000",
+  "logLevel": 1,
+  "minCycleInterval": 0.025
+}

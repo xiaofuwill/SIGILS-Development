@@ -1,0 +1,141 @@
+SIGILS v4.2 — Create Package Address Filtering
+==============================================
+
+Baseline and scope
+------------------
+- Based on the supplied SIGILS v4.1 Local Stability source package.
+- The deployed local package is the source of truth; upstream SIGILS is not
+  substituted for the user's deployment.
+- ComputerCraft local Lua only. No Web Editor, website, backend, database,
+  WebSocket protocol, or server changes.
+- No changes to factory.json, pipe/group/machine IDs, or the website's
+  configuration payload size.
+- Existing filter expressions remain supported. Legacy addr: filters retain
+  their historic case-insensitive substring behavior.
+
+New package-address syntax
+--------------------------
+  #Warehouse       Whitelist: exact package address (Create Glob rules apply)
+  #Warehouse*      Whitelist: addresses beginning with Warehouse
+  #                Whitelist: blank/unaddressed packages (Create blank rule)
+  !#Warehouse*     Blacklist: exclude matching package addresses
+  #A[BCD]          Character set
+  #A[!BCD]         Negated character set
+  #Factory-{East,West}  Alternative branches
+  #"Main Warehouse*"  Quoted address pattern containing spaces
+  #Main\ Warehouse*    Escaped whitespace inside an address pattern
+  #Literal\*       Match a literal asterisk
+
+Create Glob syntax used by package addresses:
+- * matches any-length text, including an empty string.
+- ? matches one Unicode character.
+- [abc] matches one character in a set; [!abc] negates the set.
+- Character ranges such as [0-9] are supported.
+- {one,two} matches one alternative.
+- Backslash escapes the following character.
+- Matching is case-sensitive and anchored to the complete address.
+- Create's symmetric matching behavior is retained: the package address may
+  itself contain a Glob pattern, or the filter pattern may contain one.
+
+Filter expression composition
+------------------------------
+- Whitespace separates AND terms.
+- | separates OR branches.
+- Quotes preserve spaces within a package-address pattern.
+- ! negates a filter term.
+- A negated address filter matches ordinary non-package items as well, following
+  the existing general filter negation model. Combine it with an item-ID filter
+  if a pipe should be restricted to package items only.
+
+Safety and compatibility
+------------------------
+- New # filters read the address from Create's itemDetail.package.getAddress()
+  (or the package object's documented address snapshot property).
+- Opaque CC:Tweaked NBT hashes and display names are never treated as addresses.
+- If an item is identified as a Create package but its package address cannot be
+  read, both whitelist and blacklist address filters fail closed for that item.
+- A blank # selector matches blank/unaddressed package addresses, following
+  Create PackageItem.matchAddress() semantics. Malformed nonblank Glob patterns
+  fail closed, including under ! negation.
+- Pattern compilation is cached with a bounded 128-entry cache.
+- Patterns are limited to 256 UTF-8 bytes, 256 parsed tokens, and 64 expanded
+  alternatives to bound local matching work.
+- Any filter containing # or legacy addr: is routed through the full item-detail
+  path; it is never evaluated from inventory.list() alone.
+- Existing addr: syntax remains available for old configurations and is not
+  silently reinterpreted as Create Glob.
+
+Files changed
+-------------
+- .sigils/sigils/glob.lua (new): bounded, UTF-8-aware Create Glob matcher.
+- .sigils/sigils/filter.lua: # whitelist/blacklist, package-object address read,
+  quoted/escaped tokenization, legacy addr: compatibility.
+- .sigils/sigils/pipe.lua: force address filters through getItemDetail full path.
+- tests/test_package_filter.lua (new): Glob, package address, parser, and safety
+  regression coverage.
+
+Validation performed
+--------------------
+- Lua 5.4 syntax-load check of all runtime and test Lua files.
+- Existing configuration transaction, controller, and peripheral cache tests.
+- New package-filter regression tests covering:
+  * Create-style star/question/class/range/brace/escape syntax;
+  * UTF-8/Chinese address matching;
+  * symmetric package-address Glob matching;
+  * case sensitivity and full-string matching;
+  * whitelist, blacklist, OR, AND, quoted spaces, and escaped spaces;
+  * unreadable package metadata and malformed-pattern fail-closed behavior;
+  * legacy addr: behavior and protection against NBT-hash false positives.
+- These tests run in a local Lua 5.4 harness. They are not an in-game test on
+  Minecraft Forge / CC:Tweaked / Create.
+
+Deployment
+----------
+1. Stop SIGILS.
+2. Back up the full .sigils directory and factory.json plus its local recovery
+   sidecars.
+3. Copy sigils-v4.2-packager.lua and sigils-v4.2-create-package-filtering.pkg
+   to the ComputerCraft computer.
+4. Run:
+     lua sigils-v4.2-packager.lua unpack sigils-v4.2-create-package-filtering.pkg .sigils
+5. Keep startup.lua unchanged and restart the computer.
+6. Test a few known Create packages with #Address*, !#Address*, and an ordinary
+   item in a controlled inventory before enabling the filter on busy routes.
+
+Rollback
+--------
+Stop SIGILS and restore the backed-up .sigils directory. No factory.json
+migration is required. Do not roll back only filter.lua: glob.lua is a required
+runtime dependency for the new # syntax.
+
+Not yet validated in-game
+-------------------------
+- Exact installed Create build and its runtime package-object behavior on the
+  user's world.
+- Address strings containing unusual Unicode combining sequences or control
+  characters.
+- Throughput impact under sustained, high-volume package traffic.
+
+SIGILS v4.3 Unicode package-address filter extension
+
+This source update adds ASCII Unicode escape decoding to the existing # address
+filter syntax. It is intended for Web Editors that cannot reliably display or
+input CJK characters. The escape is decoded locally by SIGILS before the
+existing Create-compatible Glob matcher runs. No website, WebSocket protocol,
+factory.json schema, or existing filter syntax is changed.
+
+Examples:
+  #\u4E2D\u6587       matches the package address 中文
+  #\u5165\u5E93       matches the package address 入库
+  #\u{5165}\u{5E93}   equivalent braced form
+  #\U00004E2D\U00006587  8-digit form
+  #\uD83D\uDE80       UTF-16 surrogate-pair form (🚀)
+
+Supported forms: \\uXXXX, \\UXXXXXXXX, and \\u{X...}. Invalid code points,
+unpaired surrogates, and malformed escapes fail closed. Existing Glob escapes
+such as \\* remain available; only sequences beginning with \\u or \\U are
+interpreted as Unicode escapes.
+
+Validation: package-filter test PASS; Lua 5.4 syntax load check PASS for all
+27 runtime Lua source files. These are local tests only, not Minecraft/Forge/
+CC:Tweaked/Create in-game integration tests.

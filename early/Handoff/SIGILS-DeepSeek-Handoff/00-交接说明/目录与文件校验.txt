@@ -1,0 +1,16 @@
+本资料包目录：
+
+00-交接说明/
+  README-先读我.md
+  SIGILS-M0-M4-开发记录与当前状态.md
+  DeepSeek-项目接管总指令.md
+  目录与文件校验.txt
+01-独立编辑器基线/
+  SIGILS-Independent-Web-Editor-M0-M4.zip
+02-上游v4.3参考源码/
+  SIGILS-v4.3-Source-and-Tests.zip
+03-版本记录/
+  SIGILS-v4.0-to-v4.3-更新说明.md
+  README-v4.3.txt
+
+建议：将整个资料包解压到本地，然后把 DeepSeek-项目接管总指令.md 发给 DeepSeek，并允许它读取两个 ZIP 的内容。

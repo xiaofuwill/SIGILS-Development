@@ -1,0 +1,12 @@
+# SIGILS M7-UTF8.4 部署包重建交付物哈希清单（SHA-256）
+# 生成时间：2026-11-14 12:31:53（Asia/Shanghai）
+# 文件数：4    总字节：454,443
+# 覆盖：M7-UTF8.4/ 下全部文件
+# 排除：本清单自身
+# 校验示例：Get-FileHash <文件> -Algorithm SHA256，与本行哈希逐条比对。
+# 基线（未改动）：167 文件 / 2,688,947 B，见 M7.0-基线文件哈希清单.txt
+# 格式：<sha256 小写>  <相对路径，正斜杠>
+46ac92e7b6b8f7d0879bfdc2902073b3f5e8547c4ca4a839f42b983788cda744  M7-UTF8.4-部署包重建记录.md
+2eeb6b3250aa8b9e2634f30d7bd8ca1f2f1a86429de549d5166811885ecd3381  sigils-v4.3-packager.lua
+dab5048e9a775a3368c8dfe30f94334ba1f8f1e2608218c3cd658e6377b9bf39  sigils-v4.3-utf8.pkg
+0ce7ad5f09c5f2a2678358009b7f20484ea046f85e58e03844bce58e77b1677b  startup.lua

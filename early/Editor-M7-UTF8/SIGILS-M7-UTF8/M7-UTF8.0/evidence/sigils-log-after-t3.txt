@@ -1,0 +1,30 @@
+1794619714063 [INFO] SIGILS logger session started source=logging.lua
+1794620099122 [ERROR] Controller failed ccpipes-PipeEdit reason=...ils/sigils/factory.lua:436: attempt to index local 'pipe' (a nil value) reqId=d9d39de4-5514-498b-976e-8af144f3da9e type=PipeEdit
+1794620099149 [ERROR] Controller failed ccpipes-PipeEdit child=1:PipeEdit reason=...ils/sigils/factory.lua:436: attempt to index local 'pipe' (a nil value) reqId=34782315-fd0b-483a-9add-b86939566636 type=BatchRequest
+1794620099156 [WARN] Unhandled message type in websocket.lua: SessionClose
+1794620134936 [INFO] SIGILS logger session started source=logging.lua
+1794620186172 [WARN] Controller rejected ccpipes-PipeEdit reason=request 1 (PipeEdit) contains unsupported field: bogus reqId=e9f16bca-0fba-4bf0-a2c0-0250bc8852d7 type=PipeEdit
+1794620186184 [WARN] Controller rejected ccpipes-PipeEdit reason=request 1 (PipeEdit): pipeId is required reqId=8f7c2328-b878-4857-9fd9-28488e8c7688 type=PipeEdit
+1794620186190 [WARN] Controller rejected ccpipes-GroupEdit reason=request 1 (GroupEdit) contains unsupported field: slots reqId=40660b33-a7e2-41d3-8ea8-5bc80fb4f023 type=GroupEdit
+1794620213527 [WARN] Controller rejected ccpipes-GroupEdit reason=request 1 (GroupEdit): edits.slots[1].slot must be a positive integer reqId=b606e11c-4069-4b8d-9f56-5afc0e070f44 type=GroupEdit
+1794620213536 [WARN] Controller rejected ccpipes-GroupEdit reason=request 1 (GroupEdit): edits contains unsupported field: slot reqId=7ed0d351-f6c0-47db-91f3-f21074acf2c7 type=GroupEdit
+1794620387753 [INFO] SIGILS logger session started source=logging.lua
+1794620388087 [WARN] factory.json corrupt or missing; recovery started source=//factory.json.bak
+1794620388089 [INFO] Factory recovered from candidate source=//factory.json.bak
+1794620388089 [INFO] Corrupt factory file archived path=//factory.json.corrupt-1794620388062
+1794620388089 [INFO] Recovery source archived path=//factory.json.recovered-from-bak-1794620388072
+1794620388094 [INFO] Factory recovery verified healthy source=//factory.json.bak
+1794620431287 [INFO] SIGILS logger session started source=logging.lua
+1794620431347 [ERROR] Factory recovery stopped; startup halted reason=no-candidates
+1794620451131 [INFO] SIGILS logger session started source=logging.lua
+1794620559700 [WARN] Controller rejected ccpipes-GroupEdit reason=request 1 (GroupEdit): edits.slots duplicates slot minecraft:chest_44#1 reqId=a42a54e9-356b-479f-9e1c-4aeffce268f2 type=GroupEdit
+1794621091981 [ERROR] Failed to create session for editor... pipes will continue to run but you cannot edit them. Reason: Could not connect
+1794625193164 [INFO] SIGILS logger session started source=logging.lua
+1794627225696 [INFO] SIGILS logger session started source=logging.lua
+1794627490348 [INFO] SIGILS logger session started source=logging.lua
+1794627569438 [INFO] SIGILS logger session started source=logging.lua
+1794627569608 [WARN] factory.json corrupt or missing; recovery started source=//factory.json.bak
+1794627569612 [INFO] Factory recovered from candidate source=//factory.json.bak
+1794627569613 [INFO] Corrupt factory file archived path=//factory.json.corrupt-1794627569568
+1794627569613 [INFO] Recovery source archived path=//factory.json.recovered-from-bak-1794627569588
+1794627569618 [INFO] Factory recovery verified healthy source=//factory.json.bak

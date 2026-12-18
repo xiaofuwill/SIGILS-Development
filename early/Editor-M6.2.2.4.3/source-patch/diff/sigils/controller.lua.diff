@@ -1,0 +1,77 @@
+--- a/sigils/controller.lua
++++ b/sigils/controller.lua
+@@ -172,21 +172,30 @@
+   ---Affected Groups, Machines and Pipes for one request, based on real
+   ---Factory side effects. PeriphDel additionally scans every Group slot.
+   local function collectScope(state, request)
+-    local groups, machines, pipes = {}, {}, {}
+-    if request.type == 'PeriphDel' then
+-      groups, machines, pipes = BatchValidation.collectPeriphDelScope(state, request.periphId)
+-    else
+-      groups = BatchValidation.collectAffectedGroupIds({ request })
+-      pipes = BatchValidation.collectAffectedPipeIds({ request })
+-      machines = BatchValidation.collectAffectedMachineIds(state, groups)
+-      if request.type == 'MachineAdd' and type(request.machine) == 'table' then
+-        machines[request.machine.id] = true
+-      elseif request.type == 'MachineDel' then
+-        machines[request.machineId] = true
+-      elseif request.type == 'PeriphAdd' then
+-        -- Machine.fromPeriphId uses the peripheral id as the Machine id.
+-        machines[request.periphId] = true
+-      end
++    local ok, groups, machines, pipes = pcall(function()
++      local collectedGroups, collectedMachines, collectedPipes
++      if request.type == 'PeriphDel' then
++        local scopeErr
++        collectedGroups, collectedMachines, collectedPipes, scopeErr =
++          BatchValidation.collectPeriphDelScope(state, request.periphId)
++        if scopeErr then error(scopeErr) end
++      else
++        collectedGroups = BatchValidation.collectAffectedGroupIds({ request })
++        collectedPipes = BatchValidation.collectAffectedPipeIds({ request })
++        collectedMachines = BatchValidation.collectAffectedMachineIds(state, collectedGroups)
++        if request.type == 'MachineAdd' and type(request.machine) == 'table' then
++          collectedMachines[request.machine.id] = true
++        elseif request.type == 'MachineDel' then
++          collectedMachines[request.machineId] = true
++        elseif request.type == 'PeriphAdd' then
++          -- Machine.fromPeriphId uses the peripheral id as the Machine id.
++          collectedMachines[request.periphId] = true
++        end
++      end
++      return collectedGroups, collectedMachines, collectedPipes
++    end)
++    if not ok then
++      return nil, nil, nil, 'Unable to determine affected Factory scope: ' .. tostring(groups)
+     end
+     return groups, machines, pipes
+   end
+@@ -223,7 +232,12 @@
+       return
+     end
+ 
+-    local affectedGroups, affectedMachines, affectedPipes = collectScope(factory, request)
++    local affectedGroups, affectedMachines, affectedPipes, scopeErr = collectScope(factory, request)
++    if scopeErr then
++      logRequestFailure(event .. ' scope', scopeErr)
++      sendConfirmation(sendMessage, request, false, {}, scopeErr)
++      return
++    end
+     local staged = cloneValue(factory)
+     local groupsBefore = request.type == 'PeriphAdd' and BatchValidation.captureGroupTables(staged) or nil
+ 
+@@ -301,7 +315,13 @@
+         return
+       end
+ 
+-      local childGroups, childMachines, childPipes = collectScope(staged, request)
++      local childGroups, childMachines, childPipes, scopeErr = collectScope(staged, request)
++      if scopeErr then
++        local label = 'request ' .. tostring(index) .. ' (' .. tostring(request.type) .. ')'
++        logRequestFailure('ccpipes-BatchRequest scope', label .. ': ' .. tostring(scopeErr))
++        sendConfirmation(sendMessage, message, false, {}, label .. ': ' .. tostring(scopeErr))
++        return
++      end
+       mergeSets(affectedGroups, childGroups)
+       mergeSets(affectedMachines, childMachines)
+       mergeSets(affectedPipes, childPipes)

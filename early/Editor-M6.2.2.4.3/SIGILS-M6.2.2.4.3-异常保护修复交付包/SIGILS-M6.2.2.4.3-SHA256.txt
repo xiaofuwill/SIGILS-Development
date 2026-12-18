@@ -1,0 +1,8 @@
+SIGILS M6.2.2.4.3 SHA-256
+c7d4f5cf75e6a6d8bb099864760747a5ce49cebeeb024ce63633a03eeb331b40  SIGILS-独立编辑器-M6.2.2.4.3.zip
+3db20e40f0a96eace74d8b969fc06c9b169680f5ceec49035ae844790a870a0c  SIGILS-M6.2.2.4.3-补丁.zip
+1adfd419e58a964ef14e1d3ed3e8627673a5452aa1e7d93e38bdf8a81081a190  sigils-v4.3-deploy/sigils-v4.3.pkg
+025ed44976ba7e7150da8158c69eaee9e326df4775eec7b2eb7a235aa6d564d7  sigils/batchValidation.lua
+273cf1ff5c1d92fd3b20bff9c5d00200ebc637999de15440343a87282ab19ac8  sigils/controller.lua
+8d94f0b830ff87aac55d16a4f8f8e0da9be7a5a0eefaaed17824ff143a14871d  tests/batchValidation.test.lua
+ac75203a2231756569c081718ed7765988f97367717c30dcc5117b25242b08d8  tests/controllerBatch.test.lua
