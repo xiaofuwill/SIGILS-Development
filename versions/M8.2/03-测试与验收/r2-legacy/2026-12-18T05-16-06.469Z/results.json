@@ -1,0 +1,51 @@
+{
+  "started": "2026-12-18T05:16:06.469Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "distribution"
+  ],
+  "dist": {
+    "/assets/index-CezElDYd.js": "63cc8cb74a13ed5dd3b126224fa4a42e31eba30b301ce1816f8fb7d1ddea962f",
+    "/assets/index-DlYThUWm.css": "464dc6d19d439e44255d5a2c762a82b4971e7bb66abbf7504fa944e6339eee9f",
+    "/index.html": "963d0a6ee95b09ba0d8fa0670b629edcad421a002c380aa5e9c200a261f67cf5"
+  },
+  "results": [
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS cross-region folding preserves four members; group locate expands without writes",
+        "PASS blocked C: 200/400/0, restored delta 10/20/30",
+        "MOVE {\n  id: 'minecraft:barrel_1',\n  releaseMs: NaN,\n  maxGapMs: 56,\n  dragGapMs: 0,\n  edits: { x: -759.3486590038314, y: -500.2490421455938 }\n}",
+        "MOVE {\n  id: 'minecraft:barrel_1:g1',\n  releaseMs: NaN,\n  maxGapMs: 49,\n  dragGapMs: 0,\n  edits: { x: 71.65134099616864, y: 107.75095785440612 }\n}",
+        "MOVE {\n  id: 'create:item_vault_82:g1',\n  releaseMs: NaN,\n  maxGapMs: 49,\n  dragGapMs: 0,\n  edits: { x: 71.65134099616859, y: 107.75095785440614 }\n}",
+        "PASS group editor, drafts, selection, batch enable, single disable, search, dissolve, lab reset, equal 33+1, offline/recovery, weighted 100/200/300, balance B=144, roundRobin 4x64, overflow 13/51 [\n  'DistributionEdit',\n  'DistributionEdit',\n  'DistributionEdit',\n  'PipeEdit',\n  'BatchRequest',\n  'DistributionAdd',\n  'DistributionEdit',\n  'DistributionDel',\n  'PipeDel',\n  'MachineEdit',\n  'GroupEdit',\n  'GroupEdit'\n]"
+      ],
+      "pass": true,
+      "labPid": 56504,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 22855
+    }
+  ]
+}

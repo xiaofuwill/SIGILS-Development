@@ -1,0 +1,68 @@
+{
+  "started": "2026-12-18T17:55:17.611Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "item-groups",
+    "rules"
+  ],
+  "dist": {
+    "/assets/index-Ctbpuc15.css": "2907bfe52f4eeeabd55e20db132b4b2bb21a33ad57b106286ca6b4e75409aec6",
+    "/assets/index-dcsC9pKe.js": "a242d798df0442663d870de75d988f8728a113ea4479826bf9c627d7fb61bcef",
+    "/index.html": "b0a9e912def607f4af7af763a16b7ceefbea68605f5d81007002f6f896f0f4f4"
+  },
+  "results": [
+    {
+      "name": "item-groups",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "Weighted receipts by item, saved-only diagnostics, conflict repair, atomic update/create, stock and pause PASS",
+        "Confirmed [ 'BatchRequest', 'PipeEdit', 'BatchRequest' ] monitor 4 replies 4"
+      ],
+      "pass": true,
+      "labPid": 16776,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 11076
+    },
+    {
+      "name": "rules",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "A01, edits, discard, duplicate validation, monitoring, conversion, reload PASS",
+        "Confirmed [ 'PipeEdit', 'PipeEdit', 'PipeEdit' ] monitor 6 replies 6"
+      ],
+      "pass": true,
+      "labPid": 25976,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 11451
+    }
+  ]
+}

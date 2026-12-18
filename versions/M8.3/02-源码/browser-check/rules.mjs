@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import {itemCase,iron,coal} from './item-case.mjs';
+await itemCase(import.meta.url,async({page,el,button,pipe,shot,ready,preset,toggle,step,write,writes,queries,samples})=>{
+  await preset('r3line');await shot('overview');await pipe('A');
+  const field=f=>el('[data-field="'+f+'"]');
+  await field('0:limit').fill('23');await shot('pipe');await el('#pipe-monitor').click();
+  await el('.item-monitor .im-reason').first().waitFor();assert.equal(writes.length,0);
+  await el('#pipe-config').click();assert.equal(await field('0:limit').inputValue(),'23');
+  await button('重新同步工厂').click();await page.waitForFunction(()=>!document.querySelector('#pipe-save').disabled);
+  assert.equal(await field('0:limit').inputValue(),'23');
+  await button('关闭管道检查器').click();await button('取消').click();assert.equal(await field('0:limit').inputValue(),'23');
+  await button('添加物品').click();await field('2:itemId').fill(coal);await el('#pipe-save').click();
+  await el('.ire-error').first().waitFor();assert.equal(writes.length,0);await el('#pipe-discard').click();
+  assert.equal(await field('0:limit').inputValue(),'24');await el('#pipe-monitor').click();
+  for(const [i,pair] of [[12,20],[36,28],[60,32],[64,32]].entries()){
+    await step(i+1);
+    for(const [j,id] of [iron,coal].entries())await button('A · 主目标 '+id+' 库存 '+pair[j]).waitFor();
+    if(i===0)await shot('lab');await toggle();
+    await el('.item-monitor [data-item-id="'+coal+'"] .im-receipts').filter({hasText:'累计 '+(pair[1]-4)+' 件'}).waitFor();
+    await el('.item-monitor [data-item-id="'+iron+'"] .im-receipts').filter({hasText:'累计 '+(pair[0]-12)+' 件'}).waitFor();
+    if(!i){await el('.im-reason[data-reason="condition"]').waitFor();await shot('condition')}
+  }
+  const rows=samples.filter(s=>s.itemDetails).at(-1).itemDetails.rows;
+  assert.deepEqual(rows.map(r=>r.total),[52,28]);assert.equal(writes.length,0);await shot('receipts');
+  await el('#pipe-config').click();const start=queries.length;await page.waitForTimeout(1440);
+  assert(queries.length>start && queries.slice(start).every(q=>!q.itemPipeId));
+  await field('0:0.value').fill('11');const saved=await write(el('#pipe-save'),'PipeEdit');
+  assert.equal(saved.edits.itemRules[0].conditions[0].value,11);assert.equal(saved.edits.itemRules.length,2);
+  const dialog=el('[role=dialog]');
+  const switchMode=async(accept=true)=>{
+    await el('#rule-switch').click();await dialog.waitFor();
+    assert.deepEqual(await dialog.locator('button').allTextContents(),['取消','确认']);
+    assert.equal(await dialog.locator('select,input').count(),0);
+    if(!accept)await shot('convert');
+    await dialog.getByRole('button',{name:accept?'确认':'取消',exact:true}).click();
+  };
+  const noFilters=async()=>assert.equal(await el('#pipe-filter,.filter-guide,label[for=pipe-filter]').count(),0);
+  await noFilters();await switchMode(false);await noFilters();assert.equal(await field('0:0.value').inputValue(),'11');
+  await el('#pipe-copy').click();await el('.clip-summary').waitFor();
+  await switchMode();assert.equal(await el('#pipe-filter').inputValue(),'');
+  assert.equal(await page.getByLabel('启用管道',{exact:true}).isChecked(),false);
+  assert.equal(writes.length,1);const old=await write(el('#pipe-save'),'PipeEdit');
+  assert.equal(old.edits.itemRules,false);assert.equal(old.edits.enabled,false);assert(!old.edits.stockItem);
+  await el('#pipe-filter').fill('&coal');await switchMode(false);assert.equal(await el('#pipe-filter').inputValue(),'&coal');
+  await el('#pipe-policy summary').click();await el('#pipe-reserve-enabled').check();
+  await el('#pipe-stock-item').fill(coal);await el('#pipe-reserve').fill('32');
+  await write(el('#pipe-save'),'PipeEdit');await switchMode();await noFilters();
+  assert.equal(await field('0:itemId').inputValue(),coal);assert.equal(await field('0:reserve').inputValue(),'32');
+  await button('添加物品').click();await field('1:itemId').fill(iron);await button('添加条件').click();
+  await field('1:0.itemId').fill(coal);await field('1:0.value').fill('7');
+  const multi=await write(el('#pipe-save'),'PipeEdit');assert.equal(multi.edits.stockItem,'');assert.equal(multi.edits.reserve,0);
+  assert.equal(multi.edits.itemRules[1].conditions[0].value,7);assert.equal(multi.edits.filter,'');
+  await page.reload();await ready();await pipe('A');await noFilters();
+  assert.equal(await field('0:itemId').inputValue(),coal);assert.equal(await field('1:0.value').inputValue(),'7');
+  await page.keyboard.press('Control+c');await el('.clip-summary').waitFor();await pipe('B');
+  await switchMode();await el('#pipe-filter').fill('&legacy');await write(el('#pipe-save'),'PipeEdit');
+  const prior=writes.length;await el('#pipe-paste').click();await noFilters();
+  assert.equal(await field('0:itemId').inputValue(),coal);assert.equal(writes.length,prior);
+  await el('#pipe-discard').click();assert.equal(await el('#pipe-filter').inputValue(),'&legacy');
+  await page.keyboard.press('Control+v');await noFilters();await shot('paste');
+  const paste=await write(el('#pipe-save'),'PipeEdit');assert.deepEqual(paste.edits,{filter:'',itemRules:multi.edits.itemRules});
+  await pipe('C');await pipe('D',true);await el('#pipe-paste').click();assert.equal(writes.length,prior+1);
+  const batch=await write(el('#pipe-batch-save'),'BatchRequest');assert.equal(batch.requests.length,2);
+  for(const req of batch.requests)assert.deepEqual(req.edits,{itemRules:multi.edits.itemRules});
+  await page.reload();await ready();for(const id of ['B','C','D','A']){await pipe(id);await noFilters();
+    assert.equal(await field('0:itemId').inputValue(),coal);assert.equal(await field('1:0.value').inputValue(),'7');}
+  await el('#pipe-monitor').click();await el('.im-reason').first().waitFor();
+  await button('断开连接').click();await el('.im-clock[data-stale="true"]').waitFor();await shot('offline');
+  await el('#pipe-config').click();assert(await el('#pipe-save').isDisabled());
+  console.log('A01, edits, discard, duplicate validation, monitoring, conversion, reload PASS');
+});

@@ -1,0 +1,62 @@
+[
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      35.77,
+      24.21,
+      25.73,
+      24.58
+    ],
+    "median_ms": 25.155
+  },
+  {
+    "native": false,
+    "slots": 256,
+    "members": 64,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      26.05,
+      9.5,
+      12.57,
+      8.9
+    ],
+    "median_ms": 11.035
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      12.07,
+      4.89,
+      11.38,
+      4.66
+    ],
+    "median_ms": 8.135
+  },
+  {
+    "native": true,
+    "slots": 256,
+    "members": 64,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      17.23,
+      6.06,
+      5.96,
+      9.25
+    ],
+    "median_ms": 7.654999999999999
+  }
+]

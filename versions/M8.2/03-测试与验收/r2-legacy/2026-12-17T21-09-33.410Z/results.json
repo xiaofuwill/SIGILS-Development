@@ -1,0 +1,41 @@
+{
+  "started": "2026-12-17T21:09:33.410Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "region-replay",
+    "workshops",
+    "clipboard",
+    "multi50",
+    "stock-policy",
+    "monitor",
+    "aggregate",
+    "board",
+    "fold-pulse",
+    "stable-layout"
+  ],
+  "dist": {
+    "/assets/index-CgntKNO4.js": "d6cb8d0d18dc706af0a88d4e3518729e6fa6edea0f2d2b9d47f1f2b26117bd0d",
+    "/assets/index-DtQFTj5A.css": "c5c2ee6854477520bb867b54b1fce865fb5e0afe08fb0e90e6aa4cba4e26cc67",
+    "/index.html": "8c6f15933ed648fdedfd751c33ab87e3ac4318ba2ccf735ae85334733decb7f8"
+  },
+  "results": [
+    {
+      "name": "region-replay",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [],
+      "blocked": [],
+      "labLog": "",
+      "log": [],
+      "pass": false,
+      "released": true,
+      "error": "Error: spawn EPERM\n    at ChildProcess.spawn (node:internal/child_process:441:11)\n    at spawn (node:child_process:796:9)\n    at run (file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.2/02-%E6%BA%90%E7%A0%81/browser-check/run-legacy.mjs:81:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.2/02-%E6%BA%90%E7%A0%81/browser-check/run-legacy.mjs:139:11)\n    at async file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.2/02-%E6%BA%90%E7%A0%81/browser-check/run-legacy.mjs:159:3",
+      "ms": 5
+    }
+  ]
+}

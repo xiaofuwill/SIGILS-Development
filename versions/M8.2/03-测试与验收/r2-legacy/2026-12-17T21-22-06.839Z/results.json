@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-17T21:22:06.839Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "distribution"
+  ],
+  "dist": {
+    "/assets/index-BaRZDJfO.js": "e19d7bd9ac4416b96e228e4835eeb2590e06b3f3f4f79c9374443ad4876f04bb",
+    "/assets/index-B__cAcbu.css": "cb6d4eaeec9304b11280923ee5b2d21bd90f152a49c76b3dd07e850cb4754355",
+    "/index.html": "6b92d4d6155b8b2130bea702a31095ccbecceea183a6e4632084752d53e5392e"
+  },
+  "results": [
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS blocked C: 200/400/0, restored delta 10/20/30",
+        "PASS group editor, drafts, selection, batch enable, single disable, search, dissolve, lab reset, equal 33+1, offline/recovery, weighted 100/200/300, balance B=144, roundRobin 4x64, overflow 13/51 [\n  'DistributionEdit',\n  'DistributionEdit',\n  'DistributionEdit',\n  'PipeEdit',\n  'BatchRequest',\n  'DistributionAdd',\n  'DistributionEdit',\n  'DistributionDel',\n  'PipeDel'\n]"
+      ],
+      "pass": true,
+      "labPid": 40548,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 19499
+    }
+  ]
+}

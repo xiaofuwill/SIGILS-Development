@@ -1,0 +1,38 @@
+/* Expanded regions are title-only nodes. Their outlines never intercept
+   selection rectangles, moving machines, slot drops, wiring or pane panning. */
+.canvas-app .react-flow__node-region.is-expanded { pointer-events:none !important; }
+.region-node {
+  position:relative; width:100%; box-sizing:border-box; color:var(--region-color);
+  border:1px solid currentColor; background:color-mix(in srgb,currentColor 5%,transparent);
+  font:12px/1.25 var(--mono); user-select:none;
+}
+.is-expanded > .region-node { pointer-events:none; border-style:dashed; }
+.region-titlebar {
+  box-sizing:border-box; height:35px; padding:0 8px 0 10px;
+  display:flex; align-items:center; gap:8px; cursor:grab; pointer-events:auto;
+  background:#202325; border-bottom:1px solid currentColor; border-left:4px solid currentColor;
+}
+.react-flow__node-region.region-join-target .region-node {
+  outline:3px solid #98e279; outline-offset:3px; background:#98e27919;
+}
+.region-join-target .region-titlebar { border-color:#98e279; background:#203127; }
+.region-join-target .region-caption { color:#b0fa91; font-size:0; }
+.region-join-target .region-caption::before { content:'松开加入'; font-size:14px; }
+.region-titlebar:active { cursor:grabbing; }
+.region-caption {
+  min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:14px; letter-spacing:.02em;
+}
+.region-size { color:#ddd; font-size:11px; }
+.region-fold { padding:3px 6px; font:11px/1.2 var(--mono); color:var(--signal); border:1px solid #676753; background:#272820; }
+.region-fold:hover,.region-fold:focus-visible { border-color:var(--signal); }
+.region-stats { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 14px; height:calc(100% - 35px); color:#ccc; }
+.region-stats b { color:white; font-variant-numeric:tabular-nums; }
+.region-stats .region-fault,.region-stats .region-fault b { color:#ff9292; }
+.is-expanded > .region-node .region-stats { position:absolute; top:0; right:70px; height:35px; padding:0; font-size:11px; }
+.is-expanded > .region-node .region-size { margin-right:115px; }
+.is-folded > .region-node { background:#191c1d; box-shadow:inset 0 0 0 2px #101010; }
+.react-flow__node-region.selected .region-node { border:1px solid var(--signal); outline:2px solid var(--signal); outline-offset:2px; }
+.react-flow__node-region.selected .region-caption { color:var(--signal); }
+.region-node .react-flow__handle { pointer-events:none !important; width:11px; height:11px; border-radius:0; background:var(--region-color); border:2px solid #101010; }
+.region-node .react-flow__handle.source { clip-path:polygon(0 0,100% 0,50% 100%); }

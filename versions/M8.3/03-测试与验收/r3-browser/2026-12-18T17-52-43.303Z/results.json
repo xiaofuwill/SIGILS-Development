@@ -1,0 +1,42 @@
+{
+  "started": "2026-12-18T17:52:43.303Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "rules"
+  ],
+  "dist": {
+    "/assets/index-Ctbpuc15.css": "2907bfe52f4eeeabd55e20db132b4b2bb21a33ad57b106286ca6b4e75409aec6",
+    "/assets/index-ZcvG1XCh.js": "c9b6e9d9c06f4d8960d0aa1f8e8890534957585a308c686578aeb3d7bcf9fddb",
+    "/index.html": "f28d90fe0c4f0ed84025d81b73a42299e321ac0096a7367a7e9a583ba0453c7d"
+  },
+  "results": [
+    {
+      "name": "rules",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "Errors [] writes [] rejected []"
+      ],
+      "pass": false,
+      "labPid": 8940,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   48,\n-   52,\n    28\n  ]\n\n    at file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/rules.mjs:21:10\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async itemCase (file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-case.mjs:41:5)\n    at async file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/rules.mjs:3:1",
+      "ms": 8668
+    }
+  ]
+}

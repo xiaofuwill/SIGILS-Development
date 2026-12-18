@@ -1,0 +1,42 @@
+{
+  "started": "2026-12-17T21:14:08.590Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "region-replay"
+  ],
+  "dist": {
+    "/assets/index-CgntKNO4.js": "d6cb8d0d18dc706af0a88d4e3518729e6fa6edea0f2d2b9d47f1f2b26117bd0d",
+    "/assets/index-DtQFTj5A.css": "c5c2ee6854477520bb867b54b1fce865fb5e0afe08fb0e90e6aa4cba4e26cc67",
+    "/index.html": "8c6f15933ed648fdedfd751c33ab87e3ac4318ba2ccf735ae85334733decb7f8"
+  },
+  "results": [
+    {
+      "name": "region-replay",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS removed -> join only -> persist -> same-region merge",
+        "PASS all nine toolbar actions; no overlaps [\n  'MachineEdit',\n  'MachineMerge',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest'\n]"
+      ],
+      "pass": true,
+      "labPid": 14424,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 8706
+    }
+  ]
+}

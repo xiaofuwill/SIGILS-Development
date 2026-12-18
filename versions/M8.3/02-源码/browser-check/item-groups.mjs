@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {itemCase,iron,coal} from './item-case.mjs';
+await itemCase(import.meta.url,async({page,el,button,label,edge,pipe,shot,preset,toggle,step,write,writes,queries,samples,ready})=>{
+  await preset('r3weighted');await step(1);await toggle();
+  const inspect=()=>edge('A').locator('.dist-badge').click();
+  const monitor=()=>el('.dist-inspector .dist-tabs button').last().click();
+  const config=()=>el('.dist-inspector .dist-tabs button').first().click();
+  const reserve=()=>label('统一保留 '+iron);
+  await inspect();await el('.de-matrix').waitFor();await reserve().fill('7');
+  await button('展开成员 '+iron).click();
+  await el('.de-cell').first().evaluate(e=>e.scrollIntoView({block:'center'}));await shot('matrix');await monitor();
+  await el('.dm-items .dm-counts').first().waitFor();await shot('group');
+  for(const [id,expected] of [[iron,[100,200,300]],[coal,[10,20,30]]]){
+    await el('.dm-items button[data-item-id="'+id+'"]').click();
+    await el('.dm-member .im-receipts').first().filter({hasText:'累计 '+expected[0]+' 件'}).waitFor();
+    const sample=samples.filter(s=>s.distributionDetails).at(-1).distributionDetails;
+    assert.equal(sample.rows.length,1);assert.equal(sample.rows[0].itemId,id);
+    assert.deepEqual(sample.rows[0].members.map(m=>m.total),expected);
+    const ratios=await el('.dm-member .dm-share[data-received="true"]').allTextContents();
+    assert.equal(ratios.length,3);assert(ratios[2].includes('50%'),JSON.stringify(ratios));
+    await el('.dm-member').first().scrollIntoViewIfNeeded();if(id===iron)await shot('members');
+    await button('返回物品汇总').click();
+  }
+  await config();assert.equal(await reserve().inputValue(),'7');assert.equal(writes.length,0);
+  await button('预览统一设置').click();await el('.confirm-facts').getByText(/lab:A.*保留 0.*保留 7/).waitFor();
+  await shot('batch');await button('取消').click();assert.equal(writes.length,0);
+  await button('预览统一设置').click();const req=await write(button('确认并一次提交'),'BatchRequest');
+  assert.deepEqual(req.requests.map(r=>r.type),['PipeEdit','PipeEdit','PipeEdit','DistributionEdit']);
+  assert(req.requests.slice(0,-1).every(r=>r.edits.itemRules[0].reserve===7));
+  await button('关闭分配组').click();await page.reload();await ready();await inspect();assert.equal(await reserve().inputValue(),'7');
+  await button('关闭分配组').click();await pipe('A');assert(await el('[data-field="0:reserve"]').isDisabled());
+  await button('关闭管道检查器').click();await pipe('E');await el('[data-field="0:reserve"]').fill('64');await write(el('#pipe-save'),'PipeEdit');
+  await pipe('F',true);await el('#dist-create').click();await el('.de-matrix').getByText(/原保留冲突/).waitFor();
+  await reserve().fill('32');await button('预览统一设置').click();await shot('conflict');
+  const added=await write(button('确认并一次提交'),'BatchRequest');assert.equal(added.requests.at(-1).type,'DistributionAdd');
+  assert.equal(added.requests.length,3);await button('关闭分配组').click();
+  const i=queries.length;await page.waitForTimeout(1350);assert(queries.length>i&&queries.slice(i).every(q=>!q.itemDistributionId));
+  await toggle();await button('A 离线').click();await button('A 恢复').click();await button('A 离线').waitFor();
+  await label('物品 ID').fill('test:probe');await label('操作件数').fill('19');await button('投料').click();
+  await button('来源 test:probe 库存 19').waitFor();await button('消耗').click();await button('来源 test:probe 库存 19').waitFor({state:'detached'});
+  await button('连续运行').click();await page.getByText(/第 [2-9]\d* 轮 · 运行中/).waitFor();await button('暂停').click();
+  await page.getByText(/第 \d+ 轮 · 已暂停/).waitFor();
+  console.log('Weighted receipts by item, saved-only diagnostics, conflict repair, atomic update/create, stock and pause PASS');
+});

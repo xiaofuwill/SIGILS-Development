@@ -1,0 +1,175 @@
+{
+  "started": "2026-12-18T19:20:21.685Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "rules",
+    "clipboard",
+    "item-groups",
+    "distribution",
+    "stock-policy",
+    "item-drag"
+  ],
+  "dist": {
+    "/assets/index-BAu_vonu.js": "2b183a7648d837f8ac44669eac4aad40f442fcf54cb91593ce1913b648120ce7",
+    "/assets/index-DtkLjtiA.css": "0d683ec32b3272a05d14369284ab27f6cf6a7bba53c4950f225e3614543f9ac1",
+    "/index.html": "8c4c323714a9afbf6f3f6c40b22dd6e6200175a03b80ef088c5b6b4a64d881ed"
+  },
+  "results": [
+    {
+      "name": "rules",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "A01, edits, discard, duplicate validation, monitoring, conversion, reload PASS",
+        "Confirmed [\n  'PipeEdit',\n  'PipeEdit',\n  'PipeEdit',\n  'PipeEdit',\n  'PipeEdit',\n  'PipeEdit',\n  'BatchRequest'\n] monitor 7 replies 7"
+      ],
+      "pass": true,
+      "labPid": 61312,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 16633
+    },
+    {
+      "name": "clipboard",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS Ctrl+C/V, single draft, input shortcut isolation, mixed rejection, batch 2 edits, reload"
+      ],
+      "pass": true,
+      "labPid": 46232,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 5251
+    },
+    {
+      "name": "item-groups",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "Weighted receipts by item, saved-only diagnostics, conflict repair, atomic update/create, stock and pause PASS",
+        "Confirmed [ 'BatchRequest', 'PipeEdit', 'BatchRequest' ] monitor 4 replies 4"
+      ],
+      "pass": true,
+      "labPid": 60336,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 11247
+    },
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS cross-region folding preserves four members; group locate expands without writes",
+        "PASS blocked C: 200/400/0, restored delta 10/20/30",
+        "MOVE {\n  id: 'minecraft:barrel_1',\n  releaseMs: 44,\n  maxGapMs: 7,\n  dragGapMs: 7,\n  edits: { x: -760, y: -500 }\n}",
+        "MOVE {\n  id: 'minecraft:barrel_1:g1',\n  releaseMs: 45,\n  maxGapMs: 8,\n  dragGapMs: 8,\n  edits: { x: 80, y: 100 }\n}",
+        "MOVE {\n  id: 'create:item_vault_82:g1',\n  releaseMs: 49,\n  maxGapMs: 7,\n  dragGapMs: 7,\n  edits: { x: 80, y: 100 }\n}",
+        "PASS group editor, drafts, selection, batch enable, single disable, search, dissolve, lab reset, equal 33+1, offline/recovery, weighted 100/200/300, balance B=144, roundRobin 4x64, overflow 13/51 [\n  'DistributionEdit',\n  'DistributionEdit',\n  'DistributionEdit',\n  'PipeEdit',\n  'BatchRequest',\n  'DistributionAdd',\n  'DistributionEdit',\n  'DistributionDel',\n  'PipeDel',\n  'MachineEdit',\n  'GroupEdit',\n  'GroupEdit'\n]"
+      ],
+      "pass": true,
+      "labPid": 51268,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 22590
+    },
+    {
+      "name": "stock-policy",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS validation, edit, reconnect, 96 -> 32 + 64, clear {\n  total: 64,\n  unit: 'item',\n  state: 'waiting',\n  last: 32,\n  recent5: 64,\n  ageMs: 101,\n  recent60: 64\n}"
+      ],
+      "pass": true,
+      "labPid": 56360,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 4364
+    },
+    {
+      "name": "item-drag",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "DRAG {\"id\":\"minecraft:barrel_1\",\"releases\":[43,37,37,30,30,38,30,31,37,30],\"frames\":124,\"releaseP50\":31,\"releaseP95\":43,\"gapP50\":6.9,\"gapP95\":7.1}",
+        "DRAG {\"id\":\"minecraft:barrel_1:g1\",\"releases\":[38,38,37,37,37,39,36,31,37,37],\"frames\":117,\"releaseP50\":37,\"releaseP95\":39,\"gapP50\":6.9,\"gapP95\":7.1}",
+        "DRAG {\"id\":\"create:item_vault_82:g1\",\"releases\":[43,37,50,44,43,48,43,43,43,44],\"frames\":119,\"releaseP50\":43,\"releaseP95\":50,\"gapP50\":6.9,\"gapP95\":7}",
+        "Confirmed [\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit'\n] monitor 0 replies 0"
+      ],
+      "pass": true,
+      "labPid": 50040,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 7721
+    }
+  ]
+}

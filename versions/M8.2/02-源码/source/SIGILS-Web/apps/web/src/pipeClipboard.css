@@ -1,0 +1,10 @@
+.pipe-clipboard { display: grid; gap: 6px; margin-block: 8px; padding-block: 8px; border-block: 1px solid var(--line); color: var(--text); }
+.pipe-clipboard strong, .pipe-clipboard .clip-note { color: var(--signal); }
+.pipe-clipboard .clip-buttons { display: flex; gap: 6px; }
+.pipe-clipboard button { min-width: 0; flex: 1; padding: 5px; background: var(--raised); border: 1px solid var(--line); color: var(--text); }
+.pipe-clipboard button:enabled:hover { border-color: var(--signal); color: var(--signal); }
+.pipe-clipboard button:disabled { color: var(--muted); opacity: .65; }
+.pipe-clipboard .clip-summary { color: var(--muted); font-size: 11px; min-width: 0; }
+.pipe-clipboard .clip-summary > div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pipe-clipboard #pipe-batch-save:enabled { background: var(--signal); color: var(--bg); }
+.pipe-clipboard [role=status] { color: #f3c275; overflow-wrap: anywhere; }

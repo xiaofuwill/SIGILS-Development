@@ -1,0 +1,4019 @@
+[
+  {
+    "request": {
+      "type": "SessionJoin",
+      "stockPolicy": 1,
+      "sessionId": "LABX",
+      "distributionPolicy": 1,
+      "reqId": "d1",
+      "v": 2
+    },
+    "reply": {
+      "v": 2,
+      "type": "ConfirmationResponse",
+      "respondingTo": "SessionJoin",
+      "reqId": "d1",
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionAdd",
+      "distributionId": "dist:iron",
+      "distribution": {
+        "mode": "equal",
+        "name": "铁锭",
+        "limit": 10,
+        "intervalTicks": 0,
+        "enabled": false,
+        "members": [
+          {
+            "pipeId": "a",
+            "weight": 1
+          },
+          {
+            "pipeId": "b",
+            "weight": 1
+          },
+          {
+            "pipeId": "c",
+            "weight": 1
+          }
+        ]
+      },
+      "reqId": "d2",
+      "v": 2
+    },
+    "reply": {
+      "v": 2,
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionAdd",
+      "reqId": "d2",
+      "ok": false,
+      "error": "UnknownError",
+      "message": "M8.2 controller snapshot required before distribution edits"
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d3",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d3",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {},
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "id": "create:fluid_tank_1",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ]
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "id": "minecraft:chest_1",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ]
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "id": "minecraft:barrel_0",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ]
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "id": "create:fluid_tank_0",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ]
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "id": "minecraft:barrel_9",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ]
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "id": "minecraft:chest_0",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ]
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "id": "minecraft:furnace_0",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ]
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "BatchRequest",
+      "requests": [
+        {
+          "type": "PipeAdd",
+          "pipe": {
+            "id": "a",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:chest_1:g1",
+            "mode": "natural",
+            "stockItem": "minecraft:iron_ingot",
+            "reserve": 2
+          },
+          "reqId": "child0"
+        },
+        {
+          "type": "PipeAdd",
+          "pipe": {
+            "id": "b",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:barrel_0:g1",
+            "mode": "natural",
+            "stockItem": "minecraft:iron_ingot",
+            "reserve": 2
+          },
+          "reqId": "child1"
+        },
+        {
+          "type": "PipeAdd",
+          "pipe": {
+            "id": "c",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:furnace_0:g1",
+            "mode": "natural",
+            "stockItem": "minecraft:iron_ingot",
+            "reserve": 2
+          },
+          "reqId": "child2"
+        },
+        {
+          "type": "DistributionAdd",
+          "distributionId": "dist:iron",
+          "distribution": {
+            "mode": "equal",
+            "name": "铁锭",
+            "limit": 10,
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "pipeId": "a",
+                "weight": 1
+              },
+              {
+                "pipeId": "b",
+                "weight": 1
+              },
+              {
+                "pipeId": "c",
+                "weight": 1
+              }
+            ]
+          },
+          "reqId": "child3"
+        }
+      ],
+      "reqId": "d4",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d4",
+      "type": "ConfirmationResponse",
+      "respondingTo": "BatchRequest",
+      "diff": [
+        {
+          "pipes": {
+            "a": [
+              {
+                "mode": "natural",
+                "reserve": 2,
+                "stockItem": "minecraft:iron_ingot",
+                "from": "minecraft:chest_0:g1",
+                "to": "minecraft:chest_1:g1",
+                "id": "a"
+              }
+            ]
+          }
+        },
+        {
+          "pipes": {
+            "b": [
+              {
+                "mode": "natural",
+                "reserve": 2,
+                "stockItem": "minecraft:iron_ingot",
+                "from": "minecraft:chest_0:g1",
+                "to": "minecraft:barrel_0:g1",
+                "id": "b"
+              }
+            ]
+          }
+        },
+        {
+          "pipes": {
+            "c": [
+              {
+                "mode": "natural",
+                "reserve": 2,
+                "stockItem": "minecraft:iron_ingot",
+                "from": "minecraft:chest_0:g1",
+                "to": "minecraft:furnace_0:g1",
+                "id": "c"
+              }
+            ]
+          }
+        },
+        {
+          "distributions": {
+            "dist:iron": [
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "equal",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "a"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d5",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d5",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "BatchRequest",
+      "requests": [
+        {
+          "type": "DistributionEdit",
+          "distributionId": "dist:iron",
+          "distribution": {
+            "mode": "equal",
+            "name": "铁锭",
+            "limit": 200,
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "pipeId": "a",
+                "weight": 1
+              },
+              {
+                "pipeId": "b",
+                "weight": 1
+              },
+              {
+                "pipeId": "c",
+                "weight": 1
+              }
+            ]
+          },
+          "reqId": "child0"
+        },
+        {
+          "type": "PipeEdit",
+          "pipeId": "b",
+          "edits": {
+            "priority": 100
+          },
+          "reqId": "child1"
+        }
+      ],
+      "reqId": "d6",
+      "v": 2
+    },
+    "reply": {
+      "diff": [],
+      "error": "UnknownError",
+      "reqId": "d6",
+      "type": "ConfirmationResponse",
+      "respondingTo": "BatchRequest",
+      "message": "distribution dist:iron, pipe b: priority differs from a",
+      "v": 2,
+      "ok": false
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d7",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d7",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionEdit",
+      "distributionId": "dist:iron",
+      "distribution": {
+        "mode": "weighted",
+        "name": "铁锭",
+        "limit": 10,
+        "intervalTicks": 0,
+        "enabled": false,
+        "members": [
+          {
+            "pipeId": "a",
+            "weight": 1
+          },
+          {
+            "pipeId": "b",
+            "weight": 2
+          },
+          {
+            "pipeId": "c",
+            "weight": 3
+          }
+        ]
+      },
+      "reqId": "d8",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d8",
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionEdit",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "weighted",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "a"
+                  },
+                  {
+                    "weight": 2,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 3,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d9",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d9",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "weighted",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 2,
+                "pipeId": "b"
+              },
+              {
+                "weight": 3,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "id": "create:fluid_tank_1",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ]
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "id": "minecraft:chest_1",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ]
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "id": "minecraft:barrel_0",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ]
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "id": "create:fluid_tank_0",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ]
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "id": "minecraft:barrel_9",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ]
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "id": "minecraft:chest_0",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ]
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "id": "minecraft:furnace_0",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ]
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionEdit",
+      "distributionId": "dist:iron",
+      "distribution": {
+        "mode": "equal",
+        "name": "铁锭",
+        "limit": 10,
+        "intervalTicks": 0,
+        "enabled": true,
+        "members": [
+          {
+            "pipeId": "a",
+            "weight": 1
+          },
+          {
+            "pipeId": "b",
+            "weight": 1
+          },
+          {
+            "pipeId": "c",
+            "weight": 1
+          }
+        ]
+      },
+      "reqId": "d10",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d10",
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionEdit",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "equal",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "a"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": true
+              }
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d11",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d11",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": true,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "MonitorGet",
+      "groupIds": [],
+      "reqId": "d12",
+      "v": 2
+    },
+    "reply": {
+      "distributions": {
+        "dist:iron": {
+          "recent60": 0,
+          "available": 0,
+          "total": 0,
+          "state": "idle",
+          "enabled": true,
+          "recent5": 0,
+          "members": [
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "idle",
+              "pipeId": "a"
+            },
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "idle",
+              "pipeId": "b"
+            },
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "idle",
+              "pipeId": "c"
+            }
+          ]
+        }
+      },
+      "reqId": "d12",
+      "pipes": {
+        "lab:input": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "b": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "a": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "c": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "lab:fluid": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "fluid",
+          "recent5": 0
+        },
+        "lab:output": {
+          "recent60": 0,
+          "total": 0,
+          "state": "idle",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        }
+      },
+      "type": "MonitorSample",
+      "ok": true,
+      "v": 2,
+      "groups": {}
+    }
+  },
+  {
+    "request": {
+      "type": "SessionJoin",
+      "stockPolicy": 1,
+      "sessionId": "LABX",
+      "distributionPolicy": 1,
+      "reqId": "d13",
+      "v": 2
+    },
+    "reply": {
+      "v": 2,
+      "type": "ConfirmationResponse",
+      "respondingTo": "SessionJoin",
+      "reqId": "d13",
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d14",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d14",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": true,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "MonitorGet",
+      "groupIds": [
+        "minecraft:chest_0:g1",
+        "minecraft:chest_1:g1",
+        "minecraft:barrel_0:g1",
+        "minecraft:furnace_0:g1"
+      ],
+      "reqId": "d15",
+      "v": 2
+    },
+    "reply": {
+      "distributions": {
+        "dist:iron": {
+          "recent60": 93,
+          "available": 3,
+          "total": 93,
+          "state": "waiting",
+          "enabled": true,
+          "recent5": 93,
+          "members": [
+            {
+              "recent60": 31,
+              "total": 31,
+              "recent5": 31,
+              "state": "waiting",
+              "pipeId": "a"
+            },
+            {
+              "recent60": 31,
+              "total": 31,
+              "recent5": 31,
+              "state": "waiting",
+              "pipeId": "b"
+            },
+            {
+              "recent60": 31,
+              "total": 31,
+              "recent5": 31,
+              "state": "waiting",
+              "pipeId": "c"
+            }
+          ]
+        }
+      },
+      "reqId": "d15",
+      "pipes": {
+        "lab:input": {
+          "recent60": 0,
+          "total": 0,
+          "state": "filtered",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "b": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "a": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "c": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "lab:fluid": {
+          "recent60": 0,
+          "total": 0,
+          "state": "blocked",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "fluid",
+          "recent5": 0
+        },
+        "lab:output": {
+          "recent60": 0,
+          "total": 0,
+          "state": "empty",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        }
+      },
+      "type": "MonitorSample",
+      "ok": true,
+      "v": 2,
+      "groups": {
+        "minecraft:furnace_0:g1": {
+          "items": [
+            {
+              "name": "minecraft:iron_ingot",
+              "count": 31
+            }
+          ],
+          "other": 0,
+          "state": "ok"
+        },
+        "minecraft:barrel_0:g1": {
+          "items": [
+            {
+              "name": "minecraft:iron_ingot",
+              "count": 31
+            }
+          ],
+          "other": 0,
+          "state": "ok"
+        },
+        "minecraft:chest_1:g1": {
+          "items": [
+            {
+              "name": "minecraft:iron_ingot",
+              "count": 31
+            }
+          ],
+          "other": 0,
+          "state": "ok"
+        },
+        "minecraft:chest_0:g1": {
+          "items": [
+            {
+              "name": "minecraft:gold_ingot",
+              "count": 32
+            },
+            {
+              "name": "minecraft:copper_ingot",
+              "count": 16
+            },
+            {
+              "name": "minecraft:coal",
+              "count": 8
+            }
+          ],
+          "other": 2,
+          "state": "ok"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": {
+      "dist:iron": {
+        "name": "铁锭",
+        "limit": 10,
+        "mode": "equal",
+        "intervalTicks": 0,
+        "members": [
+          {
+            "weight": 1,
+            "pipeId": "a"
+          },
+          {
+            "weight": 1,
+            "pipeId": "b"
+          },
+          {
+            "weight": 1,
+            "pipeId": "c"
+          }
+        ],
+        "enabled": true
+      }
+    },
+    "sample": {
+      "recent60": 93,
+      "available": 3,
+      "total": 93,
+      "state": "waiting",
+      "enabled": true,
+      "recent5": 93,
+      "members": [
+        {
+          "recent60": 31,
+          "total": 31,
+          "recent5": 31,
+          "state": "waiting",
+          "pipeId": "a"
+        },
+        {
+          "recent60": 31,
+          "total": 31,
+          "recent5": 31,
+          "state": "waiting",
+          "pipeId": "b"
+        },
+        {
+          "recent60": 31,
+          "total": 31,
+          "recent5": 31,
+          "state": "waiting",
+          "pipeId": "c"
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionEdit",
+      "distributionId": "dist:iron",
+      "distribution": {
+        "mode": "equal",
+        "name": "铁锭",
+        "limit": 10,
+        "intervalTicks": 0,
+        "enabled": false,
+        "members": [
+          {
+            "pipeId": "a",
+            "weight": 1
+          },
+          {
+            "pipeId": "b",
+            "weight": 1
+          },
+          {
+            "pipeId": "c",
+            "weight": 1
+          }
+        ]
+      },
+      "reqId": "d16",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d16",
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionEdit",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "equal",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "a"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d17",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d17",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "id": "create:fluid_tank_1",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ]
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "id": "minecraft:chest_1",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ]
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "id": "minecraft:barrel_0",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ]
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "id": "create:fluid_tank_0",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ]
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "id": "minecraft:barrel_9",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ]
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "id": "minecraft:chest_0",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ]
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "id": "minecraft:furnace_0",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ]
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionDel",
+      "distributionId": "dist:iron",
+      "reqId": "d18",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d18",
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionDel",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d19",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d19",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {},
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "DistributionAdd",
+      "distributionId": "dist:iron",
+      "distribution": {
+        "mode": "equal",
+        "name": "铁锭",
+        "limit": 10,
+        "intervalTicks": 0,
+        "enabled": false,
+        "members": [
+          {
+            "pipeId": "a",
+            "weight": 1
+          },
+          {
+            "pipeId": "b",
+            "weight": 1
+          },
+          {
+            "pipeId": "c",
+            "weight": 1
+          }
+        ]
+      },
+      "reqId": "d20",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d20",
+      "type": "ConfirmationResponse",
+      "respondingTo": "DistributionAdd",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "equal",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "a"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d21",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d21",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "a"
+              },
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "a": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:chest_1:g1",
+            "id": "a"
+          },
+          "c": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "id": "create:fluid_tank_1",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ]
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "id": "minecraft:chest_1",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ]
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "id": "minecraft:barrel_0",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ]
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "id": "create:fluid_tank_0",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ]
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "id": "minecraft:barrel_9",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ]
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "id": "minecraft:chest_0",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ]
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "id": "minecraft:furnace_0",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ]
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "MonitorGet",
+      "groupIds": [],
+      "reqId": "d22",
+      "v": 2
+    },
+    "reply": {
+      "distributions": {
+        "dist:iron": {
+          "recent60": 0,
+          "available": 0,
+          "total": 0,
+          "state": "paused",
+          "enabled": false,
+          "recent5": 0,
+          "members": [
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "paused",
+              "pipeId": "a"
+            },
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "paused",
+              "pipeId": "b"
+            },
+            {
+              "recent60": 0,
+              "total": 0,
+              "recent5": 0,
+              "state": "paused",
+              "pipeId": "c"
+            }
+          ]
+        }
+      },
+      "reqId": "d22",
+      "pipes": {
+        "lab:input": {
+          "recent60": 0,
+          "total": 0,
+          "state": "filtered",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        },
+        "b": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "a": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "c": {
+          "recent60": 31,
+          "total": 31,
+          "state": "idle",
+          "last": 1,
+          "ageMs": 701,
+          "unit": "item",
+          "recent5": 31
+        },
+        "lab:fluid": {
+          "recent60": 0,
+          "total": 0,
+          "state": "blocked",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "fluid",
+          "recent5": 0
+        },
+        "lab:output": {
+          "recent60": 0,
+          "total": 0,
+          "state": "empty",
+          "last": 0,
+          "ageMs": -1,
+          "unit": "item",
+          "recent5": 0
+        }
+      },
+      "type": "MonitorSample",
+      "ok": true,
+      "v": 2,
+      "groups": {}
+    }
+  },
+  {
+    "request": {
+      "type": "PipeDel",
+      "pipeId": "a",
+      "reqId": "d23",
+      "v": 2
+    },
+    "reply": {
+      "reqId": "d23",
+      "type": "ConfirmationResponse",
+      "respondingTo": "PipeDel",
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              {
+                "name": "铁锭",
+                "limit": 10,
+                "mode": "equal",
+                "intervalTicks": 0,
+                "members": [
+                  {
+                    "weight": 1,
+                    "pipeId": "b"
+                  },
+                  {
+                    "weight": 1,
+                    "pipeId": "c"
+                  }
+                ],
+                "enabled": false
+              }
+            ]
+          },
+          "pipes": {
+            "a": [
+              {
+                "mode": "natural",
+                "reserve": 2,
+                "stockItem": "minecraft:iron_ingot",
+                "from": "minecraft:chest_0:g1",
+                "to": "minecraft:chest_1:g1",
+                "id": "a"
+              },
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "v": 2,
+      "ok": true
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d24",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d24",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {
+          "dist:iron": {
+            "name": "铁锭",
+            "limit": 10,
+            "mode": "equal",
+            "intervalTicks": 0,
+            "enabled": false,
+            "members": [
+              {
+                "weight": 1,
+                "pipeId": "b"
+              },
+              {
+                "weight": 1,
+                "pipeId": "c"
+              }
+            ]
+          }
+        },
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "b": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:barrel_0:g1",
+            "id": "b"
+          },
+          "c": {
+            "from": "minecraft:chest_0:g1",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ],
+            "id": "create:fluid_tank_1"
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ],
+            "id": "minecraft:chest_1"
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ],
+            "id": "minecraft:barrel_0"
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ],
+            "id": "create:fluid_tank_0"
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ],
+            "id": "minecraft:barrel_9"
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ],
+            "id": "minecraft:chest_0"
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ],
+            "id": "minecraft:furnace_0"
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "type": "PipeDel",
+      "pipeId": "b",
+      "reqId": "d25",
+      "v": 2
+    },
+    "reply": {
+      "diff": [
+        {
+          "distributions": {
+            "dist:iron": [
+              0,
+              0,
+              0
+            ]
+          },
+          "pipes": {
+            "b": [
+              {
+                "from": "minecraft:chest_0:g1",
+                "reserve": 2,
+                "stockItem": "minecraft:iron_ingot",
+                "mode": "natural",
+                "to": "minecraft:barrel_0:g1",
+                "id": "b"
+              },
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "ok": true,
+      "reqId": "d25",
+      "type": "ConfirmationResponse",
+      "respondingTo": "PipeDel",
+      "message": "Automatically dissolved distributions: dist:iron",
+      "v": 2,
+      "dissolvedDistributionIds": [
+        "dist:iron"
+      ]
+    }
+  },
+  {
+    "request": {
+      "type": "FactoryGet",
+      "reqId": "d26",
+      "v": 2
+    },
+    "reply": {
+      "stockPolicy": 1,
+      "distributionPolicy": 1,
+      "reqId": "d26",
+      "type": "ConfirmationResponse",
+      "respondingTo": "FactoryGet",
+      "ok": true,
+      "v": 2,
+      "factory": {
+        "distributions": {},
+        "pipes": {
+          "lab:input": {
+            "filter": "minecraft:iron_ore",
+            "from": "minecraft:chest_0:g1",
+            "mode": "natural",
+            "to": "minecraft:furnace_0:g1",
+            "id": "lab:input"
+          },
+          "c": {
+            "mode": "natural",
+            "reserve": 2,
+            "stockItem": "minecraft:iron_ingot",
+            "from": "minecraft:chest_0:g1",
+            "to": "minecraft:furnace_0:g1",
+            "id": "c"
+          },
+          "lab:fluid": {
+            "filter": "",
+            "from": "create:fluid_tank_0:fluids",
+            "nickname": "冷却回路",
+            "to": "create:fluid_tank_1:fluids",
+            "id": "lab:fluid"
+          },
+          "lab:output": {
+            "filter": "",
+            "from": "minecraft:furnace_0:g3",
+            "mode": "spread",
+            "to": "minecraft:barrel_0:g1",
+            "id": "lab:output"
+          }
+        },
+        "machines": {
+          "create:fluid_tank_1": {
+            "x": 460,
+            "y": -115,
+            "nickname": "储液罐",
+            "id": "create:fluid_tank_1",
+            "groups": [
+              "create:fluid_tank_1:fluids"
+            ]
+          },
+          "minecraft:chest_1": {
+            "x": 820,
+            "y": 40,
+            "nickname": "备用箱",
+            "id": "minecraft:chest_1",
+            "groups": [
+              "minecraft:chest_1:g1"
+            ]
+          },
+          "minecraft:barrel_0": {
+            "x": 820,
+            "y": 340,
+            "nickname": "成品桶",
+            "id": "minecraft:barrel_0",
+            "groups": [
+              "minecraft:barrel_0:g1"
+            ]
+          },
+          "create:fluid_tank_0": {
+            "x": 40,
+            "y": -115,
+            "nickname": "冷却液",
+            "id": "create:fluid_tank_0",
+            "groups": [
+              "create:fluid_tank_0:fluids"
+            ]
+          },
+          "minecraft:barrel_9": {
+            "x": 40,
+            "y": 95,
+            "nickname": "离线缓存",
+            "id": "minecraft:barrel_9",
+            "groups": [
+              "minecraft:barrel_9:g1"
+            ]
+          },
+          "minecraft:chest_0": {
+            "x": 40,
+            "y": 340,
+            "nickname": "原料箱",
+            "id": "minecraft:chest_0",
+            "groups": [
+              "minecraft:chest_0:g1"
+            ]
+          },
+          "minecraft:furnace_0": {
+            "x": 460,
+            "y": 120,
+            "nickname": "熔炉",
+            "id": "minecraft:furnace_0",
+            "groups": [
+              "minecraft:furnace_0:g1",
+              "minecraft:furnace_0:g2",
+              "minecraft:furnace_0:g3"
+            ]
+          }
+        },
+        "missing": {
+          "minecraft:barrel_9": true
+        },
+        "available": {
+          "create:item_vault_54": true,
+          "create:item_vault_55": true,
+          "minecraft:barrel_1": true,
+          "create:packager_1": true,
+          "create:packager_0": true,
+          "minecraft:hopper_0": true
+        },
+        "groups": {
+          "minecraft:barrel_9:g1": {
+            "autoFull": {
+              "minecraft:barrel_9": 9
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_9",
+                1,
+                9
+              ]
+            ],
+            "id": "minecraft:barrel_9:g1"
+          },
+          "minecraft:chest_0:g1": {
+            "autoFull": {
+              "minecraft:chest_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_0:g1"
+          },
+          "minecraft:furnace_0:g3": {
+            "nickname": "Result",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                3,
+                3
+              ]
+            ],
+            "id": "minecraft:furnace_0:g3"
+          },
+          "minecraft:chest_1:g1": {
+            "autoFull": {
+              "minecraft:chest_1": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:chest_1",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:chest_1:g1"
+          },
+          "minecraft:furnace_0:g2": {
+            "nickname": "Fuel",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                2,
+                2
+              ]
+            ],
+            "id": "minecraft:furnace_0:g2"
+          },
+          "create:fluid_tank_0:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_0"
+              ]
+            ],
+            "id": "create:fluid_tank_0:fluids"
+          },
+          "create:fluid_tank_1:fluids": {
+            "fluid": true,
+            "nickname": "Fluid tank",
+            "ranges": [
+              [
+                "create:fluid_tank_1"
+              ]
+            ],
+            "id": "create:fluid_tank_1:fluids"
+          },
+          "minecraft:furnace_0:g1": {
+            "nickname": "Top",
+            "ranges": [
+              [
+                "minecraft:furnace_0",
+                1,
+                1
+              ]
+            ],
+            "id": "minecraft:furnace_0:g1"
+          },
+          "minecraft:barrel_0:g1": {
+            "autoFull": {
+              "minecraft:barrel_0": 27
+            },
+            "nickname": "Inventory",
+            "ranges": [
+              [
+                "minecraft:barrel_0",
+                1,
+                27
+              ]
+            ],
+            "id": "minecraft:barrel_0:g1"
+          }
+        }
+      }
+    }
+  }
+]

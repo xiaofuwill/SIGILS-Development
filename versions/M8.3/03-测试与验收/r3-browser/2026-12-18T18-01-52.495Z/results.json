@@ -1,0 +1,44 @@
+{
+  "started": "2026-12-18T18:01:52.495Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "item-drag"
+  ],
+  "dist": {
+    "/assets/index-oOjSA87G.js": "7c41150d8ca703af7094d08d10f95e30a2a9954a514cdcde8fe31c3db0c78bf7",
+    "/assets/index-RNd8S5Kc.css": "e8ab208643592b21671697ebd89852c969df5b4d580b8ff206bd9c921b8069b9",
+    "/index.html": "bc286a36e8ab941fd3aa4d518c468c7ef126cdad2d61a552d3c4c889845d1234"
+  },
+  "results": [
+    {
+      "name": "item-drag",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "DRAG {\"id\":\"minecraft:barrel_1\",\"releases\":[57,37,31,38,31,31,36,30,31,45],\"frames\":116,\"releaseP50\":31,\"releaseP95\":57,\"gapP50\":6.9,\"gapP95\":7.1}",
+        "DRAG {\"id\":\"minecraft:barrel_1:g1\",\"releases\":[45,38,36,38,44,38,44,38,30,38],\"frames\":114,\"releaseP50\":38,\"releaseP95\":45,\"gapP50\":6.9,\"gapP95\":7.1}",
+        "DRAG {\"id\":\"create:item_vault_82:g1\",\"releases\":[36,44,43,44,43,44,43,51,44,36],\"frames\":123,\"releaseP50\":43,\"releaseP95\":51,\"gapP50\":7,\"gapP95\":7.1}",
+        "Confirmed [\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit',\n  'GroupEdit',   'GroupEdit',   'GroupEdit'\n] monitor 0 replies 0"
+      ],
+      "pass": true,
+      "labPid": 41504,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 7341
+    }
+  ]
+}

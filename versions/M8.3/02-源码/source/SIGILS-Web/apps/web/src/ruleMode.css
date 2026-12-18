@@ -1,0 +1,18 @@
+.canvas-app .pipe-col{width:min(400px,calc(100vw - 24px));scroll-padding-top:78px}
+.pipe-col .rule-top{position:sticky;top:0;z-index:4;border-top:2px solid var(--signal);background:#1b1c1e;box-shadow:0 6px 12px #0005;padding:10px 12px 0}
+.rule-top header,.rule-mode header,.rule-actions,.rule-source{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rule-top header strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.rule-top header span{color:#9ed9e4;font:11px var(--mono);flex:none}
+.rule-top .dist-tabs{margin:5px 0 0}
+.rule-mode{margin:12px 0 6px;border-top:1px solid #454848;padding-top:10px}
+.rule-mode header strong{color:#f6df85}
+.rule-actions>button{flex:1}
+.rule-source{font-size:11px;color:var(--muted);margin-bottom:6px}
+.rule-source button{padding:3px 7px;font-size:11px}
+.pipe-col [hidden]{display:none!important}
+.pipe-col .rule-save{position:sticky;bottom:0;background:var(--panel);z-index:2;padding:8px 0;box-shadow:0 -4px 10px var(--panel)}
+.pipe-col .rule-save>button{margin:0}
+.pipe-col .rule-save>button:first-child{flex:2}
+.pipe-col .rule-save>button:last-child{flex:1}
+@media(max-width:900px){.canvas-app:has(.pipe-col) .float-panel.left{display:none}}
+@media(max-width:600px){.canvas-app:has(.pipe-col) .react-flow__panel.float-panel.right{margin-top:var(--top)}.canvas-app .pipe-col{max-height:var(--available)}}

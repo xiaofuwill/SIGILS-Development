@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-18T05:15:00.642Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "distribution"
+  ],
+  "dist": {
+    "/assets/index-CezElDYd.js": "63cc8cb74a13ed5dd3b126224fa4a42e31eba30b301ce1816f8fb7d1ddea962f",
+    "/assets/index-DlYThUWm.css": "464dc6d19d439e44255d5a2c762a82b4971e7bb66abbf7504fa944e6339eee9f",
+    "/index.html": "963d0a6ee95b09ba0d8fa0670b629edcad421a002c380aa5e9c200a261f67cf5"
+  },
+  "results": [
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS cross-region folding preserves four members; group locate expands without writes",
+        "PASS blocked C: 200/400/0, restored delta 10/20/30"
+      ],
+      "pass": false,
+      "labPid": 32568,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "error": "page.waitForFunction: Timeout 8500ms exceeded.\n    at E:\\deepseek工作区\\1号工作区\\sigils-M8.2\\02-源码\\browser-check\\distribution.mjs:91:16",
+      "ms": 30845
+    }
+  ]
+}

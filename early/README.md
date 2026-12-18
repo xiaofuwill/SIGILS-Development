@@ -4,7 +4,7 @@
 
 - 共 17 个目录：**15 个开发版本目录**（CC v3、CC v3.1、CC v4.3 源码、CC v4.3 测试部署［内含 0.1/0.2 两套］、Web 编辑器 M0–M4、M5.1–M5.4、M5.5、M6.2.1、M6.2.2、M6.2.2.2、M6.2.2.4、M6.2.2.4.1、M6.2.2.4.2、M6.2.2.4.3、M7-UTF8），另有 1 个基准包 [Baseline-B0](Baseline-B0/README.md) 与 1 份交接资料 [Handoff](Handoff/README.md)。
 - 两个桌面目录的 **172 个原始文件**全部保留在 `early/originals/`，SHA-256 见 [ORIGINAL-FILES.sha256](ORIGINAL-FILES.sha256)；各版本目录是便于阅读的解压副本加上原始 ZIP。
-- 之后的 M7.3-Lab 至 M8.1 六个阶段版本见仓库根 [README.md](../README.md) 与 `versions/`；本目录不包含开发中的 M8.2。
+- 之后的 M7.3-Lab 至 M8.3 八个阶段版本见仓库根 [README.md](../README.md) 与 `versions/`；本目录仅收录更早的桌面开发快照。
 - 这里的 CC v3 / v3.1 / v4.3、M0–M7-UTF8 等名称来自作者自己的迭代记录，**不代表上游 [fechan/SIGILS](https://github.com/fechan/SIGILS) 的发布版本**。来源、修改与许可声明见仓库根 [NOTICE.md](../NOTICE.md) 与 [LICENSE](../LICENSE)。
 
 ## 版本一览

@@ -1,0 +1,39 @@
+.distribution-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.distribution-editor :is(.field-label, .muted, .wide-button) { margin: 0; }
+.distribution-editor .filter-input { display: block; min-width: 0; width: 100%; padding: 5px 6px; margin: 3px 0 0; }
+.distribution-editor .secondary-button, .distribution-editor .danger-button { padding: 4px 7px; }
+.de-line, .de-row, .de-weight, .de-add, .de-actions { display: flex; align-items: center; gap: 5px; }
+.de-line { justify-content: space-between; flex-wrap: wrap; }
+.de-line strong, .de-warn, .de-meta b { color: var(--signal); }
+.de-line input { margin: 0; vertical-align: middle; }
+.de-modes, .de-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.de-modes { grid-template-columns: 1fr 1fr 1fr 1.6fr 1fr; gap: 3px; }
+.distribution-editor .de-modes button { padding: 6px 0; min-width: 0; }
+.distribution-editor .de-modes button[aria-pressed=true] { color: var(--signal); border-color: var(--signal); background: #303021; }
+.de-tip, .de-source, .de-errors, .de-warn, .de-meta, .de-rate { font-size: 11px; line-height: 1.6; }
+.de-tip, .de-source { color: #c2dfea; }
+.de-source, .de-errors { padding: 6px 8px; border-left: 2px solid var(--item); background: #192225; }
+.de-errors { background: #261b1b; border-color: var(--danger); color: #ff9a9a; }
+.de-errors > div + div { border-top: 1px solid #553434; padding-top: 4px; margin-top: 4px; }
+.distribution-editor .de-add select { flex: 1; margin-top: 0; }
+.de-member { border: 1px solid var(--line); padding: 6px; background: #1c1c1c; }
+.de-member.de-over { border-color: var(--signal); background: #29291d; }
+.de-row strong { flex: 1; min-width: 0; }
+.de-handle { color: var(--muted); white-space: nowrap; padding: 3px; }
+.de-handle[draggable=true] { cursor: grab; }
+.de-handle[draggable=true]:hover, .de-weight b, .de-rate b { color: var(--signal); }
+.de-meta { color: var(--muted); margin-top: 3px; }
+.de-rate { color: #c2dfea; }
+.de-weight { gap: 8px; margin-top: 4px; }
+.distribution-editor .de-weight input { display: inline-block; width: 62px; margin: 0; }
+.de-track { flex: 1; background: #383838; height: 6px; }
+.de-track > span { display: block; background: var(--item); height: 100%; }
+.de-weight b { text-align: right; min-width: 7ch; }
+.de-actions { position: sticky; bottom: 0; padding: 7px 0; border-top: 1px solid var(--line); background: var(--panel); }
+.de-actions .wide-button { flex: 1; padding: 5px 3px; }

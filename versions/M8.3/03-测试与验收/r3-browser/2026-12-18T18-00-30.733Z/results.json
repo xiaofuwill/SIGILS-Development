@@ -1,0 +1,43 @@
+{
+  "started": "2026-12-18T18:00:30.733Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "item-drag"
+  ],
+  "dist": {
+    "/assets/index-oOjSA87G.js": "7c41150d8ca703af7094d08d10f95e30a2a9954a514cdcde8fe31c3db0c78bf7",
+    "/assets/index-RNd8S5Kc.css": "e8ab208643592b21671697ebd89852c969df5b4d580b8ff206bd9c921b8069b9",
+    "/index.html": "bc286a36e8ab941fd3aa4d518c468c7ef126cdad2d61a552d3c4c889845d1234"
+  },
+  "results": [
+    {
+      "name": "item-drag",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "DRAG {\"id\":\"minecraft:barrel_1\",\"releases\":[51,37,30,44,31,30,38,44,44,31],\"frames\":116,\"releaseP50\":37,\"releaseP95\":51,\"gapP50\":6.9,\"gapP95\":7}",
+        "Errors [] writes [\n  'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit',\n  'MachineEdit', 'MachineEdit',\n  'GroupEdit',   'GroupEdit'\n] rejected []"
+      ],
+      "pass": false,
+      "labPid": 57340,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(req.edits.x%20===0 && req.edits.y%20===0)\n\n    at file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-drag.mjs:29:7\n    at async itemCase (file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-case.mjs:41:5)\n    at async file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-drag.mjs:4:1",
+      "ms": 4962
+    }
+  ]
+}

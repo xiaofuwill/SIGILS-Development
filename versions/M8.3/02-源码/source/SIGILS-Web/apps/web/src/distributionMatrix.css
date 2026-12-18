@@ -1,0 +1,16 @@
+.de-matrix, .de-item, .de-cells { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.de-matrix { font-size:12px; line-height:1.55; }
+.de-item { padding:7px; border:1px solid var(--line); background:#172124; }
+.de-item[data-state=extra] { border-color:var(--signal); }
+.de-item[data-state=removed] { background:#2b201c; }
+.de-expand { min-width:0; flex:1; text-align:left; color:#9fdee7; background:none; border:none; padding:4px 0; overflow-wrap:anywhere; }
+.de-expand:hover, .de-expand[aria-expanded=true] { color:var(--signal); }
+.de-expand code { font:600 12px var(--mono); }
+.de-reserve { font-size:11px; }
+.distribution-editor .de-reserve input { width:10ch; display:inline-block; margin:0; }
+.de-cell { padding:6px; border-left:2px solid var(--item); background:#1c1c1c; }
+.de-cell b { min-width:0; flex:1; }
+.de-inputs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:5px; font-size:11px; }
+.de-matrix .de-add input { flex:1; margin:0; }
+.de-matrix .de-warn button { margin:2px 2px 0; }
+.dist-issues { overflow-wrap:anywhere; }

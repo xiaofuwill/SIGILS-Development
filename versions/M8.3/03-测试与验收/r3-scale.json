@@ -1,0 +1,566 @@
+[
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 1,
+    "items": 1,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 5,
+    "ms": [
+      28.25,
+      12.36,
+      15.13,
+      12.41,
+      11.66
+    ],
+    "median_ms": 12.41,
+    "json_bytes": {
+      "summary": 189,
+      "rows": 429,
+      "member_focus": null
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 4,
+    "items": 1,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 20,
+    "ms": [
+      20.68,
+      18.22,
+      13.39,
+      15.51,
+      12.9
+    ],
+    "median_ms": 15.51,
+    "json_bytes": {
+      "summary": 838,
+      "rows": 1006,
+      "member_focus": 1802
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 8,
+    "items": 1,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 40,
+    "ms": [
+      26.52,
+      13.67,
+      12.68,
+      14.61,
+      14.93
+    ],
+    "median_ms": 14.61,
+    "json_bytes": {
+      "summary": 1478,
+      "rows": 1646,
+      "member_focus": 3226
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 1,
+    "items": 4,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 20,
+    "ms": [
+      30.67,
+      13.5,
+      15.83,
+      11.93,
+      15.27
+    ],
+    "median_ms": 15.27,
+    "json_bytes": {
+      "summary": 192,
+      "rows": 1458,
+      "member_focus": null
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 4,
+    "items": 4,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 80,
+    "ms": [
+      22.88,
+      14.69,
+      17.94,
+      15.11,
+      12.97
+    ],
+    "median_ms": 15.11,
+    "json_bytes": {
+      "summary": 862,
+      "rows": 1315,
+      "member_focus": 2306
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 8,
+    "items": 4,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 160,
+    "ms": [
+      24.87,
+      16.81,
+      13.69,
+      12.31,
+      12.34
+    ],
+    "median_ms": 13.69,
+    "json_bytes": {
+      "summary": 1529,
+      "rows": 1982,
+      "member_focus": 4237
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 1,
+    "items": 16,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 80,
+    "ms": [
+      27.26,
+      16.09,
+      15.17,
+      12.76,
+      13.41
+    ],
+    "median_ms": 15.17,
+    "json_bytes": {
+      "summary": 192,
+      "rows": 5082,
+      "member_focus": null
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 4,
+    "items": 16,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 320,
+    "ms": [
+      25.27,
+      12.61,
+      12.94,
+      14.8,
+      15.16
+    ],
+    "median_ms": 14.8,
+    "json_bytes": {
+      "summary": 865,
+      "rows": 2458,
+      "member_focus": 2309
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 640,
+    "ms": [
+      22.38,
+      23.31,
+      16.7,
+      20.49,
+      13.66
+    ],
+    "median_ms": 20.49,
+    "json_bytes": {
+      "summary": 1529,
+      "rows": 3122,
+      "member_focus": 4237
+    }
+  },
+  {
+    "native": false,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      33.34,
+      15.07,
+      16.72,
+      21.14
+    ],
+    "median_ms": 18.93
+  },
+  {
+    "native": false,
+    "slots": 256,
+    "members": 64,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      15.7,
+      4.93,
+      6.86,
+      11.65
+    ],
+    "median_ms": 9.255
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 1,
+    "items": 1,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 5,
+    "ms": [
+      5.15,
+      1.42,
+      1.38,
+      1.39,
+      1.72
+    ],
+    "median_ms": 1.42,
+    "json_bytes": {
+      "summary": 189,
+      "rows": 429,
+      "member_focus": null
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 4,
+    "items": 1,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 20,
+    "ms": [
+      8.26,
+      2.28,
+      2.27,
+      2.26,
+      1.91
+    ],
+    "median_ms": 2.27,
+    "json_bytes": {
+      "summary": 838,
+      "rows": 1006,
+      "member_focus": 1802
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 8,
+    "items": 1,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 40,
+    "ms": [
+      10.23,
+      1.78,
+      1.56,
+      1.46,
+      1.57
+    ],
+    "median_ms": 1.57,
+    "json_bytes": {
+      "summary": 1478,
+      "rows": 1646,
+      "member_focus": 3226
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 1,
+    "items": 4,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 20,
+    "ms": [
+      6.97,
+      1.6,
+      1.45,
+      1.51,
+      1.46
+    ],
+    "median_ms": 1.51,
+    "json_bytes": {
+      "summary": 192,
+      "rows": 1458,
+      "member_focus": null
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 4,
+    "items": 4,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 80,
+    "ms": [
+      5.91,
+      1.43,
+      1.71,
+      1.68,
+      1.74
+    ],
+    "median_ms": 1.71,
+    "json_bytes": {
+      "summary": 862,
+      "rows": 1315,
+      "member_focus": 2306
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 8,
+    "items": 4,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 160,
+    "ms": [
+      8.27,
+      2.56,
+      3.42,
+      3.33,
+      2.87
+    ],
+    "median_ms": 3.33,
+    "json_bytes": {
+      "summary": 1529,
+      "rows": 1982,
+      "member_focus": 4237
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 1,
+    "items": 16,
+    "lists": 2,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 80,
+    "ms": [
+      8.34,
+      1.89,
+      1.7,
+      1.74,
+      1.76
+    ],
+    "median_ms": 1.76,
+    "json_bytes": {
+      "summary": 192,
+      "rows": 5082,
+      "member_focus": null
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 4,
+    "items": 16,
+    "lists": 5,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 320,
+    "ms": [
+      12.17,
+      2.41,
+      2.47,
+      4.19,
+      3.45
+    ],
+    "median_ms": 3.45,
+    "json_bytes": {
+      "summary": 865,
+      "rows": 2458,
+      "member_focus": 2309
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "lists": 9,
+    "details": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "confirmed": 640,
+    "ms": [
+      8.03,
+      3.39,
+      6.18,
+      3.57,
+      3.92
+    ],
+    "median_ms": 3.92,
+    "json_bytes": {
+      "summary": 1529,
+      "rows": 3122,
+      "member_focus": 4237
+    }
+  },
+  {
+    "native": true,
+    "slots": 63000,
+    "members": 8,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      16.12,
+      4.01,
+      7.35,
+      3.48
+    ],
+    "median_ms": 5.68
+  },
+  {
+    "native": true,
+    "slots": 256,
+    "members": 64,
+    "items": 16,
+    "calls_per_round": 128,
+    "confirmed": 512,
+    "ms": [
+      17.65,
+      6.46,
+      7.54,
+      5.2
+    ],
+    "median_ms": 7.0
+  }
+]

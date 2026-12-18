@@ -1,0 +1,1231 @@
+import { DistributionInspector, PipeActions, LeaveDistribution, useDistributionWorkspace } from './DistributionWorkspace';
+import { DistributionList } from './DistributionMonitor';
+import { LabPanel } from './LabPanel';
+import { DistributionTags } from './VerticalPipe';
+import type { Distribution } from '../../../packages/factory-model/src/index';
+import { incomingRegion, joinPosition, sameRegion } from './regionDrop';
+import { projectRegions } from './regions';
+import { RegionNode } from './RegionNode';
+import { useCanvasGesture } from './canvasGesture';
+import { useWorkshops, AreaInspector } from './workshops';
+import { layoutBatch, toggleId, machinesInBox } from './selection';
+import { layoutMachines, moveMachines, type LayoutAction } from './multiLayout';
+import { MultiToolbar } from './MultiToolbar';
+import { encodeFactory } from '../../../packages/factory-model/src/slotCodec';
+import { autoPositions, layoutMemory } from './autoLayout';
+import { createContext, useContext, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent as ReactDragEvent, type MouseEvent as ReactMouseEvent } from "react";
+import ReactFlow, {
+  applyNodeChanges,
+  ConnectionLineType,
+  ConnectionMode,
+  Handle,
+  Position,
+  Panel,
+  ReactFlowProvider,
+  useReactFlow,
+  type Connection,
+  type Edge,
+  type Node,
+  type NodeChange,
+  type NodeProps,
+} from "reactflow";
+import { FilterGuide } from './FilterGuide';
+import { SlotDrag, slotGridSize, tailDescription, VISIBLE_ITEMS } from './slotGrid';
+import { factoryToFlow, groupNodeSize, groupDisplayName, periphColor, slotChipLabel, SLOT_SIZE, type GroupNodeData, type MachineNodeData } from './factoryToFlow';
+import { buildMachineDetach } from './machineDetach';
+import { placeDetached } from './detachPlacement';
+import { pipeDraft, transportEdits } from './pipeSettings';
+import { PipeClipboard, usePipeClipboard } from './PipeClipboard.jsx';
+import { PipePolicy } from './PipePolicy';
+import type { Pipe } from '../../../packages/factory-model/src/index';
+import { sampleFactory } from "./sampleFactory";
+import { ObjectSearch } from './ObjectSearch';
+import { centerOf, endpointNames, machinePosition, NEW_MACHINE_WIDTH, NEW_MACHINE_HEIGHT, pipeName, splitPosition, type Hit } from './navigation';
+import './navigation.css';
+import { PipeRouting, edgeTypes } from './VerticalPipe';
+import { useMonitor } from './monitor';
+import { StockMode, Stocks, StockSummary, useStockIds } from './StockSummary';
+import { PipeSamples, PipeStats, units } from './PipeStats';
+import { expandFrames, rectangle, FRAME_X, FRAME_BOTTOM } from './groupPlacement';
+import { BoardView } from './BoardView';
+import { BOARD_MIN, GRID, LIMIT, MIN_ZOOM, MAX_ZOOM, boardFor, nearEdge, boundedPosition, fitOpenedMachine, limitDrags } from './board';
+const lab = import.meta.env.VITE_SIGILS_LAB === 'true';
+import { nicknameError, normalizeNickname } from "./nickname";
+import { planGroupRemoval } from "./groupRemoval";
+import type { EditorRequest } from "../../../packages/protocol/src/index";
+import { useSigilsConnection } from "./websocket/useSigilsConnection";
+import {
+  buildGroupDelete, buildMachineDelete, buildNicknameEdit,
+  buildPeripheralAdd, buildPeripheralDelete, buildPipeDeleteBatch, canConnectGroups,
+} from "./factoryActions";
+import {
+  buildGroupSplit, buildSlotTransfer, canMergeGroups, buildGroupMerge,
+  findReleasedPeriphs, getFactoryPeriphIds,
+} from "./groupActions";
+import { cloneFactory } from "./mergeReconcile";
+import { machineMergePreview } from "./machineMergePreview";
+import type { ConfirmationState } from './confirmation';
+import { useMachineMergeVerification } from "./useMachineMergeVerification";
+
+/**
+ * Upstream starts the drop box at the pointer and extends it 50 flow units down
+ * (`boxToRect({x, x2: x + .1, y, y2: y + 50})`) so the machine title bar, which
+ * lives outside the container nodes, still counts as a drop area. A 1x1 box at
+ * the pointer misses by a few pixels; this keeps the upstream geometry.
+ */
+const DROP_BOX_WIDTH = 0.1;
+const DROP_BOX_HEIGHT = 50;
+
+/** Distance from a flow-space point to the centre of a node. */
+function nodeDistance(node: Node, x: number, y: number): number {
+  const width = node.width ?? 200;
+  const height = node.height ?? 150;
+  const originX = node.positionAbsolute?.x ?? node.position.x;
+  const originY = node.positionAbsolute?.y ?? node.position.y;
+  return Math.hypot(originX + width / 2 - x, originY + height / 2 - y);
+}
+
+// Keep the distinguishing number visible even when the device name is clipped.
+function DeviceName({name}: {name:string}) {
+  const suffix = name.match(/_\d+$/)?.[0] ?? '';
+  return <span className="device-name" title={name}>
+    <span>{name.slice(0, name.length - suffix.length)}</span>{suffix}
+  </span>;
+}
+
+function MachineNode({ data }: { data: MachineNodeData }) {
+  return <div className={`machine-node${data.missing ? " is-missing" : ""}${data.dropTarget ? " is-drop-target" : ""}`}>
+    {data.groupCount > 0 && <button className="machine-fold nodrag nopan" aria-expanded={!data.folded}
+      onClick={e=>{ e.stopPropagation(); data.onToggle?.(); }}>{data.folded ? '展开 ▸' : '收起 ▾'}</button>}
+    <div className="machine-title" title={data.label}>{data.nickname || (data.periphIds.length === 1 ? data.periphIds[0] : data.label)}</div>
+    {data.periphIds.length > 1 ? <div className="machine-parts nodrag nopan nowheel">
+      {data.periphIds.map(id => <span key={id} className="machine-part" data-peripheral={id}
+        style={{ borderColor: periphColor(id) }} title={id + ' · 拖到画布空白处拆成独立机器'}
+        draggable={data.canDetach} onDragStart={event => {
+          if (!data.canDetach) { event.preventDefault(); return; }
+          event.stopPropagation();
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData(PART_DRAG_TYPE, JSON.stringify({ machineId: data.label, periphId: id }));
+        }}>{id.replace(/^[^:]+:/, '')}</span>)}
+    </div> : <div className="machine-meta"><DeviceName name={data.periphIds[0] ?? data.label} /> · {data.groupCount} 个容器</div>}
+    {data.dropTarget && <div className="drop-hint">松开即合并并删除源机器</div>}
+    {data.missing && <div className="node-missing">外设缺失</div>}
+  </div>;
+}
+const SlotDragContext = createContext<SlotDrag | null>(null);
+function GroupNode({ id, data }: NodeProps<GroupNodeData>) {
+  const drag = useContext(SlotDragContext);
+  const stock = useContext(StockMode) && !data.collapsed;
+  const tail = useMemo(() => stock || data.fluid || data.collapsed ? null : tailDescription(data.slots),
+    [stock, data.fluid, data.collapsed, data.slots]);
+  const visible = tail ? data.slots.slice(0, VISIBLE_ITEMS) : data.slots;
+  const hint = data.canDragSlots ? '（拖到同机器空白处拆分，拖到其他物品容器移入）' : '';
+  function dragProps(index: number) {
+    return {
+      draggable: data.canDragSlots === true,
+      onDragStart(event: ReactDragEvent<HTMLSpanElement>) {
+        event.stopPropagation();
+        if (!data.canDragSlots || !data.machineId || !drag || !event.isTrusted) { event.preventDefault(); return; }
+        event.dataTransfer.setData(SLOT_DRAG_TYPE, drag.start(data.machineId, id, data.slots, index));
+        event.dataTransfer.effectAllowed = 'move';
+      },
+      onDragEnd: () => drag?.cancel(),
+    };
+  }
+  return <div className={`group-node${stock ? " is-stock" : ""}${data.fluid ? " is-fluid" : data.packageEndpoint ? " is-package" : ""}${data.missing ? " is-missing" : ""}${data.dropTarget ? " is-drop-target" : ""}`}>
+    <Handle type="target" position={Position.Top} isConnectableStart={false} isConnectable={Boolean(data.canConnect)}
+      title="输入 · 从其他容器下方接入" aria-label={data.label + ' 顶部输入'} />
+    <Handle type="source" position={Position.Bottom} isConnectableEnd={false} isConnectable={Boolean(data.canConnect)}
+      title="输出 ▼ · 拖到目标容器顶部方口" aria-label={data.label + ' 底部输出'} />
+    <div className="group-head">
+      <span className="group-title" title={data.label}>{data.label}</span>
+      <button className="group-fold nodrag" aria-expanded={!data.collapsed} onClick={event => { event.stopPropagation(); data.onToggle?.(); }} title={stock ? "收起容器" : data.collapsed ? "展开槽位" : "收起槽位"}>
+        {data.collapsed ? "▸" : "▾"}
+      </button>
+    </div>
+    {!stock && <div className="group-periph" title={data.periphIds.join(", ")}>{data.periphIds.join(" · ") || "—"}</div>}
+    {data.dropTarget && <div className="drop-hint">松开即合并到此容器</div>}
+    {data.collapsed
+      ? <div className="group-meta">{data.fluid ? "液体" : "物品"} · {data.slots.length} 个槽位</div>
+      : stock ? <StockSummary id={id} missing={data.missing} />
+      : data.slots.length
+        ? <div className="group-slots"
+            style={{ gridTemplateColumns: 'repeat(' + slotGridSize(data.slots.length, data.fluid).columns + ', ' + SLOT_SIZE + 'px)' }}>
+          {visible.map((slot, index) => (
+            <span key={slot.periphId + '#' + slot.slot + '-' + index}
+              className={'group-slot nodrag' + (data.canDragSlots ? ' slot-draggable' : '')}
+              style={data.periphIds.length > 1 ? { borderBottom: '3px solid ' + periphColor(slot.periphId) } : undefined}
+              aria-label={slot.periphId + ' · ' + slotChipLabel(slot, index)}
+              title={slot.periphId + ' #' + slotChipLabel(slot, index) + hint}
+              {...dragProps(index)}>
+              {data.periphIds.length > 1 && <small className="slot-origin">{data.periphIds.indexOf(slot.periphId)+1}</small>}
+              {slotChipLabel(slot, index)}
+            </span>
+          ))}
+          {tail && <span className={'group-slot slot-aggregate nodrag' + (data.canDragSlots ? ' slot-draggable' : '')}
+            aria-label={tail.title} title={tail.title + hint} {...dragProps(VISIBLE_ITEMS)}>{tail.label}</span>}
+        </div>
+        : <div className="group-meta">无槽位</div>}
+    {data.missing && !stock && <div className="node-missing">外设缺失</div>}
+  </div>;
+}
+const nodeTypes = { machine: MachineNode, group: GroupNode, region: RegionNode };
+/** Custom MIME type so slot drags cannot be confused with browser file drags. */
+const SLOT_DRAG_TYPE = "application/sigils-slot";
+const PART_DRAG_TYPE = 'application/sigils-peripheral';
+
+const statusLabels: Record<string, string> = {
+  offline: "离线画布", connecting: "正在连接…", joining: "正在加入会话…",
+  loading: "正在载入工厂数据…", connected: "在线 · 已连接", reconnecting: "正在重连…", error: "连接出错",
+};
+
+function Editor() {
+  const [slotDrag] = useState(() => new SlotDrag());
+  const [jsonError, setJsonError] = useState("");
+  const [sessionInput, setSessionInput] = useState(lab ? 'LABX' : '');
+  const [pipeIds,setPipeIds]=useState<string[]>([]);
+  const selectedPipeId=pipeIds.length===1 ? pipeIds[0]! : '';
+  const setSelectedPipeId=useCallback((id:string)=>setPipeIds(id?[id]:[]),[]);
+  const snap = true;
+  const [edgeFilter, setEdgeFilter] = useState("");
+  const [pipeNicknameDraft, setPipeNicknameDraft] = useState("");
+  const [selectedNodeIds, setSelectedNodeIds] = useState<string[]>([]);
+  const [nicknameDraft, setNicknameDraft] = useState("");
+  const [transport, setTransport] = useState(() => pipeDraft());
+  const [showPanels, setShowPanels] = useState(() => window.innerWidth >= 1100);
+  const [groupFolds,setGroupFolds] = useState<Map<string,boolean>>(()=>new Map());
+  const [boardMinimum,setBoardMinimum] = useState(BOARD_MIN);
+  /** Peripherals freed by deleting a container; offered again in 可用外设. */
+  const [releasedPeriphs, setReleasedPeriphs] = useState<string[]>([]);
+  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
+  /** Mirrors dropTargetId for the drag-stop handler: state updates can lag the
+   * last onNodeDrag frame, and a missed frame would silently drop the target. */
+  const dropTargetRef = useRef<string | null>(null);
+  const [confirmation, setConfirmation] = useState<ConfirmationState | null>(null);
+  const knownPeriphsRef = useRef<Set<string>>(new Set());
+  const dragStartPositionsRef = useRef(new Map<string, { x: number; y: number }>());
+  const connection = useSigilsConnection();
+  const { getNodes, getIntersectingNodes, screenToFlowPosition, setCenter, getZoom, fitView } = useReactFlow();
+  const canvas = useRef<HTMLDivElement>(null);
+  const [located, setLocated] = useState('');
+  const [dragging, setDragging] = useState('');
+  const [targetChoice, setTargetChoice] = useState('');
+  const pendingFocus = useRef<{reqId:string; id:string; peripheral:boolean} | null>(null);
+  const bootConnect = useRef(connection.connect);
+  useEffect(() => {
+    if (!lab) return;
+    const timer = window.setTimeout(() => bootConnect.current('LABX'), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const activeFactory = connection.factory ?? sampleFactory;
+  const distributionOpen=useRef(false);
+  const distributionLab=lab && !!activeFactory.machines['create:item_vault_82'];
+  const toggleMachine = useCallback((id:string,folded:boolean)=>{
+    const ids = activeFactory.machines[id]?.groups ?? [];
+    setGroupFolds(old=>{
+      const next = new Map(old);
+      for (const groupId of ids) next.set(groupId,folded);
+      return next;
+    });
+    if(!distributionOpen.current){setLocated(id);setSelectedNodeIds([id]);setSelectedPipeId('');}
+  },[activeFactory]);
+  // Manual choices are scoped to this factory, not to a transient snapshot.
+  useEffect(()=>{
+    setGroupFolds(new Map()); setBoardMinimum(BOARD_MIN);
+  },[connection.endpoint,connection.sessionCode]);
+  useEffect(()=>{
+    setGroupFolds(old=>{
+      if (![...old.keys()].some(id=>!activeFactory.groups[id])) return old;
+      return new Map([...old].filter(([id])=>!!activeFactory.groups[id]));
+    });
+  },[activeFactory]);
+  const isLive = connection.status === "connected";
+  const [stockMode, setStockMode] = useState(false);
+  const stockIds = useStockIds(stockMode && isLive && !connection.stale);
+
+  // 已经有一个写入在等待确认，或工厂状态不可信时，一律不允许再写。
+  const waiting = connection.mutationPending;
+  const canWrite = isLive && !waiting && !connection.stale && !connection.syncing && !confirmation?.submitting && !confirmation?.mergeOutcomeUnknown;
+  // 快照请求是只读的，即使进入 error / stale 也要允许用户主动重新同步。
+  const canResync = ["connected", "error", "loading"].includes(connection.status);
+  // Sample nodes during login must never replace the live factory's anchors.
+  const scope = connection.factory && connection.sessionCode
+    ? JSON.stringify([connection.endpoint, connection.sessionCode]) : '';
+  const dist=useDistributionWorkspace(activeFactory,connection,canWrite,scope);
+  distributionOpen.current=!!dist.session;
+  const { pipes, groups, refresh, distributions } = useMonitor(connection, [...stockIds,...dist.stockIds], connection.factory);
+  const stocks = useMemo(() => ({ groups, refresh }), [groups, refresh]);
+  useLayoutEffect(() => { slotDrag.cancel(); }, [slotDrag, scope, canWrite, activeFactory]);
+  const work=useWorkshops(scope,activeFactory.machines);
+  const pendingView=useRef<{scope:string;reqId:string;ids:string[]}|null>(null);
+  const joining=useRef<{scope:string;reqId:string;machine:string;area:string}|null>(null);
+  useLayoutEffect(()=>{
+    const pending=joining.current;
+    if(!pending)return;
+    if(pending.scope!==scope || !isLive || connection.stale){joining.current=null;return;}
+    const reply=connection.requestResults[pending.reqId];
+    if(!reply)return;
+    joining.current=null;
+    if(reply.ok && work.areas.some(a=>a.id===pending.area) && activeFactory.machines[pending.machine]){
+      const target=work.areas.find(a=>a.id===pending.area)!;
+      work.assign([pending.machine],pending.area);
+      if(!target.folded)revealMachines([...target.members,pending.machine],flow.nodes);
+      selectRegion(pending.area);
+    }
+  },[scope,isLive,connection.stale,connection.requestResults,work.areas,activeFactory]);
+  const gesture=useCanvasGesture(screenToFlowPosition,activeFactory);
+  const layout = useMemo(() => layoutMemory(scope), [scope]);
+  const flow = useMemo(() => factoryToFlow(activeFactory, {
+    autoLayout: layout.positions,
+    groupFolds, onToggleMachine:toggleMachine,
+    onToggleGroup: (id, collapsed) => setGroupFolds(old=>new Map(old).set(id,collapsed)),
+    dropTargetId,
+    canWrite,
+  }), [activeFactory, dropTargetId, canWrite, groupFolds, toggleMachine, layout]);
+  useLayoutEffect(() => {
+    layout.commit(autoPositions(activeFactory, flow.nodes));
+  }, [layout, activeFactory, flow.nodes]);
+  const [nodes, setNodes] = useState<Node[]>(flow.nodes);
+  const [edges, setEdges] = useState<Edge[]>(flow.edges);
+
+  const clip=usePipeClipboard({factory:activeFactory,selectedIds:pipeIds,canWrite,samples:pipes,scope,requestResults:connection.requestResults,enabled:transport.enabled,sendRequest:connection.sendRequest,
+    onPaste:({filter,transport})=>{setEdgeFilter(filter);setTransport(transport);setJsonError('');}});
+  const selectedPipe = selectedPipeId ? activeFactory.pipes[selectedPipeId] : undefined;
+  const selectedDetail = selectedPipe ? flow.edges.find(e => e.id === selectedPipeId)?.data : undefined;
+  const itemRoute = selectedDetail?.unit === 'item' && (pipes[selectedPipeId]?.unit ?? 'item') === 'item';
+  const selectedNodeId = selectedNodeIds.length === 1 ? selectedNodeIds[0] : "";
+  const selectedArea=work.areas.find(a=>a.id===selectedNodeId);
+  const selectedMachine = selectedNodeId ? activeFactory.machines[selectedNodeId] : undefined;
+  const machineView: MachineNodeData | undefined = selectedMachine ? nodes.find(n=>n.id===selectedNodeId)?.data : undefined;
+  const selectedGroup = selectedNodeId ? activeFactory.groups[selectedNodeId] : undefined;
+  const selectedNodeKind = selectedMachine ? "machine" : selectedGroup ? "group" : undefined;
+  const selectedMachinePeriphs = machineView?.periphIds ?? [];
+
+  const handleConfirmationResolved = useCallback((completed: ConfirmationState) => {
+    setConfirmation(null);
+    if (completed.kind === "machine-delete" || completed.kind === "group-delete" ||
+        completed.kind === "group-merge" || completed.kind === "machine-merge") {
+      setSelectedNodeIds([]);
+    }
+    setJsonError("");
+  }, []);
+
+  // The request/verification state machine is a production hook so a real
+  // hook/App/fake-WebSocket test exercises the same wiring (AUD-01/AUD-03).
+  useMachineMergeVerification({
+    connection,
+    confirmation,
+    setConfirmation,
+    onMergeResolved: handleConfirmationResolved,
+  });
+
+  const removal = useMemo(() => selectedGroup ? planGroupRemoval(activeFactory, selectedGroup.id) : null, [activeFactory, selectedGroup]);
+  const mergeInto = removal?.kind === 'merge' ? (removal.targets.find(g => g.id === targetChoice) ?? removal.targets[0]) : undefined;
+  const endpointLabels = useMemo(() => endpointNames(activeFactory), [activeFactory]);
+  const relatedGroups = new Set(selectedMachine?.groups ?? (selectedGroup ? [selectedGroup.id] : []));
+  const related = Object.values(activeFactory.pipes).filter(p => relatedGroups.has(p.from) || relatedGroups.has(p.to));
+  const frames=useMemo(()=>limitDrags(expandFrames(nodes)),[nodes]);
+  const projected=useMemo(()=>{
+    const ids=new Set(selectedNodeIds);
+    return frames.map(n=>{
+      const position=gesture.preview?.get(n.id)??n.position;
+      // CSS selection only. React Flow's native group drag would also move
+      // unrelated selected children when the user starts a slot/container drag.
+      const className=[n.className,ids.has(n.id)&&'selected',(n.id===located||dist.endpoints.has(n.id))&&'is-located'].filter(Boolean).join(' ');
+      return {...n,position,selected:false,className,draggable:n.draggable!==false && (!isLive || canWrite)};
+    });
+  },[frames,selectedNodeIds,gesture.preview,located,isLive,canWrite,dist.endpoints]);
+  const machineIds=selectedNodeIds.filter(id=>!!activeFactory.machines[id]);
+
+  const markedEdges = useMemo(() => edges.map(edge => {
+    const selected = pipeIds.includes(edge.id)||dist.groupPipeIds.has(edge.id);
+    const related = edge.id === located || relatedGroups.has(edge.source) || relatedGroups.has(edge.target);
+    return { ...edge, selected, className: (edge.className ?? '') + (selected ? ' is-active-pipe' : related ? ' is-located' : '') };
+  }), [edges, located, pipeIds, selectedMachine, selectedGroup,dist.groupPipeIds]);
+  const {nodes:visibleNodes,edges:visibleEdges}=useMemo(()=>projectRegions(projected,markedEdges,work.areas,{
+    selectedId:selectedNodeId,dropId:dropTargetId,onToggle:toggleRegion,pipes,draggable:false,
+  }),[projected,markedEdges,work.areas,selectedNodeId,pipes,dropTargetId]);
+  const board = useMemo(()=>boardFor(visibleNodes,boardMinimum),[visibleNodes,boardMinimum]);
+  const edgeWarning = visibleNodes.some(n=>!n.parentId && nearEdge(rectangle(n),board.size));
+  useEffect(()=>{
+    if (board.size>boardMinimum && !dragging) setBoardMinimum(board.size);
+  },[board.size,boardMinimum,dragging]);
+  const lastFactory = useRef(activeFactory);
+  useEffect(() => {
+    const changed = lastFactory.current !== activeFactory;
+    lastFactory.current = activeFactory;
+    setNodes(current => {
+      const previous = new Map(current.map(node => [node.id, node]));
+      return flow.nodes.map(node => {
+        const old = previous.get(node.id);
+        const sameSize = old && old.style?.width === node.style?.width && old.style?.height === node.style?.height;
+        const local = !changed && old && (!isLive || old.dragging || waiting);
+        const projected = local ? {...node,position:old.position} : node;
+        const display = local && node.type === 'machine' && !sameSize
+          ? fitOpenedMachine(projected) : projected;
+        return { ...display, ...(sameSize ? {width:old.width,height:old.height} : {}), selected: node.id === selectedNodeId };
+      });
+    });
+    setEdges(flow.edges);
+    setPipeIds(ids=>ids.some(id=>!activeFactory.pipes[id])?ids.filter(id=>!!activeFactory.pipes[id]):ids);
+    setSelectedNodeIds(ids=>{
+      const keep=ids.filter(id=>activeFactory.groups[id]||activeFactory.machines[id]||work.areas.some(a=>a.id===id));
+      return keep.length===ids.length?ids:keep;
+    });
+  }, [flow, activeFactory, selectedNodeId, selectedPipeId, isLive, waiting]);
+
+  useEffect(() => {
+    setLocated(''); setTargetChoice(''); setSelectedNodeIds([]); setSelectedPipeId('');
+    pendingFocus.current = null;
+    if (!isLive || !connection.factory) return;
+    // Fit only after React Flow has replaced the offline sample and measured
+    // the full live graph. A fixed delay can leave large workshops off-screen.
+    const expected=projectRegions(flow.nodes,flow.edges,work.areas).nodes;
+    const ids=new Set(expected.map(node=>node.id));
+    let task=0, attempts=0;
+    const fit=()=>{
+      const current=getNodes();
+      if((current.length!==ids.size || current.some(n=>!ids.has(n.id)||!n.width || !n.height)) && ++attempts<80){
+        task=requestAnimationFrame(fit);return;
+      }
+      // The nine-machine fixture is taller than a workshop. Fit it inside the
+      // usable canvas, reserving the existing inspector rails and footer.
+      if(distributionLab && canvas.current){
+        const boxes=current.filter(n=>!n.parentId).map(rectangle);
+        const left=Math.min(...boxes.map(b=>b.x)),right=Math.max(...boxes.map(b=>b.x+b.width));
+        const top=Math.min(...boxes.map(b=>b.y))-32,bottom=Math.max(...boxes.map(b=>b.y+b.height));
+        const {clientWidth:w,clientHeight:h}=canvas.current;
+        const rail=showPanels?Math.min(290,Math.max(240,w*.2))+28:20;
+        const zoom=Math.min(1.1,(w-rail*2)/(right-left),(h-150)/(bottom-top));
+        if(zoom>MIN_ZOOM && Number.isFinite(zoom)){
+          setCenter((left+right)/2,(top+bottom)/2-14/zoom,{zoom});return;
+        }
+      }
+      fitView({padding: window.innerWidth>=1100 ? 0.85 : 0.23,maxZoom:1.15});
+    };
+    task=requestAnimationFrame(()=>{task=requestAnimationFrame(fit);});
+    return ()=>cancelAnimationFrame(task);
+  }, [isLive, connection.sessionCode, !!connection.factory]);
+
+  function clearSelection(){dist.leave(clearObjects);}
+  function clearObjects(){
+    setLocated('');setSelectedNodeIds([]);setSelectedPipeId('');setTargetChoice('');setJsonError('');
+  }
+  function selectNodes(ids:string[]){dist.leave(()=>{clearObjects();setSelectedNodeIds(ids);});}
+  function selectRegion(id:string){selectNodes([id]);setShowPanels(true);}
+  function toggleRegion(id:string){
+    const area=work.areas.find(a=>a.id===id);if(!area)return;
+    work.change(id,{folded:!area.folded});selectNodes([id]);
+  }
+  function createRegion(){
+    if(machineIds.length<2)return;
+    selectRegion(work.create(machineIds));
+  }
+  function rects(ids:string[]){
+    const picked=new Set(ids);
+    return frames.filter(n=>n.type==='machine'&&picked.has(n.id)).map(n=>({id:n.id,...rectangle(n)}));
+  }
+  // Only zoom out when the committed layout would be clipped by a panel,
+  // the multi toolbar or the viewport. Ordinary drags never move the camera.
+  function revealMachines(ids:string[],list:Node[],inspectorWidth=0){
+    const picked=new Set(ids), boxes=list.filter(n=>n.type==='machine' && picked.has(n.id)).map(rectangle);
+    if(!boxes.length || !canvas.current)return;
+    const left=Math.min(...boxes.map(b=>b.x))-24, right=Math.max(...boxes.map(b=>b.x+b.width))+24;
+    const top=Math.min(...boxes.map(b=>b.y))-60, bottom=Math.max(...boxes.map(b=>b.y+b.height))+24;
+    const view=canvas.current.getBoundingClientRect();
+    const side=(showPanels||inspectorWidth) && view.width>1000?Math.min(Math.max(318,inspectorWidth),view.width*.34):24;
+    const margin=Math.min(155,view.height*.25);
+    const a=screenToFlowPosition({x:view.left+side,y:view.top+margin});
+    const b=screenToFlowPosition({x:view.right-side,y:view.bottom-58});
+    if(left>=a.x && right<=b.x && top>=a.y && bottom<=b.y)return;
+    const zoom=Math.max(MIN_ZOOM,Math.min(getZoom(),(view.width-side*2)/(right-left),(view.height-margin-58)/(bottom-top)));
+    setCenter((left+right)/2,(top+bottom)/2-(margin-58)/(2*zoom),{zoom,duration:140});
+  }
+  useEffect(()=>{
+    const pending=pendingView.current;
+    if(!pending)return;
+    if(pending.scope!==scope || !isLive || connection.stale){pendingView.current=null;return;}
+    const result=connection.requestResults[pending.reqId];
+    if(!result)return;
+    pendingView.current=null;
+    if(result.ok)revealMachines(pending.ids,flow.nodes);
+  },[scope,isLive,connection.stale,connection.requestResults,flow]);
+  function saveLayout(positions:Map<string,{x:number;y:number}>,reveal=false){
+    if(!canWrite)return;
+    try{
+      if(!positions.size)throw new Error('画板空间不足，请减少选择或调整布局。');
+      const batch=layoutBatch(frames,positions);
+      setJsonError('');
+      if(batch){
+        const reqId=connection.sendRequest(batch);
+        if(reveal)pendingView.current={scope,reqId,ids:[...positions.keys()]};
+      }else if(reveal)revealMachines([...positions.keys()],frames);
+    }catch(e){setJsonError(e instanceof Error?e.message:'无法保存布局');}
+  }
+  function arrange(action:LayoutAction){
+    const selected=new Set(machineIds);
+    const obstacles=frames.filter(n=>n.type==='machine'&&!selected.has(n.id)).map(n=>({id:n.id,...rectangle(n)}));
+    const gap=work.areas.some(a=>a.members.some(id=>selected.has(id)))?88:40;
+    saveLayout(layoutMachines(rects(machineIds),action,{snap,obstacles,gap}),true);
+  }
+  function captureCanvas(e:ReactMouseEvent){
+    if(e.button!==0 || dragging || !(e.target instanceof Element))return;
+    const el=e.target;
+    if(el.classList.contains('react-flow__pane') && e.ctrlKey){
+      gesture.start(e,{box:box=>selectNodes(machinesInBox(visibleNodes,box,machineIds))});return;
+    }
+    if(el.closest('button,.react-flow__handle,input,select,textarea,.machine-part'))return;
+    const wrapper=el.closest<HTMLElement>('.react-flow__node');
+    const id=wrapper?.dataset.id;if(!id)return;
+    if(e.ctrlKey){e.stopPropagation();return;}
+    const area=work.areas.find(a=>a.id===id);
+    if(area&&!el.closest('.region-titlebar'))return;
+    const ids=area?.members??(machineIds.length>1 && machineIds.includes(id)?machineIds:[]);
+    if(!ids.length || !canWrite)return;
+    const boxes=rects(ids);
+    gesture.start(e,{preview:delta=>moveMachines(boxes,delta,{snap}),commit:saveLayout});
+  }
+  function nodeClick(e:ReactMouseEvent,n:Node){
+    if(work.areas.some(a=>a.id===n.id)){selectRegion(n.id);return;}
+    const id=n.parentId??n.id;
+    if(e.ctrlKey && activeFactory.machines[id])selectNodes(toggleId(machineIds,id));
+    else selectNodes([n.id]);
+  }
+  function choosePipes(ids:string[]){
+    dist.leave(()=>{
+      clearObjects();
+      if(ids.length===1)selectPipe(ids[0]!);else setPipeIds(ids);
+    });
+  }
+  function edgeClick(e:ReactMouseEvent,edge:Edge){
+    choosePipes(e.ctrlKey?toggleId(pipeIds,edge.id):[edge.id]);
+  }
+  function startDistribution(d:Distribution){
+    clearObjects();setShowPanels(true);dist.open('dist:'+crypto.randomUUID(),d,true);
+  }
+  function openDistribution(id:string,stats=false){
+    const d=activeFactory.distributions?.[id];if(!d)return;
+    if(dist.session?.id===id){setShowPanels(true);dist.setMonitor(stats);return;}
+    if((selectedPipe && (pipeNicknameDraft!==(selectedPipe.nickname??'') || edgeFilter!==(selectedPipe.filter??'') ||
+        JSON.stringify(transport)!==JSON.stringify(pipeDraft(selectedPipe)))) || clip.changed ||
+        nicknameDraft!==(selectedMachine?.nickname??selectedGroup?.nickname??'')){
+      setJsonError('请先保存或放弃检视面板的草稿。');return;
+    }
+    dist.leave(()=>{
+      const ids=new Set(d.members.flatMap(m=>{const p=activeFactory.pipes[m.pipeId];return p?[p.from,p.to]:[];}));
+      const owners=frames.filter(n=>ids.has(n.id)).map(n=>n.parentId??n.id);
+      if(work.areas.some(a=>a.folded&&a.members.some(m=>owners.includes(m))))
+        work.save(work.areas.map(a=>a.members.some(m=>owners.includes(m))?{...a,folded:false}:a));
+      clearObjects();setShowPanels(true);dist.open(id,d,false,stats);
+      revealMachines(owners,frames,414);
+    });
+  }
+  useEffect(()=>{
+    function key(event:KeyboardEvent){
+      if(event.defaultPrevented||document.querySelector('[aria-modal="true"]')||event.isComposing||event.altKey||event.metaKey||dragging)return;
+      if((event.target as HTMLElement)?.closest?.('input,textarea,select,[contenteditable]'))return;
+      if(event.key==='Escape'){if(dist.list)dist.setList(false);else clearSelection();return;}
+      if(!event.ctrlKey)return;
+      if(pipeIds.length && ['c','v'].includes(event.key.toLowerCase())){
+        event.preventDefault();if(!event.repeat){if(event.key.toLowerCase()==='c')clip.copy();else clip.paste();}return;
+      }
+      if(event.key.toLowerCase()==='a'){
+        event.preventDefault();selectNodes(visibleNodes.filter(n=>n.type==='machine').map(n=>n.id));
+      }
+    }
+    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+  });
+
+  function viewportCenter() {
+    const rect = canvas.current!.getBoundingClientRect();
+    return screenToFlowPosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  }
+  function focusObject(id: string, list = nodes, created = false) {
+    const pipe = activeFactory.pipes[id];
+    const resolve = (key:string) => list.find(n=>n.id===key);
+    const node = resolve(pipe?.from ?? id);
+    if (!node) return;
+    const a = centerOf(node, list);
+    const other = pipe && resolve(pipe.to);
+    const b = other ? centerOf(other, list) : a;
+    const zoom = created ? getZoom() : Math.min(1.15, Math.max(0.1, (window.innerWidth - (showPanels ? 620 : 60)) / (Math.abs(b.x-a.x)+300)), (window.innerHeight-120)/(Math.abs(b.y-a.y)+190));
+    setCenter((a.x+b.x)/2, (a.y+b.y)/2, { zoom: Math.max(MIN_ZOOM,zoom), duration: created ? 0 : 180 });
+    setLocated(pipe ? id : node.id);
+    if (window.innerWidth < 1000) setShowPanels(false);
+  }
+  function locate(hit: Hit) {
+    if (dragging) return;
+    if(hit.kind==='分配组'){openDistribution(hit.id);return;}
+    if(dist.session){dist.leave(()=>{clearObjects();locateObject(hit);});return;}
+    locateObject(hit);
+  }
+  function locateObject(hit:Hit){
+    if(hit.kind==='区域'){
+      const n=visibleNodes.find(n=>n.id===hit.id);
+      if(n){const box=n.data.folded?rectangle(n):n.data.bounds??rectangle(n);
+        const zoom=Math.max(MIN_ZOOM,Math.min(1.15,(window.innerWidth-100)/box.width,(window.innerHeight-200)/box.height));
+        setCenter(box.x+box.width/2,box.y+box.height/2,{zoom,duration:180});}
+      selectRegion(hit.id);return;
+    }
+    const related=activeFactory.pipes[hit.id];
+    const targets=related?[related.from,related.to]:[hit.id];
+    const parents=nodes.filter(n=>targets.includes(n.id)).map(n=>n.parentId??n.id);
+    if(work.areas.some(a=>a.folded&&a.members.some(id=>parents.includes(id))))
+      work.save(work.areas.map(a=>a.members.some(id=>parents.includes(id))?{...a,folded:false}:a));
+    focusObject(hit.id);
+    // A search must not discard unsaved inspector drafts.
+    if (nicknameDraft !== (selectedMachine?.nickname ?? selectedGroup?.nickname ?? '') ||
+        (selectedPipe && ((clip.mode && clip.mode!==(selectedPipe.mode??'natural')) || pipeNicknameDraft !== (selectedPipe.nickname ?? '') || edgeFilter !== (selectedPipe.filter ?? '') ||
+          JSON.stringify(transport) !== JSON.stringify(pipeDraft(selectedPipe))))) return;
+    if (hit.kind === '管道') selectPipe(hit.id);
+    else { setSelectedNodeIds([hit.id]); setSelectedPipeId(''); setTargetChoice(''); }
+  }
+  function selectPipe(id: string) {
+    clip.resetDraft();
+    setSelectedPipeId(id); setSelectedNodeIds([]);
+    setTransport(pipeDraft(activeFactory.pipes[id]));
+    setJsonError('');
+    setEdgeFilter(activeFactory.pipes[id]?.filter ?? ''); setPipeNicknameDraft(activeFactory.pipes[id]?.nickname ?? '');
+  }
+  useEffect(() => {
+    const intent = pendingFocus.current;
+    if (!intent) return;
+    const result = connection.requestResults[intent.reqId];
+    if (!result) return;
+    if (!result.ok) { pendingFocus.current = null; return; }
+    const group = intent.peripheral ? Object.values(activeFactory.groups).find(g => g.slots.some(s => s.periphId === intent.id)) : activeFactory.groups[intent.id];
+    const groupId = group?.id ?? intent.id;
+    const target = flow.nodes.find(n=>n.id===groupId)?.id;
+    if (!target) return;
+    pendingFocus.current = null;
+    focusObject(target, flow.nodes, true);
+    setSelectedNodeIds([target]); setSelectedPipeId(''); setTargetChoice('');
+  }, [connection.requestResults, activeFactory, flow]);
+
+  useEffect(() => {
+    setNicknameDraft(selectedMachine?.nickname ?? selectedGroup?.nickname ?? "");
+  }, [selectedNodeId, selectedMachine?.nickname, selectedGroup?.nickname]);
+
+  // Apply confirmed state changes, but never discard a draft on a mere redraw.
+  useEffect(() => {
+    setTransport(pipeDraft(selectedPipe));
+  }, [scope, selectedPipe?.id, selectedPipe?.from, selectedPipe?.to, selectedPipe?.enabled, selectedPipe?.priority, selectedPipe?.limit,
+      selectedPipe?.stockItem, selectedPipe?.refillBelow, selectedPipe?.refillTo, selectedPipe?.reserve, selectedPipe?.intervalTicks, itemRoute]);
+
+  /**
+   * Peripherals referenced by a container that no longer exists are offered
+   * again in 可用外设. The detection runs on authoritative Factory updates only,
+   * so a rejected delete never releases anything.
+   */
+  useEffect(() => {
+    if (!isLive) {
+      knownPeriphsRef.current = new Set();
+      setReleasedPeriphs([]);
+      return;
+    }
+    const current = getFactoryPeriphIds(activeFactory);
+    const released = findReleasedPeriphs(knownPeriphsRef.current, activeFactory);
+    // PeriphDel clears the missing flag and slots in the same update. Only
+    // previously present peripherals can become newly available on deletion.
+    knownPeriphsRef.current = new Set([...current].filter(id => !activeFactory.missing[id]));
+    setReleasedPeriphs(previous => [
+      ...new Set([...previous.filter(periphId => !current.has(periphId) && !activeFactory.missing[periphId]), ...released]),
+    ]);
+  }, [activeFactory, isLive, connection.sessionCode]);
+
+  const missingPeriphs = Object.keys(activeFactory.missing).filter(id => activeFactory.missing[id]);
+  const availablePeriphs = useMemo(() => {
+    const represented = getFactoryPeriphIds(activeFactory);
+    const ids = new Set<string>([...Object.keys(activeFactory.available).filter(id => activeFactory.available[id]), ...releasedPeriphs]);
+    return [...ids].filter(periphId => !represented.has(periphId) && !activeFactory.missing[periphId]);
+  }, [activeFactory, releasedPeriphs]);
+
+
+
+  function resyncFactory() {
+    if (!canResync || connection.syncing) return;
+    try {
+      connection.sendRequest({ type: "FactoryGet" });
+      setJsonError("");
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "重新同步失败");
+    }
+  }
+
+  function saveSelectedNickname() {
+    if (!canWrite || !selectedNodeKind || !selectedNodeId) return;
+    const nickname = normalizeNickname(nicknameDraft);
+    const nicknameProblem = nicknameError(nickname);
+    if (nicknameProblem) {
+      setJsonError(nicknameProblem);
+      return;
+    }
+    try {
+      connection.sendRequest(buildNicknameEdit(activeFactory, selectedNodeKind, selectedNodeId, nickname));
+      setJsonError("");
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "名称更新失败");
+    }
+  }
+
+  function submitSplit(batch: ReturnType<typeof buildGroupSplit>) {
+    const add = batch.requests.find(r => r.type === 'GroupAdd');
+    if (!add || add.type !== 'GroupAdd') throw new Error('未找到新容器。');
+    const parent=nodes.find(n=>n.id===add.machineId);
+    if (!parent) throw new Error('找不到来源机器。');
+    const size=groupNodeSize(add.group.slots.length,false);
+    if (parent.position.x+(add.group.x??0)+size.width+FRAME_X>LIMIT || parent.position.y+(add.group.y??0)+size.height+FRAME_BOTTOM>LIMIT) {
+      throw new Error('已到画板上限，请把来源机器向内移动后再拆分。');
+    }
+    pendingFocus.current = { reqId: connection.sendRequest(batch), id: add.group.id, peripheral: false };
+  }
+
+  // No modal: only the in-flight request and its evidence remain in state.
+  function submitAction(current: ConfirmationState, request: EditorRequest) {
+    if (!canWrite) return;
+    const beforeFactory = cloneFactory(activeFactory);
+    const reqId = connection.sendRequest(request);
+    setConfirmation({ ...current, reqId, submitting: true,
+      beforeFactory: current.kind === 'machine-merge' ? beforeFactory : undefined,
+      mergeRequest: current.kind === 'machine-merge' && current.sourceId && current.targetId
+        ? { sourceMachineId: current.sourceId, targetMachineId: current.targetId } : undefined });
+    setJsonError('');
+  }
+  function mergeMachines(sourceId: string, targetId: string) {
+    try {
+      const preview = machineMergePreview(activeFactory, sourceId, targetId);
+      submitAction({ kind: 'machine-merge', title:'合并机器', confirmLabel:'', sourceId, targetId, ...preview },
+        { type: 'MachineMerge', reqId: '', sourceMachineId: sourceId, targetMachineId: targetId });
+    } catch (error) { setJsonError(error instanceof Error ? error.message : '机器合并失败'); }
+  }
+  function deleteSelectedNode() {
+    if (!canWrite || !selectedNodeId) return;
+    const base = { title:'删除', summary:'', details:[], confirmLabel:'', sourceId:selectedNodeId };
+    try {
+      if (selectedMachine) submitAction({ ...base, kind:'machine-delete' }, buildMachineDelete(activeFactory, selectedNodeId));
+      else if (removal?.kind === 'empty') submitAction({ ...base, kind:'group-delete' }, buildGroupDelete(selectedNodeId));
+      else if (removal?.kind === 'merge' && mergeInto) submitAction({ ...base, kind:'group-merge', targetId:mergeInto.id }, buildGroupMerge(activeFactory, selectedNodeId, mergeInto.id));
+      else setJsonError(removal?.kind === 'blocked' ? removal.reason : '容器或目标已变化。');
+    } catch (error) { setJsonError(error instanceof Error ? error.message : '删除失败'); }
+  }
+  function addAvailablePeripheral(periphId: string) {
+    if (!canWrite) return;
+    try {
+      const center = viewportCenter();
+      // Slot counts are unknown before PeriphAdd. Refine the view, never send a second write.
+      const reqId = connection.sendRequest(buildPeripheralAdd(periphId, boundedPosition(machinePosition(center, nodes), NEW_MACHINE_WIDTH, NEW_MACHINE_HEIGHT)));
+      pendingFocus.current = {reqId, id:periphId, peripheral:true};
+      setJsonError('');
+    } catch (error) { setJsonError(error instanceof Error ? error.message : '添加外设失败'); }
+  }
+  function removeMissingPeripheral(periphId: string) {
+    if (!canWrite || !activeFactory.missing[periphId]) return;
+    try {
+      submitAction({kind:'peripheral-delete', title:'移除外设', summary:'', details:[], confirmLabel:'', periphId}, buildPeripheralDelete(periphId));
+    } catch (error) { setJsonError(error instanceof Error ? error.message : '移除外设失败'); }
+  }
+
+  function exportConfig() {
+    const documentV2 = encodeFactory(activeFactory);
+    const blob = new Blob([JSON.stringify(documentV2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "factory-v2.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function connectNodes(connectionLine: Connection) {
+    if (!canWrite || !connectionLine.source || !connectionLine.target) return;
+    if (!activeFactory.groups[connectionLine.source] || !activeFactory.groups[connectionLine.target]) {
+      setJsonError("Pipe 只能连接两个 Group，不能连接 Machine。");
+      return;
+    }
+    if (!canConnectGroups(activeFactory, connectionLine.source, connectionLine.target)) {
+      setJsonError("不能连接 Item Group 与 Fluid Group；两端类型必须一致。");
+      return;
+    }
+    try {
+      connection.sendRequest({
+        type: "PipeAdd",
+        pipe: { id: crypto.randomUUID(), from: connectionLine.source, to: connectionLine.target, filter: "" },
+      });
+      setJsonError("");
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "PipeAdd 发送失败");
+    }
+  }
+
+  function deleteEdges(deleted: Edge[]) {
+    if (!canWrite || deleted.length !== 1 || !selectedPipeId || deleted[0]?.id!==selectedPipeId) return;
+    try {
+      if(!confirmMemberDelete(selectedPipeId))return;
+      connection.sendRequest(buildPipeDeleteBatch(deleted.map(edge => edge.id)));
+      if (selectedPipeId && deleted.some(edge => edge.id === selectedPipeId)) {
+        setSelectedPipeId("");
+        setEdgeFilter("");
+        setPipeNicknameDraft("");
+      }
+      setJsonError("");
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "PipeDel 发送失败");
+    }
+  }
+
+  function persistNodePosition(node: Node) {
+    if (!canWrite) return;
+    try {
+      if (node.type === "machine") {
+        connection.sendRequest({ type: "MachineEdit", machineId: node.id, edits: { x: node.position.x, y: node.position.y } });
+      } else if (node.type === "group") {
+        connection.sendRequest({ type: "GroupEdit", groupId: node.id, edits: { x: node.position.x, y: node.position.y } });
+      }
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "位置更新发送失败");
+    }
+  }
+
+  /**
+   * Container merge follows the upstream editor: the dragged object is the whole
+   * container frame, and the source frame is deleted after its slots move into
+   * the target frame. Both edits travel in one BatchRequest.
+   */
+  /**
+   * Container merge goes straight to CC: the drag itself is the intent, and the
+   * labels of the two cards already say what will happen. Machine merges keep a
+   * dialog because they delete a whole machine.
+   */
+  function mergeContainerInto(sourceId: string, targetId: string): boolean {
+    if (!canWrite) return false;
+    const check = canMergeGroups(activeFactory, sourceId, targetId);
+    if (!check.ok) {
+      setJsonError(check.reason);
+      return false;
+    }
+    try {
+      connection.sendRequest(buildGroupMerge(activeFactory, sourceId, targetId));
+      setJsonError("");
+      return true;
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "容器合并失败");
+      return false;
+    }
+  }
+
+  /** A machine merge needs both machines to exist and the source to own groups. */
+  function canMergeMachines(sourceId: string, targetId: string): boolean {
+    if (sourceId === targetId || !sameRegion(work.areas,sourceId,targetId)) return false;
+    const source = activeFactory.machines[sourceId];
+    const target = activeFactory.machines[targetId];
+    if (!source || !target) return false;
+    return source.groups.some(groupId => Boolean(activeFactory.groups[groupId]));
+  }
+
+  /**
+   * Resolve the merge target for a pointer position. Shared by the drag handler
+   * (highlight) and the stop handler (decision) so the highlight can never
+   * disagree with the request that is actually sent.
+   */
+  function resolveDropTarget(node: Node, clientX: number, clientY: number): string | null {
+    if (!canWrite || (node.type !== "group" && node.type !== "machine")) return null;
+    const point = screenToFlowPosition({ x: clientX, y: clientY });
+    if(node.type==='machine'){
+      const incoming=incomingRegion(visibleNodes,node.id,point);
+      if(incoming)return incoming.id;
+    }
+    const hits = getIntersectingNodes({ x: point.x, y: point.y, width: DROP_BOX_WIDTH, height: DROP_BOX_HEIGHT });
+    const compatible = hits.filter(candidate => {
+      if (candidate.id === node.id || candidate.type !== node.type) return false;
+      return node.type === "group"
+        ? canMergeGroups(activeFactory, node.id, candidate.id).ok
+        : canMergeMachines(node.id, candidate.id);
+    });
+    if (compatible.length === 0) return null;
+    // Several overlapping cards are normal while zoomed out; pick by distance so
+    // the choice never depends on the order React Flow returns nodes in.
+    return compatible.reduce((best, candidate) =>
+      nodeDistance(candidate, point.x, point.y) < nodeDistance(best, point.x, point.y) ? candidate : best).id;
+  }
+
+  function handleNodeDrag(event: ReactMouseEvent, node: Node) {
+    const resolved = resolveDropTarget(node, event.clientX, event.clientY);
+    if (dropTargetRef.current !== resolved) {
+      dropTargetRef.current = resolved;
+      setDropTargetId(resolved);
+    }
+  }
+
+  function handleNodeDragStart(_: ReactMouseEvent, node: Node) {
+    setDragging(node.id); setLocated('');
+    dragStartPositionsRef.current.set(node.id, { ...node.position });
+  }
+
+  function handleNodeDragStop(event: ReactMouseEvent, node: Node) {
+    setDragging('');
+    // A viewport pan or a late pointer move can invalidate the last highlight.
+    // Resolve at release; never merge with a previously hovered machine.
+    const targetId = resolveDropTarget(node, event.clientX, event.clientY);
+    dropTargetRef.current = null;
+    setDropTargetId(null);
+    const originalPosition = dragStartPositionsRef.current.get(node.id);
+    dragStartPositionsRef.current.delete(node.id);
+    // React Flow also fires drag-stop for a click. Never interpret a stationary
+    // pointer as a move or a merge, even when another frame is underneath.
+    if (originalPosition && Math.hypot(node.position.x - originalPosition.x, node.position.y - originalPosition.y) < 0.001) return;
+    if (node.type === "machine" && targetId && node.id !== targetId) {
+      // Restore the drag preview; only the server response changes the factory.
+      if (originalPosition) {
+        setNodes(current => current.map(item => item.id === node.id ? { ...item, position: originalPosition } : item));
+      }
+      const area=work.areas.find(a=>a.id===targetId);
+      if(area){
+        const edits=joinPosition(rectangle(node),node.id,area,frames,snap);
+        if(!edits){setJsonError('区域周围没有可用空位，请先腾出空间。');return;}
+        try{
+          const reqId=connection.sendRequest({type:'MachineEdit',machineId:node.id,edits});
+          joining.current={scope,reqId,machine:node.id,area:area.id};
+          setJsonError('');
+        }catch(error){setJsonError(error instanceof Error?error.message:'加入区域失败。');}
+        return;
+      }
+      mergeMachines(node.id, targetId);
+      return;
+    }
+    if (node.type === "group" && targetId && node.id !== targetId) {
+      // A rejected merge must not leave a speculative position.
+      if (originalPosition) {
+        setNodes(current => current.map(item => item.id === node.id ? { ...item, position: originalPosition } : item));
+      }
+      mergeContainerInto(node.id, targetId);
+      return;
+    }
+    if (node.type !== 'machine' && node.type !== 'group') return;
+    // Snap on release, never quantize the pointer or the merge hit test.
+    const {width,height} = rectangle(node);
+    const grid = {x:Math.round(node.position.x/GRID)*GRID, y:Math.round(node.position.y/GRID)*GRID};
+    const extent = node.parentId && frames.find(n=>n.id===node.id)?.extent;
+    const position = Array.isArray(extent) ? {
+      x:Math.max(extent[0][0],Math.min(grid.x,extent[1][0])),
+      y:Math.max(extent[0][1],Math.min(grid.y,extent[1][1])),
+    } : boundedPosition(grid,width,height);
+    setNodes(current=>current.map(item=>item.id===node.id ? {...item,position,dragging:false} : item));
+    if (position.x!==originalPosition?.x || position.y!==originalPosition?.y) persistNodePosition({...node,position});
+  }
+
+  // Resolve the visible DOM target at release. An invalid card drop must never
+  // fall through to the machine underneath and silently create a new group.
+  function handleCanvasDrop(event: ReactDragEvent<HTMLDivElement>) {
+    const part = event.dataTransfer.getData(PART_DRAG_TYPE);
+    if (part) {
+      event.preventDefault();
+      if (!canWrite || (event.target as Element).closest('.react-flow__panel')) return;
+      try {
+        const { machineId, periphId } = JSON.parse(part);
+        if (typeof machineId !== 'string' || typeof periphId !== 'string') throw new Error('外设标签无效。');
+        const point = screenToFlowPosition({ x: event.clientX, y: event.clientY });
+        if (frames.some(node => {
+          if (node.parentId) return false;
+          const r = rectangle(node);
+          return point.x >= r.x && point.x <= r.x+r.width && point.y >= r.y && point.y <= r.y+r.height;
+        })) { setJsonError('请把外设标签拖到机器框外的空白画布。'); return; }
+        const batch = buildMachineDetach(activeFactory, machineId, periphId, point);
+        const created = placeDetached(batch, point, frames);
+        connection.sendRequest(batch);
+        setLocated(created);
+        setSelectedNodeIds([]); setSelectedPipeId(''); setJsonError('');
+      } catch (error) { setJsonError(error instanceof Error ? error.message : '拆出外设失败。'); }
+      return;
+    }
+    const raw = event.dataTransfer.getData(SLOT_DRAG_TYPE);
+    if (!raw) return;
+    event.preventDefault();
+    if (!canWrite || !event.isTrusted) { slotDrag.cancel(); return; }
+    try {
+      const { machineId, group, slots } = slotDrag.take(raw, activeFactory);
+      const target = (event.target as Element).closest<HTMLElement>('.react-flow__node');
+      const targetId = target?.dataset.id;
+      if (!target || !targetId || targetId === group.id) return;
+      if (target.classList.contains('react-flow__node-group')) {
+        connection.sendRequest(buildSlotTransfer(activeFactory, group.id, targetId, slots));
+      } else {
+        const machine = visibleNodes.find(n => n.id === targetId && n.type === 'machine');
+        if (!machine || machine.id !== machineId) throw new Error('槽位只能拖回同一个机器框内，不能跨机器移动。');
+        const point = screenToFlowPosition({ x: event.clientX, y: event.clientY });
+        const position = splitPosition(point, machine, visibleNodes, slots.length, true);
+        submitSplit(buildGroupSplit(activeFactory, group.id, slots, group.nickname, undefined, position));
+      }
+      setJsonError('');
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : '槽位拖动失败');
+    }
+  }
+
+  function handleCanvasDragOver(event: ReactDragEvent<HTMLDivElement>) {
+    if (event.dataTransfer.types.some(type => type === SLOT_DRAG_TYPE || type === PART_DRAG_TYPE)) {
+      event.preventDefault(); event.dataTransfer.dropEffect = 'move';
+    }
+  }
+
+  const transportNumbers = useRef<HTMLDivElement>(null);
+  function refillNumber(field: 'priority' | 'limit', input: HTMLInputElement) {
+    // A partial minus sign or exponent is badInput, not a cleared field.
+    if (!input.value && !input.validity.badInput) {
+      setTransport(previous => ({ ...previous, [field]: '0' }));
+    }
+  }
+
+  function saveSelectedPipeFilter() {
+    if (!canWrite || !selectedPipe) return;
+    try {
+      const nickname = normalizeNickname(pipeNicknameDraft);
+      const nicknameProblem = nicknameError(nickname);
+      if (nicknameProblem) {
+        setJsonError(nicknameProblem);
+        return;
+      }
+      if (Array.from(transportNumbers.current?.querySelectorAll('input') ?? []).some(input => input.validity.badInput)) {
+        setJsonError('请填写完整的整数，或清空后使用 0。');
+        return;
+      }
+      const edits: Partial<Pipe> = transportEdits(selectedPipe, transport, itemRoute);
+      // The pipe form hides stockItem when no refill/reserve policy is active.
+      // A dormant ID is still part of the group's identity, not an instruction to erase it.
+      if(!clip.mode && selectedPipe.stockItem && !selectedPipe.refillBelow && !selectedPipe.reserve && edits.stockItem==='')delete edits.stockItem;
+      if(clip.mode && clip.mode!==(selectedPipe.mode??'natural')) edits.mode=clip.mode;
+      setTransport({ ...transport, priority: transport.priority || '0', limit: transport.limit || '0' });
+      setJsonError('');
+      const hasNicknameProperty = Object.prototype.hasOwnProperty.call(selectedPipe, "nickname");
+      if (nickname !== (selectedPipe.nickname ?? "") || (nickname === "" && hasNicknameProperty)) edits.nickname = nickname;
+      if (edgeFilter !== (selectedPipe.filter ?? "")) edits.filter = edgeFilter;
+      if (Object.keys(edits).length === 0) return;
+      connection.sendRequest({ type: "PipeEdit", pipeId: selectedPipe.id, edits });
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "PipeEdit 发送失败");
+    }
+  }
+
+  function confirmMemberDelete(id:string){
+    const link=dist.members.get(id);
+    return !link || link.group.members.length>2 || window.confirm('删除该管道将使「'+link.group.name+'」不足两条成员，分配组将自动解散。其他管道不会删除，原启用管道将独立运行。确认删除？');
+  }
+  function deleteSelectedPipe() {
+    if (!canWrite || !selectedPipe) return;
+    try {
+      if(!confirmMemberDelete(selectedPipe.id))return;
+      connection.sendRequest({ type: "PipeDel", pipeId: selectedPipe.id });
+      setSelectedPipeId("");
+      setEdgeFilter("");
+      setPipeNicknameDraft("");
+      setJsonError("");
+    } catch (error) {
+      setJsonError(error instanceof Error ? error.message : "PipeDel 发送失败");
+    }
+  }
+
+  const dragTarget = dropTargetId ? activeFactory.machines[dropTargetId] ?? activeFactory.groups[dropTargetId] : null;
+  const joinTarget=work.areas.find(a=>a.id===dropTargetId);
+  const dragNote = joinTarget ? '松开加入「'+joinTarget.name+'」 · 保留独立机器，不合并容器' : dragTarget ? dragging + ' → ' + (dragTarget.nickname || dragTarget.id) + (activeFactory.machines[dragging] ? ' · 松开合并并删除源机器' : ' · 松开立即合并容器') : (canWrite ? '无合并目标 · 松开保存位置' : '离线移动 · 不写入');
+  const issue = jsonError || confirmation?.error || connection.error;
+  const note = dragging ? dragNote : issue || (waiting ? '正在写入 · 等待控制器回执' : dist.dirty ? '' : dist.notice);
+
+  const busy = ["connecting", "joining", "loading", "reconnecting"].includes(connection.status);
+  const canConnect = !isLive && !busy && /^[A-Z]{4}$/.test(sessionInput);
+
+  return <div className="canvas-app" ref={canvas} onMouseDownCapture={captureCanvas}>
+    {gesture.box && <div className="selection-marquee" style={{left:gesture.box.x,top:gesture.box.y,width:gesture.box.width,height:gesture.box.height}}/>}
+    <StockMode.Provider value={stockMode}>
+    <Stocks.Provider value={stocks}>
+    <PipeSamples.Provider value={pipes}>
+    <SlotDragContext.Provider value={slotDrag}>
+    <DistributionTags.Provider value={{factory:activeFactory,members:dist.members,samples:distributions,stocks:groups,open:openDistribution}}>
+    <PipeRouting preview={!!dragging || !!gesture.preview}>
+    <ReactFlow
+      nodes={visibleNodes}
+      edges={visibleEdges}
+      nodeTypes={nodeTypes}
+      edgeTypes={edgeTypes}
+      elevateNodesOnSelect={false}
+      elevateEdgesOnSelect={false}
+      connectionMode={ConnectionMode.Strict}
+      connectionLineType={ConnectionLineType.Step}
+      isValidConnection={({source,target}) => !!(canWrite && source && target && canConnectGroups(activeFactory,source,target))}
+      onNodesChange={(changes: NodeChange[]) => setNodes(current => applyNodeChanges(changes.filter(c=>c.type!=='select'), current))}
+      onConnect={connectNodes}
+      onEdgesDelete={deleteEdges}
+      onNodeDrag={handleNodeDrag}
+      onNodeDragStart={handleNodeDragStart}
+      onNodeDragStop={handleNodeDragStop}
+      onDrop={handleCanvasDrop}
+      onDragOver={handleCanvasDragOver}
+      elementsSelectable={false} selectionKeyCode={null} multiSelectionKeyCode={null} disableKeyboardA11y
+      onNodeClick={nodeClick} onEdgeClick={edgeClick} onPaneClick={clearSelection}
+      fitView
+      fitViewOptions={{ padding: showPanels ? 0.85 : 0.23, maxZoom: 1.15 }}
+      minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM} translateExtent={board.extent}
+      nodesDraggable={!isLive || canWrite}
+      nodesConnectable={canWrite}
+      edgesUpdatable={false}
+      deleteKeyCode={canWrite && pipeIds.length===1 ? ["Delete", "Backspace"] : null}
+    >
+      <MultiToolbar count={machineIds.length} onLayout={arrange} onCreateArea={createRegion} onCancel={clearSelection} disabled={!canWrite}/>
+      <BoardView board={board} nodes={visibleNodes} warning={edgeWarning} panels={showPanels} />
+      {!connection.stale && (isLive || connection.status === 'offline') && <Panel position="top-center" className="tools">
+        {!dragging && <ObjectSearch key={connection.sessionCode + connection.status} areas={work.hits} factory={activeFactory} locate={locate} locked={!!dragging} />}
+        {work.unsaved && <div className="operation-note issue">浏览器存储不可用，区域仅在本次打开时保留。</div>}
+        {note && <div role="status" className={'operation-note' + (issue ? ' issue' : '')}>{note}</div>}
+      </Panel>}
+
+      <Panel position="top-left" className="float-panel">
+        {showPanels && <div className="float-col">
+          <section className="float-card">
+            <div className="brand">SIGILS <span className="lab-label">{lab ? 'M8.2 / 虚拟工厂' : 'M8.2 / 独立编辑器'}</span></div>
+            <div className="status-row"><span className={`status-dot ${isLive ? "online" : ""}`} />{statusLabels[connection.status]}</div>
+            {!lab && <><label className="field-label">服务端地址</label>
+            <input className="filter-input" value={connection.endpoint} onChange={e => connection.setEndpoint(e.target.value)} disabled={connection.status !== "offline" && connection.status !== "error"} spellCheck={false} />
+            </>}<label className="field-label" htmlFor="session-code">{lab ? '本地会话' : '会话码'}</label>
+            <form className="connect-row" onSubmit={event => {
+              event.preventDefault();
+              if (canConnect) connection.connect(sessionInput);
+            }}>
+              <input id="session-code" className="filter-input session-input" value={sessionInput}
+                onChange={e => setSessionInput(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4))}
+                onKeyDown={e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }}
+                placeholder="ABCD" maxLength={4} disabled={isLive || busy} readOnly={lab} enterKeyHint="go" />
+              <button type="submit" disabled={!canConnect}>连接</button>
+            </form>
+            {(isLive || busy) && <button className="wide-button secondary-button" onClick={connection.disconnect}>断开连接</button>}
+            {canResync && <button className="wide-button secondary-button" onClick={resyncFactory} disabled={connection.syncing}>{connection.syncing ? "正在同步工厂…" : "重新同步工厂"}</button>}
+            {connection.error && <p className="error">{connection.error}</p>}
+            {connection.notice && <p className="notice">{lab ? connection.notice.replace('游戏端','虚拟端') : connection.notice}</p>}
+            <div className="top-actions">
+              <button onClick={exportConfig}>导出</button>
+              {isLive && <button id="dist-list" onClick={()=>dist.setList(true)}>分配监控 · {Object.keys(activeFactory.distributions??{}).length}</button>}
+            </div>
+          </section>
+
+          {lab && isLive && <div className="dist-lab"><LabPanel endpoint={connection.endpoint} canWrite={canWrite&&!dist.dirty} onReset={()=>window.location.reload()}/></div>}
+          {missingPeriphs.length > 0 && <details className="float-card" open>
+            <summary>缺失外设</summary>
+            <div className="peripheral-list">{missingPeriphs.map(periphId => (
+              <div className="peripheral-row" key={periphId}>
+                <code>{periphId}</code>
+                <button className="danger-button" onClick={() => removeMissingPeripheral(periphId)} disabled={!canWrite}>移除</button>
+              </div>
+            ))}</div>
+          </details>}
+
+          {availablePeriphs.length > 0 && <details className="float-card" open>
+            <summary>可用外设</summary>
+            <div className="peripheral-list">{availablePeriphs.map(periphId => (
+              <div className="peripheral-row" key={periphId}>
+                <code>{periphId}</code>
+                {releasedPeriphs.includes(periphId) && !activeFactory.available[periphId] && <span className="muted">已释放</span>}
+                <button onClick={() => addAvailablePeripheral(periphId)} disabled={!canWrite}>添加</button>
+              </div>
+            ))}</div>
+          </details>}
+        </div>}
+      </Panel>
+
+      <Panel position="top-right" className="float-panel">
+        {dist.session && <div className="float-col dist-col" style={showPanels?undefined:{display:'none'}}>
+          <DistributionInspector ws={dist} stocks={groups} samples={distributions}/>
+        </div>}
+        {showPanels && !dist.session && <div className="float-col">
+          {selectedArea && <AreaInspector key={selectedArea.id} area={selectedArea} work={work} machines={activeFactory.machines} clear={clearSelection} toggle={()=>toggleRegion(selectedArea.id)}/>}
+          {pipeIds.length>0 && <PipeActions ws={dist} ids={pipeIds} allowChange={!clip.changed} start={startDistribution} select={openDistribution} omit={id=>choosePipes(toggleId(pipeIds,id))}/>}
+          {pipeIds.length>0 && <div className="float-card clipboard-card"><PipeClipboard clipboard={clip}/></div>}
+          {selectedPipe && <PipeStats id={selectedPipe.id} flags={selectedDetail} groupEnabled={dist.members.get(selectedPipe.id)?.group.enabled} />}
+          {(selectedNodeKind || selectedPipe) && <details className="float-card" open key={selectedPipe ? 'pipe:'+selectedPipe.id : 'node:'+selectedNodeId}>
+            <summary>检视面板</summary>
+            {selectedNodeKind && selectedNodeId ? <>
+              <div className="muted">{selectedNodeKind === "machine" ? "机器" : "容器"} · {selectedNodeId}</div>
+              {selectedNodeKind === "machine" && <>
+                {machineView && machineView.groupCount > 0 && <button className="wide-button secondary-button" onClick={()=>toggleMachine(selectedNodeId,!machineView.folded)}>{machineView.folded?'展开机器':'收起机器'}</button>}
+                {work.areas.length>0 && <label className="field-label">所属区域<select className="filter-input" value={work.areas.find(a=>a.members.includes(selectedNodeId))?.id??''} onChange={e=>{work.assign([selectedNodeId],e.target.value);clearSelection();}}><option value="">未分组</option>{work.areas.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label>}
+                <label className="field-label">外设 ID</label>
+                <div className="periph-id-list">
+                  {selectedMachinePeriphs.length
+                    ? selectedMachinePeriphs.map(periphId => <code key={periphId}>{periphId}</code>)
+                    : <span className="muted">没有槽位引用外设</span>}
+                </div>
+              </>}
+              <label className="field-label">昵称</label>
+              <input className="filter-input" value={nicknameDraft} onChange={e => setNicknameDraft(e.target.value)} disabled={!isLive} placeholder="留空则显示 ID" />
+              <button className="wide-button" onClick={saveSelectedNickname} disabled={!canWrite || nicknameDraft.trim() === (selectedMachine?.nickname ?? selectedGroup?.nickname ?? "")}>保存昵称</button>
+              <div className="relations">{selectedGroup ? (selectedGroup.fluid ? '液体' : '物品') + ' · ' + selectedGroup.slots.length + ' 槽' : selectedMachine?.groups.length + ' 个容器'} · 关联管道 {related.length}
+                {related.map(p => <button className="link-row" key={p.id} title={p.from + ' → ' + p.to} onClick={() => locate({id:p.id, kind:'管道',label:'',detail:''})}>{pipeName(p)}<br/>{endpointLabels.get(p.from) ?? p.from} → {endpointLabels.get(p.to) ?? p.to}</button>)}
+              </div>
+              {mergeInto && removal?.kind === 'merge' && <><label className="field-label">删除时将槽位并入</label><select className="filter-input" value={mergeInto.id} onChange={e => setTargetChoice(e.target.value)}>{removal.targets.map(g => <option key={g.id} value={g.id}>{groupDisplayName(g)} · {g.id}</option>)}</select></>}
+              {removal?.kind === 'blocked' && <p className="muted">{removal.reason}</p>}
+              <button className="wide-button danger-button" onClick={deleteSelectedNode} disabled={!canWrite || removal?.kind === 'blocked'}>{mergeInto ? '合并并删除源容器' : selectedMachine ? '删除机器' : '删除容器'}</button>
+            </> : selectedPipe ? <>
+              <div className="relations">管道 · {clip.mode || selectedPipe.mode || '默认模式'} · {selectedPipe.filter || '无过滤条件'}
+                {[selectedPipe.from,selectedPipe.to].map((id,i) => <button className="link-row" key={i} title={'容器 ID：' + id} onClick={() => focusObject(id)}>{i ? '定位目标' : '定位来源'} · {endpointLabels.get(id) ?? id}</button>)}
+              </div>
+              <div className="transport-controls">
+                <label className="transport-toggle"><input type="checkbox" aria-label="启用管道" checked={transport.enabled}
+                  disabled={!canWrite} onChange={e => setTransport({ ...transport, enabled:e.target.checked })} />启用管道</label>
+                <div className="transport-numbers" ref={transportNumbers}>
+                  <label className="field-label">运输优先级<input className="filter-input" type="number" min={-1000} max={1000} step={1}
+                    value={transport.priority} disabled={!canWrite} onBlur={e => refillNumber('priority', e.currentTarget)}
+                    onChange={e => setTransport({ ...transport, priority:e.target.value })} /></label>
+                  <label className="field-label">单次数量上限<input className="filter-input" type="number" min={0} max={2147483647} step={1}
+                    value={transport.limit} disabled={!canWrite} onBlur={e => refillNumber('limit', e.currentTarget)}
+                    onChange={e => setTransport({ ...transport, limit:e.target.value })} /></label>
+                </div>
+                <div className="muted">数值大优先 · 每轮上限（{units[pipes[selectedPipe.id]?.unit ?? selectedDetail?.unit ?? 'item']}），0 不限</div>
+              </div>
+              <PipePolicy draft={transport.policy} disabled={!canWrite} itemRoute={itemRoute}
+                onChange={policy => setTransport(previous => ({ ...previous, policy }))} />
+              <label className="field-label">管道名称</label>
+              <input className="filter-input" value={pipeNicknameDraft} onChange={e => setPipeNicknameDraft(e.target.value)} disabled={!isLive} placeholder="可选，例如 主输入" />
+              <label htmlFor="pipe-filter" className="field-label">过滤表达式</label>
+              <input id="pipe-filter" className="filter-input" value={edgeFilter} onChange={e => setEdgeFilter(e.target.value)} disabled={!isLive} placeholder="留空则全部放行" />
+              <button id="pipe-save" className="wide-button" onClick={saveSelectedPipeFilter} disabled={!canWrite}>保存管道设置</button>
+              <button className="wide-button danger-button" onClick={deleteSelectedPipe} disabled={!canWrite}>删除管道</button>
+              <FilterGuide key={selectedPipe.id} disabled={!canWrite} onApply={setEdgeFilter} />
+            </> : null}
+            {jsonError && <p className="error">{jsonError}</p>}
+            {waiting && <p className="notice">等待游戏端确认；确认前不会再次发送写请求。</p>}
+          </details>}
+
+        </div>}
+      </Panel>
+
+      <Panel position="bottom-left" className="float-footer">
+        <span>{connection.stale ? "数据不可信 · 写入已冻结，请重新同步工厂" : isLive ? "在线 · 单次执行" : "离线画布 · 输入会话码后编辑游戏端工厂"}</span>
+        <b>{Object.keys(activeFactory.machines).length}</b> 个机器
+        <b>{Object.keys(activeFactory.groups).length}</b> 个容器
+        <b>{Object.keys(activeFactory.pipes).length}</b> 条管道
+        <button className="stock-toggle secondary-button" aria-pressed={stockMode} title="在库存摘要与编辑槽位之间切换"
+          onClick={() => setStockMode(value => !value)}>{stockMode ? '编辑槽位' : '库存摘要'}</button>
+        <button className="panel-toggle" onClick={() => setShowPanels(value => !value)}>{showPanels ? "隐藏面板" : "显示面板"}</button>
+      </Panel>
+
+      {connection.stale && <Panel position="top-center" className="status-banner stale-banner">
+        <span className="stale-title">工厂状态不可信</span>
+        <span>{connection.staleReason || "本地数据可能与游戏端不一致"}；已冻结全部写入，请重新同步完整快照。</span>
+        <button className="stale-resync" onClick={resyncFactory} disabled={!canResync || connection.syncing}>{connection.syncing ? "正在同步…" : "重新同步工厂"}</button>
+      </Panel>}
+
+      {!connection.stale && connection.status !== "connected" && connection.status !== "offline" && <Panel position="top-center" className="status-banner">
+        <span className={`status-dot ${isLive ? "online" : ""}`} />
+        {statusLabels[connection.status]}
+        {connection.error ? ` — ${connection.error}` : ""}
+      </Panel>}
+    </ReactFlow>
+    </PipeRouting>
+    </DistributionTags.Provider>
+    </SlotDragContext.Provider>
+    </PipeSamples.Provider>
+    </Stocks.Provider>
+    </StockMode.Provider>
+    {dist.list && <DistributionList factory={activeFactory} samples={distributions} onSelect={id=>openDistribution(id,true)} onClose={()=>dist.setList(false)}/>}
+    <LeaveDistribution ws={dist}/>
+    {confirmation?.mergeOutcomeUnknown && !connection.stale && <div className="manual-review"><span>上次合并结果未知 · 请核对最新快照</span><button disabled={!isLive || connection.syncing} onClick={() => setConfirmation(null)}>结束人工核对</button></div>}
+  </div>;
+}
+
+export default function App() { return <ReactFlowProvider><Editor /></ReactFlowProvider>; }

@@ -1,0 +1,42 @@
+{
+  "started": "2026-12-18T17:59:11.624Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "item-drag"
+  ],
+  "dist": {
+    "/assets/index-BraMDtyY.js": "5d4538a423b3e8cc1d374f3294b3fcf488ee4ce3e53060df737fdd978385bd96",
+    "/assets/index-RNd8S5Kc.css": "e8ab208643592b21671697ebd89852c969df5b4d580b8ff206bd9c921b8069b9",
+    "/index.html": "7fa71a03861191387ed5c5a133401e37efa19c77d7f872bf4e228f229c88cfe4"
+  },
+  "results": [
+    {
+      "name": "item-drag",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "Errors [] writes [ 'MachineEdit' ] rejected []"
+      ],
+      "pass": false,
+      "labPid": 4500,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "error": "AssertionError [ERR_ASSERTION]: {\"hit\":[{},null,null],\"b\":{\"x\":793.89990234375,\"y\":225.09893798828125,\"width\":131.8331298828125,\"height\":10.100112915039062},\"i\":1}\n+ actual - expected\n\n+ undefined\n- 'minecraft:barrel_1'\n\n    at file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-drag.mjs:13:14\n    at async itemCase (file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-case.mjs:41:5)\n    at async file:///E:/deepseek%E5%B7%A5%E4%BD%9C%E5%8C%BA/1%E5%8F%B7%E5%B7%A5%E4%BD%9C%E5%8C%BA/sigils-M8.3/02-%E6%BA%90%E7%A0%81/browser-check/item-drag.mjs:4:1",
+      "ms": 3296
+    }
+  ]
+}

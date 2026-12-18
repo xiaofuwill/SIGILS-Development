@@ -1,0 +1,279 @@
+{
+  "started": "2026-12-17T21:24:54.065Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "distribution",
+    "region-replay",
+    "workshops",
+    "clipboard",
+    "multi50",
+    "stock-policy",
+    "monitor",
+    "aggregate",
+    "board",
+    "fold-pulse",
+    "stable-layout"
+  ],
+  "dist": {
+    "/assets/index-CezElDYd.js": "63cc8cb74a13ed5dd3b126224fa4a42e31eba30b301ce1816f8fb7d1ddea962f",
+    "/assets/index-DlYThUWm.css": "464dc6d19d439e44255d5a2c762a82b4971e7bb66abbf7504fa944e6339eee9f",
+    "/index.html": "963d0a6ee95b09ba0d8fa0670b629edcad421a002c380aa5e9c200a261f67cf5"
+  },
+  "results": [
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS cross-region folding preserves four members; group locate expands without writes",
+        "PASS blocked C: 200/400/0, restored delta 10/20/30",
+        "PASS group editor, drafts, selection, batch enable, single disable, search, dissolve, lab reset, equal 33+1, offline/recovery, weighted 100/200/300, balance B=144, roundRobin 4x64, overflow 13/51 [\n  'DistributionEdit',\n  'DistributionEdit',\n  'DistributionEdit',\n  'PipeEdit',\n  'BatchRequest',\n  'DistributionAdd',\n  'DistributionEdit',\n  'DistributionDel',\n  'PipeDel'\n]"
+      ],
+      "pass": true,
+      "labPid": 32572,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 20486
+    },
+    {
+      "name": "region-replay",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS removed -> join only -> persist -> same-region merge",
+        "PASS all nine toolbar actions; no overlaps [\n  'MachineEdit',\n  'MachineMerge',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest',\n  'BatchRequest'\n]"
+      ],
+      "pass": true,
+      "labPid": 56608,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 8641
+    },
+    {
+      "name": "workshops",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS Ctrl toggles, region creation, folded internal/external edges, reload, header drag, search, disband, grid [ 2, 7 ]"
+      ],
+      "pass": true,
+      "labPid": 17136,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 4931
+    },
+    {
+      "name": "clipboard",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS Ctrl+C/V, single draft, input shortcut isolation, mixed rejection, batch 2 edits, reload"
+      ],
+      "pass": true,
+      "labPid": 49032,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 5139
+    },
+    {
+      "name": "multi50",
+      "port": 3383,
+      "ws": "ws://127.0.0.1:3383/",
+      "sockets": [
+        "ws://127.0.0.1:3383/",
+        "ws://127.0.0.1:3383/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3383  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS 50 machines: Ctrl marquee, rigid translation, 1 batch/50 edits, Delete ignored, Esc, Ctrl+A, blank, reload, 63+1 [ 225.01285714285723, 125.00714285714275 ]"
+      ],
+      "pass": true,
+      "labPid": 33760,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 4252
+    },
+    {
+      "name": "stock-policy",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS validation, edit, reconnect, 96 -> 32 + 64, clear {\n  recent60: 64,\n  total: 64,\n  ageMs: 100,\n  recent5: 64,\n  state: 'waiting',\n  last: 32,\n  unit: 'item'\n}"
+      ],
+      "pass": true,
+      "labPid": 11064,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 3703
+    },
+    {
+      "name": "monitor",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "物品槽\n▾\n铁锭\n96\n金锭\n32\n铜锭\n16\n其他 2 种",
+        "管道统计\n已过滤\n5 秒均速\n0 件/秒\n近 1 分钟总量\n0 件\n累计\n0 件\n最近成功\n从未\n上次数量\n—",
+        "OK 1 {\n  last: 0,\n  unit: 'item',\n  state: 'filtered',\n  total: 0,\n  ageMs: -1,\n  recent5: 0,\n  recent60: 0\n}"
+      ],
+      "pass": true,
+      "labPid": 58388,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 3379
+    },
+    {
+      "name": "aggregate",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS: real V2 Lab, 1620 → 63+1, manual fold, forged/self drop rejected, split, ordinary and non-contiguous aggregate transfers, resync"
+      ],
+      "pass": true,
+      "labPid": 13288,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 3027
+    },
+    {
+      "name": "board",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "Edge clamp and inward expand: { dx: -0.000030517578125, dy: 0.00003814697265625, warning: true } { dx: -0.000030517578125, dy: 0.00003814697265625, warning: true }",
+        "PASS: 320/321/1620, three pipes, overview, origin, map jump/drag, expand, resync, fold, zero writes"
+      ],
+      "pass": true,
+      "labPid": 52944,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 3523
+    },
+    {
+      "name": "fold-pulse",
+      "port": 3382,
+      "ws": null,
+      "sockets": [],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "0 [ 'rgb(80, 169, 197)', '2.4s', '1', '0.3' ]",
+        "1 [ 'rgb(255, 207, 64)', '2.4s', '1', '0.3' ]",
+        "2 [ 'rgb(101, 184, 73)', '2.4s', '1', '0.3' ]",
+        "PASS: aggregate restored after manual fold, 3 routes, pulse and deselection, 0 writes"
+      ],
+      "pass": true,
+      "labPid": 48912,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 3052
+    },
+    {
+      "name": "stable-layout",
+      "port": 3382,
+      "ws": null,
+      "sockets": [],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "chest_04 untouched moved: 0 []",
+        "chest_09 untouched moved: 0 []",
+        "chest_14 untouched moved: 0 []",
+        "PASS: 3 drags, resync, expand, reload, no extra writes"
+      ],
+      "pass": true,
+      "labPid": 28936,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 4771
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "started": "2026-12-17T21:18:23.001Z",
+  "url": "http://127.0.0.1:18280/",
+  "ports": [
+    3382,
+    3383,
+    18280
+  ],
+  "cases": [
+    "distribution"
+  ],
+  "dist": {
+    "/assets/index-BSU7-7ML.js": "75b39312f9d45331ea69d2203f618532be5c774c46f252ad438e22309c5a192a",
+    "/assets/index-B__cAcbu.css": "cb6d4eaeec9304b11280923ee5b2d21bd90f152a49c76b3dd07e850cb4754355",
+    "/index.html": "f4aecca8d43c43eb51f48df522731d78d66702386976c57cfe0686bf59a7d042"
+  },
+  "results": [
+    {
+      "name": "distribution",
+      "port": 3382,
+      "ws": "ws://127.0.0.1:3382/",
+      "sockets": [
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/",
+        "ws://127.0.0.1:3382/"
+      ],
+      "blocked": [],
+      "labLog": "[lab] ws://127.0.0.1:3382  LABX  (Ctrl+C to stop)\n",
+      "log": [
+        "PASS group editor, drafts, selection, batch enable, single disable, search, dissolve, lab reset, equal 33+1, offline/recovery, weighted 100/200/300, balance B=144, roundRobin 4x64, overflow 13/51 [\n  'DistributionEdit',\n  'DistributionEdit',\n  'DistributionEdit',\n  'PipeEdit',\n  'BatchRequest',\n  'DistributionAdd',\n  'DistributionEdit',\n  'DistributionDel'\n]"
+      ],
+      "pass": true,
+      "labPid": 55944,
+      "labExit": [
+        0,
+        null
+      ],
+      "released": true,
+      "ms": 16490
+    }
+  ]
+}
