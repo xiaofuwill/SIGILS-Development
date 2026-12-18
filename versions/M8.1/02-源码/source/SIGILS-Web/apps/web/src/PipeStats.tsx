@@ -1,0 +1,63 @@
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import type { PipeSample } from './monitor';
+
+export type PipeFlags = { missing: boolean; disabled: boolean };
+export const PipeSamples = createContext<Record<string, PipeSample>>({});
+export const pipeStates = {
+  moving: '运输中', idle: '空闲', empty: '源空', blocked: '阻塞', filtered: '已过滤',
+  satisfied: '达标待机', reserved: '来源保留', waiting: '间隔等待',
+  missing: '缺失', disabled: '禁用', error: '异常', unknown: '无数据',
+};
+export const units = { item: '件', fluid: 'mB', package: '包' };
+export function pipeState(flags: PipeFlags | undefined, sample: PipeSample | undefined): keyof typeof pipeStates {
+  if (flags?.missing || sample?.state === 'missing') return 'missing';
+  if (flags?.disabled || sample?.state === 'disabled') return 'disabled';
+  return sample?.state ?? 'unknown';
+}
+
+// A moving snapshot alone is not a receipt. Keep the baseline across selection,
+// but reset on data loss, disabled/missing endpoints, unit changes or a restart.
+export function usePipeMotion(id: string, flags: PipeFlags | undefined) {
+  const sample = useContext(PipeSamples)[id];
+  const state = pipeState(flags, sample);
+  const previous = useRef<PipeSample>();
+  const [pulse, setPulse] = useState<number | null>(null);
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = state === 'missing' || state === 'disabled' ? undefined : sample;
+    if (state === 'moving' && sample && before && before.unit === sample.unit &&
+        sample.total > before.total && sample.last > 0 && sample.ageMs >= 0) {
+      setPulse(sample.total);
+      const timer = window.setTimeout(() => setPulse(null), 1000);
+      return () => window.clearTimeout(timer);
+    }
+    setPulse(null);
+  }, [state, sample]);
+  return { state, pulse: state === 'moving' && pulse === sample?.total ? pulse : null };
+}
+
+const format = new Intl.NumberFormat('en-US', {maximumFractionDigits: 3});
+function age(ms: number) {
+  if (ms < 0) return '从未';
+  if (ms < 1000) return '刚刚';
+  const seconds = Math.floor(ms / 1000);
+  if (seconds < 60) return seconds + ' 秒前';
+  if (seconds < 3600) return Math.floor(seconds / 60) + ' 分钟前';
+  return format.format(Math.floor(seconds / 3600)) + ' 小时前';
+}
+
+export function PipeStats({ id, flags }: { id: string; flags: PipeFlags | undefined }) {
+  const sample = useContext(PipeSamples)[id];
+  const state = pipeState(flags, sample);
+  const quantity = (value: number) => format.format(value) + ' ' + units[sample!.unit];
+  return <details className="float-card pipe-stats" open>
+    <summary>管道统计 <span className="pipe-status" data-state={state}>{pipeStates[state]}</span></summary>
+    {sample ? <dl>
+      <dt>5 秒均速</dt><dd>{quantity(sample.recent5 / 5)}/秒</dd>
+      <dt>近 1 分钟总量</dt><dd>{quantity(sample.recent60)}</dd>
+      <dt>累计</dt><dd>{quantity(sample.total)}</dd>
+      <dt>最近成功</dt><dd title={sample.ageMs < 0 ? '从未' : sample.ageMs + ' ms 前'}>{age(sample.ageMs)}</dd>
+      <dt>上次数量</dt><dd>{sample.ageMs < 0 ? '—' : quantity(sample.last)}</dd>
+    </dl> : <div className="muted">无数据</div>}
+  </details>;
+}

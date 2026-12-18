@@ -1,0 +1,51 @@
+.canvas-app .multi-toolbar {
+  position: absolute;
+  z-index: 11;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--rail) - 4 * var(--gap));
+  max-height: min(30dvh, 180px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--signal);
+  background: var(--panel);
+  box-shadow: 0 3px 12px #0007;
+  pointer-events: auto;
+}
+.canvas-app .multi-count { padding: 0 6px; color: var(--signal); white-space: nowrap; }
+.canvas-app .multi-commands { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.canvas-app .multi-toolbar button {
+  color: var(--text);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  line-height: 18px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+.canvas-app .multi-toolbar button:enabled:hover { border-color: var(--signal); color: var(--signal); }
+.canvas-app .multi-toolbar button:disabled { color: #999; background: #212121; border-color: #404040; }
+.canvas-app .multi-toolbar .multi-area:enabled,
+.canvas-app .multi-toolbar .multi-snap[aria-pressed=true] { background: var(--signal); color: #111; border-color: var(--signal); }
+.canvas-app .multi-toolbar :is(.multi-area,.multi-snap[aria-pressed=true]):enabled:hover { color: #111; background: #fff6a4; }
+.canvas-app:has(.tools .operation-note) .multi-toolbar { top: 104px; }
+.canvas-app:has(.status-banner) .multi-toolbar { top: calc(min(108px, 23dvh) + 2 * var(--gap)); }
+@media (max-width: 929px) {
+  .canvas-app .multi-toolbar { top: 50px; max-width: calc(100% - 2 * var(--gap)); }
+  .canvas-app .multi-toolbar button { padding: 2px 5px; font-size: 11px; }
+  .canvas-app:has(.multi-toolbar) { --top: min(180px, 45dvh); }
+}
+@media (max-width: 600px) {
+  .canvas-app .multi-toolbar { display: grid; grid-template-columns: auto auto auto; width: max-content; }
+  .canvas-app .multi-count { grid-column: 1 / -1; text-align: center; }
+  .canvas-app .multi-commands { grid-column: 1 / -1; max-width: min(340px, 87vw); }
+  .canvas-app:has(.multi-toolbar) { --top: min(207px, 50dvh); }
+}

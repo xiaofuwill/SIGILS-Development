@@ -1,0 +1,18 @@
+.canvas-app .multi-toolbar .multi-count{flex:0 0 100%;text-align:center;justify-self:stretch}
+.canvas-app .react-flow__node-machine.selected .machine-node{box-shadow:0 0 0 2px #e1e16e55}
+.selection-marquee{position:fixed;pointer-events:none;border:1px dashed var(--signal);background:#e1e16e1c;z-index:20}
+.canvas-app .finder{position:relative;z-index:4}
+.canvas-app .float-footer .grid-toggle[aria-pressed=true]{background:#e1e16e;color:#141414}
+.canvas-app .float-footer .grid-toggle{font-size:11px;padding:4px 7px;white-space:nowrap}
+.canvas-app .region-controls .region-color{display:flex;align-items:center;gap:8px;margin:10px 0}
+.region-color input{height:26px;width:55px;border:1px solid #555;background:#222;cursor:pointer}
+.region-controls .link-row{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:28px}
+.region-controls .link-row:hover span{color:var(--signal)}
+.region-controls .region-members{max-height:30vh;overflow:auto;margin-block:6px}
+.region-controls .region-members span{color:#aaa;flex:none}
+.canvas-app .clipboard-card{padding:8px 12px}
+.canvas-app .clipboard-card .pipe-clipboard{margin:0;padding:0;border:0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.canvas-app .clipboard-card .clip-buttons{min-width:0}
+.canvas-app .region-controls .field-label input{display:block;margin-top:4px}
+.canvas-app .region-controls .muted{margin-top:8px}
+@media(max-width:600px){.canvas-app .float-footer .grid-toggle{padding:3px 2px;font-size:10px}}
