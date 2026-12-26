@@ -1,0 +1,1240 @@
+{
+  "commands": {
+    "--version": {
+      "exit": 0,
+      "sha256": "1e818e7c43f4b13c1e913709e2425959af4b584c0bd6693bb6b5f31c29afd5e0",
+      "summary": "v24.16.0"
+    },
+    "-m doctest b15a_build.py": {
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": ""
+    },
+    "b1712_close_test.py": {
+      "exit": 0,
+      "sha256": "954703277681d02774ff14af0927b916ac119086765cb631f2aac6c1714fe370",
+      "summary": "{\r\n  \"old\": [\r\n    \"quit\",\r\n    [\r\n      \"E\",\r\n      \"Q\"\r\n    ],\r\n    [\r\n      \"end-editor\",\r\n      \"quit\"\r\n    ]\r\n  ],\r\n  \"corrected\": [\r\n    \"done\",\r\n    [\r\n      \"E\",\r\n      \"Q\",\r\n      \"paste\",\r\n      \"Enter\"\r\n    ],\r\n    [\r\n      \"end-editor\",\r\n      \"quit\",\r\n      \"paste\",\r\n      \"boot\",\r\n      \"restarted\"\r\n    ]\r\n  ],\r\n  \"blocked\": {\r\n    \"init-wrong\": \"init\",\r\n    \"init-bad\": \"init\",\r\n    \"init-tmp\": \"init\",\r\n    \"init-cap\": \"init\",\r\n    \"init-detach\": \"init\",\r\n    \"init-drop\": \"init\",\r\n    \"init-halt\": \"init\",\r\n    \"init-busy\": \"init\",\r\n    \"edit-wrong\": \"edit\",\r\n    \"edit-bad\": \"edit\",\r\n    \"edit-tmp\": \"edit\",\r\n    \"edit-cap\": \"edit\",\r\n    \"edit-detach\": \"edit\",\r\n    \"edit-drop\": \"edit\",\r\n    \"edit-halt\": \"edit\",\r\n    \"edit-busy\": \"edit\",\r\n    \"quit-wrong\": \"quit\",\r\n    \"quit-bad\": \"quit\",\r\n    \"quit-tmp\": \"quit\",\r\n    \"quit-cap\": \"quit\",\r\n    \"quit-detach\": \"quit\",\r\n    \"quit-drop\": \"quit\",\r\n    \"quit-halt\": \"quit\",\r\n    \"quit-busy\": \"quit\",\r\n    \"paste-wrong\": \"paste\",\r\n    \"paste-bad\": \"paste\",\r\n    \"paste-tmp\": \"paste\",\r\n    \"paste-cap\": \"paste\",\r\n    \"paste-detach\": \"paste\",\r\n    \"paste-drop\": \"paste\",\r\n    \"paste-halt\": \"paste\",\r\n    \"paste-busy\": \"paste\",\r\n    \"boot-wrong\": \"boot\",\r\n    \"boot-bad\": \"boot\",\r\n    \"boot-tmp\": \"boot\",\r\n    \"boot-cap\": \"boot\",\r\n    \"boot-detach\": \"boot\",\r\n    \"boot-drop\": \"boot\",\r\n    \"boot-halt\": \"boot\",\r\n    \"prompt\": \"boot\"\r\n  },\r\n  \"files\": {\r\n    \"b1711.py\": \"8ef1c3b4d73e1575853fd5f2ecc252070ef05be8e82ee7374b7f0d9401af8dd5\",\r\n    \"b1711_confirm.py\": \"d15569807fb40ac4ca75fcab5d7ae7275b2005895b8eae10a5b1e71ed00e4b0c\",\r\n    \"b1711_cold.py\": \"df94564eccadd1ae768735aacef9b8bf8e746d4eecd13adfc77ce3c03d67b0c8\"\r\n  },\r\n  \"marker\": \"d8f0b9241c8b37adccbee49e3470f795eb5622735b1910e9c1f20f809a70f08d\"\r\n}"
+    },
+    "b173_diag_test.mjs": {
+      "exit": 0,
+      "sha256": "03d6617963ba71f18a73c1a9889c0ace45f89a341e923d5ec69a63a2c66082e8",
+      "summary": "B17.3 offline: 54 synthetic scenarios; memory-only JSON, no field verdict"
+    },
+    "bridge.mjs": {
+      "exit": 0,
+      "sha256": "a999ef74c734831f8155e7ff53de63e2516405aec191add85b9df6a1b4e8b4e7",
+      "summary": "{\n  saved: 20,\n  blocked: [\n    [ 'old-cross-0', 0, 'stale' ],\n    [ 'old-cross-0', 3, 'stale' ],\n    [ 'old-cross-1', 0, 'pipe' ],\n    [ 'old-cross-1', 3, 'stale' ],\n    [ 'old-issued-0', 0, 'stale' ],\n    [ 'old-issued-1', 0, 'safety' ],\n    [ 'candidate-issued-1', 0, 'safety' ]\n  ],\n  overwrites: 0\n}"
+    },
+    "candidate.py": {
+      "exit": 0,
+      "sha256": "0573e4a4c55b22cca55b73d8e5379083ec8b9eaa28947c734d79355dac2edf71",
+      "summary": "{'beforeBytes': 389189, 'afterBytes': 381947, 'allocationDelta': -7242, 'changed': {'sigils.lua': -118, 'sigils/controller.lua': -4259, 'sigils/distribution.lua': -1037, 'sigils/distributionInventory.lua': -220, 'sigils/factory.lua': 1281, 'sigils/filter.lua': -2045, 'sigils/logging.lua': 149, 'sigils/pipe.lua': -940, 'sigils/pipeMonitor.lua': 656, 'sigils/safety.lua': 895, 'sigils/startupGuard.lua': -1572, 'sigils/stockSnapshot.lua': -32}, 'matchedDumps': 58, 'historicalLastMax': 195553, 'extraMarker': 524, 'scenarios': [{'extraLog': 0, 'fixed': 394623, 'maxcfg': 197792, 'spareFixed': 26377}, {'extraLog': 8192, 'fixed': 402815, 'maxcfg': 195061, 'spareFixed': 18185}], 'legacyBuildFormula': {'originalFixed': 402604, 'originalMaxcfg': 195132, 'imageDelta': -9566, 'markerReserve': 1024, 'fixed': 394062, 'maxcfg': 197979, 'gate': 189000, 'remainingFixed': 26938, 'passed': True}}"
+    },
+    "check.py": {
+      "exit": 0,
+      "sha256": "2e8af6b9b2ada195565fe868bfd7a8812e1c1475d49065637b81b4da6ed63861",
+      "summary": "B15D suite: 12 x2\r\ncoupled PASS 11\r\nidle PASS 4\r\nage PASS 7\r\ndrain PASS 6\r\nmulti PASS 2\r\npartial PASS 3\r\nzero PASS 3\r\nedit PASS 4\r\nreconnect PASS 4\r\nshrink PASS 5\r\nempty PASS 5\r\nfailed PASS 3\r\nunknown PASS 2\r\nnilReply PASS 2\r\nexcessive PASS 3\r\nlateLost PASS 2\r\nnarrow PASS 2\r\nfeedNbt PASS 2\r\nfeedOther PASS 2\r\nfeedUnlimited PASS 2\r\nfeedFilter PASS 2\r\nfeedSkip PASS 2\r\nwrongDest PASS 2\r\nwrongFilter PASS 2\r\nnoAuto PASS 2\r\ncapped PASS 2\r\nnonOutput PASS 2\r\ntagged PASS 2\r\ntwoTargets PASS 2\r\nspreadSlots PASS 3\r\nsecondZero PASS 5\r\nchangeStock PASS 4\r\n{'off': {'feed': {'calls': 11, 'lists': 11, 'heldRounds': 0, 'pacedRounds': 0, 'confirmed': 2, 'refused': 9}, 'back': {'calls': 7, 'lists': 22, 'heldRounds': 0, 'pacedRounds': 0, 'confirmed': 7, 'refused': 0}}, 'pace': {'feed': {'calls': 3, 'lists': 11, 'heldRounds': 0, 'pacedRounds': 8, 'confirmed': 2, 'refused': 1}, 'back': {'calls': 7, 'lists': 22, 'heldRounds': 0, 'pacedRounds': 0, 'confirmed': 7, 'refused': 0}}, 'batch': {'feed': {'calls': 11, 'lists': 11, 'heldRounds': 0, 'pacedRounds': 0, 'confirmed': 2, 'refused': 9}, 'back': {'calls': 1, 'lists': 22, 'heldRounds': 6, 'pacedRounds': 0, 'confirmed': 7, 'refused': 0}}, 'both': {'feed': {'calls': 3, 'lists': 11, 'heldRounds': 0, 'pacedRounds': 8, 'confirmed': 2, 'refused': 1}, 'back': {'calls': 1, 'lists': 22, 'heldRounds': 6, 'pacedRounds': 0, 'confirmed': 7, 'refused': 0}}}\r\nPASS 280 runs 832 matrix cycles e50226c31663b2894cdd27aedae92fd2e90fc7c5c249fe7ddc0a75da077ab984"
+    },
+    "frames.py": {
+      "exit": 0,
+      "sha256": "1f5c7c61a963f32c40c00842253e80bd88cd5f0cb24181b7d0afcf5c5ed011e1",
+      "summary": "old cross [{'compact': False, 'duringList': False, 'beforeDispatch': 'filtered', 'afterDispatch': 'moving', 'priorTotal': 0, 'afterTotal': 3, 'age': -1, 'locks': 0}, {'compact': False, 'duringList': True, 'age': -1, 'loc"
+    },
+    "lua_full.py": {
+      "exit": 0,
+      "sha256": "908aa92f27edefffb100cd8b94eeac4431075d1d76bed8a19e15d13b2be9e8ee",
+      "summary": "b15a_build.py --verify 0 {\r\r\n  \"baselineFiles\": 57,\r\r\n  \"candidateFiles\": 58,\r\r\n  \"capacity\": {\r\r\n    \"fixed\": 394062,\r\r\n \r\nb15a_live_contract.py 0 19446 checks f9864ec784a9fb32dc1c2bd5b131fe778e6425d78fb3f2798471ec9c41576302 {'originalFixe\r\nb15a_special.py 0 B15-A special compact=False: 615 checks passed\r\r\nB15-A special compact=True: 615 checks passe\r\nb15b_accept.py 0 natural false 578.12 process ms {'batches': 16000, 'case': 'natural', 'checks': 16857, 'cove\r\nbc_gate.py 0 plain {'checks': 16, 'total': 1, 'zeros': 8}\r\r\npace {'checks': 16, 'total': 1, 'zeros': 1}\r\r\nb\r\nbc_audit_test.py 0 .......\r\r\n----------------------------------------------------------------------\r\r\nRan 7 tests\r\nb15b_trial_test.mjs 0 ✔ separate V2 phases, star degree includes disabled references, exact B7 restoration (42.829\r\nbc_long_test.mjs 0 OK: 414 routes, 181 stocks, G25 + G30/400/40/5, segmented virtual series, stop/no replay\r\nG31\r\nbc_admit.mjs 0 25 8 245 133108\r\n400 408 408 177935\r\n40 48 408 141312\r\n5 13 408 136443\r\ninputs [ 0, 181686, 1822\r\npersist.py 0 before {'cleanup': {'cleanClose': True, 'installed': True, 'newWrite': True, 'ack': False, '\r\npower.py 0 PASS 438 fresh VMs\r\r\n\r\ntransport.py 0 Transport isolated: unknown at minecraft:barrel_0. R to audit.\r\nTransport isolated: unknown a\r\nPASS 12 gates 381947"
+    }
+  },
+  "endUTC": "2026-12-25T11:19:42.902920+00:00",
+  "fresh": {
+    "capacity": {
+      "data": {
+        "afterBytes": 381947,
+        "allocationDelta": -7242,
+        "beforeBytes": 389189,
+        "changed": {
+          "sigils.lua": -118,
+          "sigils/controller.lua": -4259,
+          "sigils/distribution.lua": -1037,
+          "sigils/distributionInventory.lua": -220,
+          "sigils/factory.lua": 1281,
+          "sigils/filter.lua": -2045,
+          "sigils/logging.lua": 149,
+          "sigils/pipe.lua": -940,
+          "sigils/pipeMonitor.lua": 656,
+          "sigils/safety.lua": 895,
+          "sigils/startupGuard.lua": -1572,
+          "sigils/stockSnapshot.lua": -32
+        },
+        "extraMarker": 524,
+        "historicalLastMax": 195553,
+        "legacyBuildFormula": {
+          "fixed": 394062,
+          "gate": 189000,
+          "imageDelta": -9566,
+          "markerReserve": 1024,
+          "maxcfg": 197979,
+          "originalFixed": 402604,
+          "originalMaxcfg": 195132,
+          "passed": true,
+          "remainingFixed": 26938
+        },
+        "matchedDumps": 58,
+        "scenarios": [
+          {
+            "extraLog": 0,
+            "fixed": 394623,
+            "maxcfg": 197792,
+            "spareFixed": 26377
+          },
+          {
+            "extraLog": 8192,
+            "fixed": 402815,
+            "maxcfg": 195061,
+            "spareFixed": 18185
+          }
+        ]
+      },
+      "equalToP173": false,
+      "sha256": "731271965033881fc441d251c545fe4c1321826b936c22b44fcbfb05cba9ce54"
+    },
+    "frames": {
+      "data": {
+        "candidate-cross-0": 4,
+        "candidate-cross-1": 4,
+        "candidate-issued-0": 1,
+        "candidate-issued-1": 1,
+        "old-cross-0": 4,
+        "old-cross-1": 4,
+        "old-issued-0": 1,
+        "old-issued-1": 1
+      },
+      "equalToP173": true,
+      "sha256": "3bff865680f86ac6f35bf6ae3f0c7154ac0867f0823293b479a8eed541c168bd"
+    },
+    "groups": {
+      "data": [
+        {
+          "after": 8,
+          "compact": false,
+          "first": 4,
+          "label": "old",
+          "mode": "legacy",
+          "pre": "moving",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": true,
+          "first": 4,
+          "label": "old",
+          "mode": "legacy",
+          "pre": "moving",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": false,
+          "first": 4,
+          "label": "old",
+          "mode": "item",
+          "pre": "moving",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": true,
+          "first": 4,
+          "label": "old",
+          "mode": "item",
+          "pre": "moving",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": false,
+          "first": 4,
+          "label": "candidate",
+          "mode": "legacy",
+          "pre": "idle",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": true,
+          "first": 4,
+          "label": "candidate",
+          "mode": "legacy",
+          "pre": "idle",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": false,
+          "first": 4,
+          "label": "candidate",
+          "mode": "item",
+          "pre": "idle",
+          "waiting": "waiting",
+          "writes": 2
+        },
+        {
+          "after": 8,
+          "compact": true,
+          "first": 4,
+          "label": "candidate",
+          "mode": "item",
+          "pre": "idle",
+          "waiting": "waiting",
+          "writes": 2
+        }
+      ],
+      "equalToP173": true,
+      "sha256": "b8ad21816a8cd85ca014f96df2d2659810cae01c724a5ecad99113515493edba"
+    },
+    "persistence": {
+      "data": {
+        "after": {
+          "False": {
+            "afterMove": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": true,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "archiveLow": {
+              "safe": true,
+              "unchanged": true
+            },
+            "batch": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "cleanup": {
+              "ack": true,
+              "cleanClose": true,
+              "installed": true,
+              "newWrite": true,
+              "published": true,
+              "running": true
+            },
+            "cut": {
+              "running": false,
+              "safe": true
+            },
+            "legacyLog": {
+              "safe": true
+            },
+            "log": {
+              "safe": true
+            },
+            "logLow": {
+              "safe": true
+            },
+            "logUnknown": {
+              "safe": true
+            },
+            "low": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "moveOld": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "normal": {
+              "ack": true,
+              "cleanClose": true,
+              "installed": true,
+              "newWrite": true,
+              "published": true,
+              "running": true
+            },
+            "promote": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "readLoss": {
+              "safe": true,
+              "unchanged": true
+            },
+            "readOnce": {
+              "safe": true
+            },
+            "readback": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "recover": {
+              "running": false,
+              "safe": true
+            },
+            "refuse": {
+              "safe": true,
+              "unchanged": true
+            },
+            "temp": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            }
+          },
+          "True": {
+            "afterMove": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": true,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "archiveLow": {
+              "safe": true,
+              "unchanged": true
+            },
+            "batch": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "cleanup": {
+              "ack": true,
+              "cleanClose": true,
+              "installed": true,
+              "newWrite": true,
+              "published": true,
+              "running": true
+            },
+            "cut": {
+              "running": false,
+              "safe": true
+            },
+            "legacyLog": {
+              "safe": true
+            },
+            "log": {
+              "safe": true
+            },
+            "logLow": {
+              "safe": true
+            },
+            "logUnknown": {
+              "safe": true
+            },
+            "low": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "moveOld": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "normal": {
+              "ack": true,
+              "cleanClose": true,
+              "installed": true,
+              "newWrite": true,
+              "published": true,
+              "running": true
+            },
+            "promote": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "readLoss": {
+              "safe": true,
+              "unchanged": true
+            },
+            "readOnce": {
+              "safe": true
+            },
+            "readback": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            },
+            "recover": {
+              "running": false,
+              "safe": true
+            },
+            "refuse": {
+              "safe": true,
+              "unchanged": true
+            },
+            "temp": {
+              "ack": false,
+              "cleanClose": false,
+              "installed": false,
+              "newWrite": false,
+              "published": false,
+              "running": false
+            }
+          }
+        },
+        "before": {
+          "cleanup": {
+            "ack": false,
+            "cleanClose": true,
+            "installed": true,
+            "newWrite": true,
+            "published": false,
+            "running": true
+          },
+          "recover": {
+            "running": true,
+            "safe": false
+          },
+          "temp": {
+            "ack": false,
+            "cleanClose": true,
+            "installed": false,
+            "newWrite": true,
+            "published": false,
+            "running": true
+          }
+        }
+      },
+      "equalToP173": true,
+      "sha256": "492b54730e204b84c5c4e51ee5b482338cae6676aa590a53e658c57514a1a591"
+    },
+    "power": {
+      "data": {
+        "caseHash": "53bcc47f5a79f1f82c7edd01114e619238e9ddeed6893559a73acc25a246b8f4",
+        "forms": 2,
+        "injection": {
+          "arm": {
+            "cases": 36,
+            "edges": 18,
+            "restart": {
+              "audit": 7,
+              "halt": 16,
+              "running": 13
+            }
+          },
+          "close": {
+            "cases": 26,
+            "edges": 13,
+            "restart": {
+              "audit": 3,
+              "halt": 16,
+              "running": 7
+            }
+          },
+          "expand": {
+            "cases": 26,
+            "edges": 13,
+            "restart": {
+              "audit": 10,
+              "halt": 16
+            }
+          }
+        },
+        "markerBytes": 499,
+        "mutations": 56,
+        "probes": {
+          "absent": {
+            "accepted": false,
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": [
+              3,
+              4
+            ],
+            "scope": 2
+          },
+          "different": {
+            "accepted": false,
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": 4,
+            "scope": 2
+          },
+          "disabled": {
+            "active": 1,
+            "bothReads": 0,
+            "calls": 0,
+            "final": "running",
+            "initial": "audit",
+            "reads": 0,
+            "reviewReads": 0,
+            "scope": 0
+          },
+          "foreign": {
+            "active": 0,
+            "calls": 0,
+            "final": "halt",
+            "initial": "halt",
+            "reads": 0,
+            "scope": 0
+          },
+          "recover": {
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": 0,
+            "scope": 2
+          },
+          "removed": {
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": [
+              1,
+              2
+            ],
+            "scope": 2
+          },
+          "rename": {
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": 4,
+            "scope": 2
+          },
+          "replacement": {
+            "accepted": false,
+            "active": 0,
+            "calls": 0,
+            "final": "audit",
+            "initial": "audit",
+            "reads": 4,
+            "scope": 2
+          },
+          "same": {
+            "accepted": true,
+            "active": 1,
+            "calls": 0,
+            "final": "running",
+            "initial": "audit",
+            "reads": 4,
+            "scope": 2
+          }
+        },
+        "scope": "offline simulated filesystem; API failures before and after, fresh Lua VM per case; no fsync or host power claim",
+        "vms": 438
+      },
+      "equalToP173": true,
+      "sha256": "9eed0d2a7fe166168afcfb58145b8853b2bc89895d729470de348c184a0d272a"
+    },
+    "race": {
+      "data": {
+        "candidate": {
+          "cross": [
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "idle",
+              "compact": false,
+              "duringList": false,
+              "locks": 0,
+              "previousState": "filtered",
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "idle",
+              "compact": false,
+              "duringList": true,
+              "locks": 0,
+              "previousState": "error",
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "idle",
+              "compact": true,
+              "duringList": false,
+              "locks": 0,
+              "previousState": "filtered",
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "idle",
+              "compact": true,
+              "duringList": true,
+              "locks": 0,
+              "previousState": "error",
+              "priorTotal": 0
+            }
+          ],
+          "issued": [
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": false,
+              "invalid": false,
+              "locks": 0,
+              "state": "idle",
+              "total": 4
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": false,
+              "invalid": true,
+              "locks": 2,
+              "previousFeedResult": "unknown",
+              "state": "idle",
+              "total": 0
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": true,
+              "invalid": false,
+              "locks": 0,
+              "state": "idle",
+              "total": 4
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": true,
+              "invalid": true,
+              "locks": 2,
+              "previousFeedResult": "unknown",
+              "state": "idle",
+              "total": 0
+            }
+          ],
+          "late": [
+            {
+              "compact": false,
+              "current": "filtered",
+              "lateTotal": 2,
+              "needed": 3,
+              "previous": "moving"
+            },
+            {
+              "compact": true,
+              "current": "filtered",
+              "lateTotal": 2,
+              "needed": 3,
+              "previous": "moving"
+            }
+          ]
+        },
+        "image": {
+          "sigils/distribution.lua": "3d1dc66dfc26ce82ff50ed69b8b34a89d07c2ed6da9b6687494663442e746553",
+          "sigils/distributionInventory.lua": "b090620573bfb6f3f9296681e6850a8dfb61c3c93504bf8e32fb6c7e4136184e",
+          "sigils/filter.lua": "eab69055c3b5ecfed8d0d35eb62126d3d11986fef1747d7480ef94c4b40a1032",
+          "sigils/pipeMonitor.lua": "0fc31aeba4f830f88ea07a8447d22d48d8d7fdce82796893830bdbcb855cfbaa"
+        },
+        "old": {
+          "cross": [
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "filtered",
+              "compact": false,
+              "duringList": false,
+              "locks": 0,
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "error",
+              "compact": false,
+              "duringList": true,
+              "locks": 0,
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "filtered",
+              "compact": true,
+              "duringList": false,
+              "locks": 0,
+              "priorTotal": 0
+            },
+            {
+              "afterDispatch": "moving",
+              "afterTotal": 3,
+              "age": -1,
+              "beforeDispatch": "error",
+              "compact": true,
+              "duringList": true,
+              "locks": 0,
+              "priorTotal": 0
+            }
+          ],
+          "issued": [
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": false,
+              "invalid": false,
+              "locks": 0,
+              "state": "moving",
+              "total": 4
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": false,
+              "invalid": true,
+              "locks": 2,
+              "state": "idle",
+              "total": 0
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": true,
+              "invalid": false,
+              "locks": 0,
+              "state": "moving",
+              "total": 4
+            },
+            {
+              "age": -1,
+              "attempts": 1,
+              "compact": true,
+              "invalid": true,
+              "locks": 2,
+              "state": "idle",
+              "total": 0
+            }
+          ]
+        }
+      },
+      "equalToP173": false,
+      "sha256": "d5f0f1faacc1e98ab833f9fbded1f93819ebc60388b7c32d426a474a71509f05"
+    }
+  },
+  "gates": {
+    "b15a_build.py --verify": {
+      "baselineFiles": 57,
+      "candidateFiles": 58,
+      "capacity": {
+        "fixed": 394062,
+        "gate": 189000,
+        "imageDelta": -9566,
+        "markerReserve": 1024,
+        "maxcfg": 197979,
+        "originalFixed": 402604,
+        "originalMaxcfg": 195132,
+        "passed": true,
+        "remainingFixed": 26938
+      },
+      "changes": {
+        "sigils.lua": {
+          "delta": -1405,
+          "dump": "ed3260eb8ca3b13538836af5ad47c4042ad0088a96f8eb681a6fefec38d861e6",
+          "image": "57a942d2867815b7b1738b512ecb429a4c3c38faa5de2c6d562c9f884c8f21a8",
+          "imageBytes": 7287,
+          "kind": "changed",
+          "oldBytes": 8692,
+          "source": "9d73b20db87f9680a8736632342634fb596f97d75c26227b6ba7f8f50ee7d672",
+          "sourceBytes": 9678
+        },
+        "sigils/ItemDetailAndLimitCache.lua": {
+          "delta": -6824,
+          "dump": "2c5164a15020e017e2af240b2d12d30c4179a6a5de891fcde282209456e49cf8",
+          "image": "5aba2e08adea88ebfaa6dffc9d06f34d181289eda6be2fceb8007fbb81020718",
+          "imageBytes": 10407,
+          "kind": "changed",
+          "oldBytes": 17231,
+          "source": "07338dcf36a50fc28f37e4f88d242d26074e9176121d9331f4ee13b89f3cadfc",
+          "sourceBytes": 17523
+        },
+        "sigils/atlas.lua": {
+          "delta": -934,
+          "dump": "aee578d6c320a8227103dfeb5ce22cbee7fd73bd9bc838d76ce6e254a59423f6",
+          "image": "c612e8b429214d4ccd83c5f51ec8cd63c71ccd1fc7a8c1bc72ba301ea4ed0b57",
+          "imageBytes": 13600,
+          "kind": "changed",
+          "oldBytes": 14534,
+          "source": "63f0f0d114bacbb48c197a13396951fac25c516b246d4509a01fd49f1ade6107",
+          "sourceBytes": 14657
+        },
+        "sigils/controller.lua": {
+          "delta": -4259,
+          "dump": "8dceb915de2216bcc493142bddc098bb15b046d89e9f17ee02df4c3f51fc68c6",
+          "image": "cba94a5832b7f34e6ad9da52622b291c31fd62e1da06135ed8c6c6ab55e0f175",
+          "imageBytes": 20185,
+          "kind": "changed",
+          "oldBytes": 24444,
+          "source": "9958102937ca4acdbc2591b62bdd6793e89d45e28d84b9c5c6c5e4938b4f3f45",
+          "sourceBytes": 24602
+        },
+        "sigils/distribution.lua": {
+          "delta": -1037,
+          "dump": "db3e3d46e932bb7588a75af94ff054c52d04a1a2d330d34ffb5f37952157db05",
+          "image": "3d1dc66dfc26ce82ff50ed69b8b34a89d07c2ed6da9b6687494663442e746553",
+          "imageBytes": 8019,
+          "kind": "changed",
+          "oldBytes": 9056,
+          "source": "93d3cbced6cbff7036dfd9fbf90ad59ad72b24447cfdcf4d9770445dbf47bd6d",
+          "sourceBytes": 10105
+        },
+        "sigils/distributionInventory.lua": {
+          "delta": -1847,
+          "dump": "084d9dccc89ea21513391c9b5d47d55eec68bc0b1c2514e30a051c5a04ddd36f",
+          "image": "b090620573bfb6f3f9296681e6850a8dfb61c3c93504bf8e32fb6c7e4136184e",
+          "imageBytes": 5715,
+          "kind": "changed",
+          "oldBytes": 7562,
+          "source": "09ca75946a457117fe4ababc107f88433c01e10a7105a79ec7c5c3934a1840df",
+          "sourceBytes": 7690
+        },
+        "sigils/distributionTransport.lua": {
+          "delta": -1991,
+          "dump": "e2a27f77ae79055df70ed64e47f2c49b05af17585399a8237737a54b657fbd4c",
+          "image": "baff4231233170bdc39ab9f525f73cc9e38a6196d81f22345a6428257cd9121b",
+          "imageBytes": 7044,
+          "kind": "changed",
+          "oldBytes": 9035,
+          "source": "2fb7e9247198d6110a6f708db660c4ff548ec5ec54338874a572ae932eb21fbd",
+          "sourceBytes": 9188
+        },
+        "sigils/factory.lua": {
+          "delta": 1281,
+          "dump": "d87fb313ac0532fc98e936561fdd0576ec832c6c11ae36e22369b404a30308ab",
+          "image": "0b422b9e8611c30f8845061320ecb5d4e7a3cb7403700be5dfd26f6a488d7161",
+          "imageBytes": 24718,
+          "kind": "changed",
+          "oldBytes": 23437,
+          "source": "21f4b937f42be96dd9063023390ecaa548a7c81debb07f843814e981bf3140c4",
+          "sourceBytes": 38008
+        },
+        "sigils/filter.lua": {
+          "delta": -2045,
+          "dump": "cc492caad1cac6d539b6c1bdf9eb6ba08bad2eef05ad66755d9467688a92c51f",
+          "image": "eab69055c3b5ecfed8d0d35eb62126d3d11986fef1747d7480ef94c4b40a1032",
+          "imageBytes": 8239,
+          "kind": "changed",
+          "oldBytes": 10284,
+          "source": "c891f79bbdcf905fcc6c05b80cae4f52898b7afbed8b4251b08af2585ab37ee6",
+          "sourceBytes": 11248
+        },
+        "sigils/logging.lua": {
+          "delta": 149,
+          "dump": "8c6714537c1e20ad74d39484c61e67d1c754d7d6caf2412453a79035eade2072",
+          "image": "cbde99a880f66f19b4ba8e2ceb5408c646b47a08463cb61c1f6a9f4c676dec08",
+          "imageBytes": 5185,
+          "kind": "changed",
+          "oldBytes": 5036,
+          "source": "110b162cea86eed883f705e3b7bd94b6adb7629784601976cb256690f9f96705",
+          "sourceBytes": 5832
+        },
+        "sigils/monitor.lua": {
+          "delta": 52,
+          "dump": "86218c3602f547012bf869314c34155f5bf6beed3e41f339616cd2e8af2bf3ab",
+          "image": "2c28295f55aa615c40f5b341092d48b57e7a34fce507ad98b79948c9fb64340d",
+          "imageBytes": 2787,
+          "kind": "changed",
+          "oldBytes": 2735,
+          "source": "622e38c27540760cebc320cb168e51d5f906593b85b0a278ec6b1567efb488a8",
+          "sourceBytes": 3137
+        },
+        "sigils/packageMake.lua": {
+          "delta": -287,
+          "dump": "32aa7a9fe301c9ca0d6014dd66bc9ddef9e2a286251439c5414c8ec856202a2d",
+          "image": "0fff47b77772e33ecf753c27a2c300b65966af02f6a371f35883ce37f437ae5e",
+          "imageBytes": 2771,
+          "kind": "changed",
+          "oldBytes": 3058,
+          "source": "e1ec2baff90fb0a94ff3d48fb122a2fff0f948799b3f4264db718965c3a9e422",
+          "sourceBytes": 3462
+        },
+        "sigils/packageTransport.lua": {
+          "delta": -2417,
+          "dump": "8cfdefe6516f3803012f1825aff1406a4d597e4ae83af2e533926073f01c8507",
+          "image": "82e055983da1e34ee5b29d5a402abc5651dfcf385379a33d7fdffebe8944498c",
+          "imageBytes": 10447,
+          "kind": "changed",
+          "oldBytes": 12864,
+          "source": "52ec1a63ad221061b53b2e05674368f71be213128bff6e086c4edac91e38fc2d",
+          "sourceBytes": 13831
+        },
+        "sigils/pipe.lua": {
+          "delta": 3437,
+          "dump": "21722febf196492641a51dbbcb78886014eefe52ad06857948da6982934d4f19",
+          "image": "4aa51f336f75afbafea4e96db588ab870bdc4c19e23fbb43f0942df674936b7d",
+          "imageBytes": 31813,
+          "kind": "changed",
+          "oldBytes": 28376,
+          "source": "930d14532983e3fd324d5be124646982673aeb8f013b0fdf74540a5baf113968",
+          "sourceBytes": 43071
+        },
+        "sigils/pipeBatcher.lua": {
+          "delta": 1458,
+          "dump": "ee6d94fe93237bd1a3ccd085c21ffbbd75ac900ae24dc4780614ca109386e50a",
+          "image": "88e2426978399380d017794da3c8313484e06edd1d542607c212a3ed81dcf209",
+          "imageBytes": 6306,
+          "kind": "changed",
+          "oldBytes": 4848,
+          "source": "2bead2fa885785c3231fa91e660cd17f7d0bc96bd76436c072785d2a38ed0353",
+          "sourceBytes": 8661
+        },
+        "sigils/pipeModes/fluid.lua": {
+          "delta": -981,
+          "dump": "9a69c817242463d722c7362024b42f766ebd78fbe8c073875a581543aaaa06e6",
+          "image": "d1ebad15762fce7fe37cc6762e6b3f4ea2fca16a358ff22b2f2ac36830c948da",
+          "imageBytes": 2068,
+          "kind": "changed",
+          "oldBytes": 3049,
+          "source": "a02e80097c8be53f87ef1eee0f37ecf4502201dc6a5f4f9853994c13bc983498",
+          "sourceBytes": 3256
+        },
+        "sigils/pipeMonitor.lua": {
+          "delta": 849,
+          "dump": "874ed11033a4c197548b99b80eace8403357c0f77347d6966ccbf67fcfc89b57",
+          "image": "0fc31aeba4f830f88ea07a8447d22d48d8d7fdce82796893830bdbcb855cfbaa",
+          "imageBytes": 7270,
+          "kind": "changed",
+          "oldBytes": 6421,
+          "source": "ea7af193ee8efebc92d63dc381c942253b521de33fae3b91fc5de390b014c62d",
+          "sourceBytes": 9112
+        },
+        "sigils/recipe.lua": {
+          "delta": 123,
+          "dump": "1148c034c9c14e2a9fcad4123a161d345669938d4cab19321ddf939096f85327",
+          "image": "90bd3e2ab8138c34a1391d2bcffadfdaec835a89a1c478020cfed0f905981d3b",
+          "imageBytes": 9371,
+          "kind": "changed",
+          "oldBytes": 9248,
+          "source": "9d350bef99d639544b96a162cd026b376215215206748867395f47e175f7f7d6",
+          "sourceBytes": 11954
+        },
+        "sigils/safety.lua": {
+          "delta": 8850,
+          "dump": "5bba60b8089392352acf82d8b3c258f48405289c06d403221add4d81dbc9e7a3",
+          "image": "12fe293f19c986b2224fda4929aeb0d96c6c665a54e5c5a74350e78211f8e85b",
+          "imageBytes": 8850,
+          "kind": "new",
+          "oldBytes": 0,
+          "source": "d2e630cdbb8d522c06b787c7e083cc891d300ac3bc4a033f8816921b61ad294d",
+          "sourceBytes": 10187
+        },
+        "sigils/startupGuard.lua": {
+          "delta": -1572,
+          "dump": "973fcf71c19c05e3ea9301d7b69c36b639f3e61da773357653439c6d39810e29",
+          "image": "6c4bcf5f14028cb3731374bc4f736afe6c7e9a71dce5f2ebaf0be3f8899f27ca",
+          "imageBytes": 2510,
+          "kind": "changed",
+          "oldBytes": 4082,
+          "source": "b92c7d5bb70f8778774527ea6761461067f9273c1690a71036ba6278ed7e4256",
+          "sourceBytes": 4138
+        },
+        "sigils/stockSnapshot.lua": {
+          "delta": -166,
+          "dump": "ef50173b023770d15d49ad64374900c5e6bdfbd4f2e25e260793f1afc9103844",
+          "image": "0492f554d25b8be7b137b1bbc21052653a51e59c057bdbca873c21af3ec1bfc7",
+          "imageBytes": 2222,
+          "kind": "changed",
+          "oldBytes": 2388,
+          "source": "2139f976a2964d1be4c59a8d4c39ef9d77d100de3878e9bca37828e482a3dca5",
+          "sourceBytes": 2669
+        }
+      },
+      "directoryDelta": 0,
+      "frozenDumps": 8,
+      "lua": {
+        "b12": {
+          "checks": 260,
+          "edits": [
+            81,
+            81
+          ],
+          "marks": [
+            80,
+            80
+          ],
+          "sizeProbes": [
+            80,
+            80
+          ],
+          "synthetic": true
+        },
+        "b13": 2263,
+        "b13b_monitor": 446,
+        "b13b_transport": 1358,
+        "legacy": {
+          "b10": 57395,
+          "b11": [
+            2252,
+            2,
+            1
+          ],
+          "b9": 92,
+          "p139": 68
+        },
+        "replayCases": 6,
+        "replayChecks": 3442,
+        "schema": [
+          "B13-A offline: 317 checks passed (V2, controller, rollback, memory save/load, expanded + compact)",
+          "B13-B schema: 366 checks passed (groups, staged edits, structural changes, V2 recovery)"
+        ]
+      },
+      "luaBytes": 381947,
+      "matchedDumps": 58,
+      "originalLuaBytes": 391513,
+      "target": "candidate"
+    },
+    "b15a_live_contract.py": {
+      "exit": 0,
+      "sha": "fa5248657941fe75d418005751603ffb7cb7e1550dbfb91e01be2048779bca6b",
+      "summary": "19446 checks f9864ec784a9fb32dc1c2bd5b131fe778e6425d78fb3f2798471ec9c41576302 {'originalFixed': 402604, 'originalMaxcfg': 195132, 'imageDelta': -9566, 'markerReserve': 1024, 'fixed': 394062, 'maxcfg': 197979, 'gate': 189000, 'remainingFixed': 26938, 'passed': True}\r\n[{\"editedCalls\": 0, \"expansionFailureCalls\": 0, \"extra\": {\"monitor\": true, \"read\": "
+    },
+    "b15a_special.py": {
+      "exit": 0,
+      "sha": "639cfa078cc5fbb33c098d0022cfcbb65ca9fa1a6cb1ab3f74d5a51418c5b95c",
+      "summary": "B15-A special compact=False: 615 checks passed\r\nB15-A special compact=True: 615 checks passed\r\n"
+    },
+    "b15b_accept.py": {
+      "exit": 0,
+      "sha": "62d4bc8d52540daed37a929f7ffbcc0cb4c6dbb7e4a998e08afe001c4fec5894",
+      "summary": "natural false 578.12 process ms {'batches': 16000, 'case': 'natural', 'checks': 16857, 'covered': 400, 'enabled': False, 'firstAll': 20, 'internalGap': 20, 'jain': 1, 'lists': 16000, 'max': 2, 'min': 2, 'moved': 800, 'pushes': 800, 'rounds': 40, 'safetyBoot': True, 'sizes': 1200, 'width': 1}\r\nnatural true 578.12 process ms {'batches': 16000, 'case'"
+    },
+    "b15b_trial_test.mjs": {
+      "exit": 0,
+      "sha": "b3e78507a39acc7f3afed900a707c3fc8d10202335baff25bb7c836e066c04a2",
+      "summary": "✔ separate V2 phases, star degree includes disabled references, exact B7 restoration (42.8293ms)\n✔ preload max 9 despite indefinite ticks, repeated partial receipts and policy resets (0.4203ms)\n✔ only filtered full-group pickup through vault 6 to crate 3; strict mass ledger (11.0589ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped "
+    },
+    "bc_admit.mjs": {
+      "exit": 0,
+      "sha": "6ce50b5bcbe82b7f4f5d9c610e36b9fe176b26af767f8ed1957bc0b5c217e80d",
+      "summary": "25 8 245 133108\n400 408 408 177935\n40 48 408 141312\n5 13 408 136443\ninputs [ 0, 181686, 182252 ]\n"
+    },
+    "bc_audit_test.py": {
+      "exit": 0,
+      "sha": "29104f3e4865b3d270330a39eccaa699b87ddb72f86c21a06eee05b8e6128f62",
+      "summary": ".......\r\n----------------------------------------------------------------------\r\nRan 7 tests in 2.015s\r\n\r\nOK\r\n"
+    },
+    "bc_gate.py": {
+      "exit": 0,
+      "sha": "85937b1c3afaeb8a51b992bab5504c7c66376595bd63a48768df50ee9d3871a6",
+      "summary": "plain {'checks': 16, 'total': 1, 'zeros': 8}\r\npace {'checks': 16, 'total': 1, 'zeros': 1}\r\nbatch {'checks': 22, 'moved': 9}\r\ndrain {'checks': 15, 'moved': 1}\r\nfailed {'checks': 15, 'moved': 0}\r\npartial {'checks': 16, 'moved': 7}\r\ntimeout {'checks': 18, 'moved': 6}\r\nmulti {'checks': 16, 'moved': 8}\r\nfault {'calls': 1, 'checks': 13}\r\nnarrow {'checks'"
+    },
+    "bc_long_test.mjs": {
+      "exit": 0,
+      "sha": "19727fc53d901f6a16faf08da25fc42da972c887b39bc3b7378ff3dd614924da",
+      "summary": "OK: 414 routes, 181 stocks, G25 + G30/400/40/5, segmented virtual series, stop/no replay\nG31R 7200.2 [ 598272, 719651, 719660 ]\nOK: G31 virtual probe, drain, continuous 7200s, rotations [ 7, 7, 7 ] caps [ 598272, 707213, 706760 ] zero/partial, gap, drift, unknown, stop and no replay\n"
+    },
+    "persist.py": {
+      "exit": 0,
+      "sha": "7e3f54f161ce1dcde525f2e703939f061cf81b727854072fdd0f282fc74ad1cc",
+      "summary": "before {'cleanup': {'cleanClose': True, 'installed': True, 'newWrite': True, 'ack': False, 'running': True, 'published': False}, 'temp': {'cleanClose': True, 'installed': False, 'ack': False, 'newWrite': True, 'running': True, 'published': False}, 'recover': {'safe': False, 'running': True}}\r\nPASS 38 candidate cases\r\n"
+    },
+    "power.py": {
+      "exit": 0,
+      "sha": "0cb3172a4cca28e83b58cd39138a4f2871f2ea535385c4ef2beacde2cc5a3c8a",
+      "summary": "PASS 438 fresh VMs\r\n"
+    },
+    "transport.py": {
+      "exit": 0,
+      "sha": "5de7199e3b332623af218c2bc933304ebf2189d3c1f6662793b028a4127a98fc",
+      "summary": "Transport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nTransport isolated: unknown at minecraft:barrel_0. R to audit.\nbefore expanded {'rounds': 132, 'stale': 8, 'sizeContinued': 4, 'blocked': 4, 'filterErrors': 29}\r\nbefore compact {'rounds': 132, 'stale': 8, 'sizeContinued': 4, 'blocked': 4, 'filterErrors': 29}\r\nafter expanded {'rounds': 132, 'stale': 0, 'blocked': 0, 'filterErrors': 0, 'sizeContinued': 0}\r\nafter compact {'rounds': 132, 'stale': 0, 'blocked': 0, 'filterErrors': 0, 'sizeContinued': 0}\r\n"
+    }
+  },
+  "identity": {
+    "image": {
+      "sigils.lua": "57a942d2867815b7b1738b512ecb429a4c3c38faa5de2c6d562c9f884c8f21a8",
+      "sigils/CacheMap.lua": "12ede7d2cc7d3acfa1054a737b0fbea6530f291008a472b2346baccfbac9df2e",
+      "sigils/FibonacciHeap.lua": "be2fa4d121a12a25c28f82e5ddfda1acbedcfb38d0bd4db491c35e61d0d2caaf",
+      "sigils/ItemDetailAndLimitCache.lua": "5aba2e08adea88ebfaa6dffc9d06f34d181289eda6be2fceb8007fbb81020718",
+      "sigils/PeripheralCache.lua": "6fedb8c031340e430c879357192d91e3ef45524d3d431e4375a98879468f404b",
+      "sigils/PipeGraph.lua": "69298ced8bc11cd72447b2114f42f7d2d40f074d7d6344dabc2feaf0cd189283",
+      "sigils/PipeSaturation.lua": "1305b53974cd04a9b1384815560d91d893e2fea6d657627ed8fdbe057e5599b9",
+      "sigils/Set.lua": "47d89012d8e40496db9a972d757657749ff49b46f14aeb92c2fe1b24097809fb",
+      "sigils/atlas.lua": "c612e8b429214d4ccd83c5f51ec8cd63c71ccd1fc7a8c1bc72ba301ea4ed0b57",
+      "sigils/batchValidation.lua": "342edceffa65c18966f648924f55ec5d4c1a975e33fa8bb7e07dfc574b3dc476",
+      "sigils/capacity.lua": "bae986e926bdc8cc8054f245e62aeefb43bb69b58b8f4ea693b518432b180ed0",
+      "sigils/concurrencyPool.lua": "28e124956f22a75ac26287de2761675110f8d4a1316bddbce36a6551b50bf105",
+      "sigils/concurrent.lua": "30893a511df5bcf410b93d8d7090f994dcc9dcab1787617806b32e35f4ee9a4d",
+      "sigils/controller.lua": "cba94a5832b7f34e6ad9da52622b291c31fd62e1da06135ed8c6c6ab55e0f175",
+      "sigils/distribution.lua": "3d1dc66dfc26ce82ff50ed69b8b34a89d07c2ed6da9b6687494663442e746553",
+      "sigils/distributionInventory.lua": "b090620573bfb6f3f9296681e6850a8dfb61c3c93504bf8e32fb6c7e4136184e",
+      "sigils/distributionRules.lua": "099287fb771d4cae0c9f1a6c0a41cbbd193586568f6d9d2f4e4bd51688ecfe51",
+      "sigils/distributionTransport.lua": "baff4231233170bdc39ab9f525f73cc9e38a6196d81f22345a6428257cd9121b",
+      "sigils/factory.lua": "0b422b9e8611c30f8845061320ecb5d4e7a3cb7403700be5dfd26f6a488d7161",
+      "sigils/filter.lua": "eab69055c3b5ecfed8d0d35eb62126d3d11986fef1747d7480ef94c4b40a1032",
+      "sigils/frames.lua": "da0cee2f008def6eba4c1d3fe72c535dc19354a0706c19afed8f0af4da5b6875",
+      "sigils/glob.lua": "15a7bac31b835009196ba11fe28ef0c38801d2058e38327f649559287cb1279d",
+      "sigils/itemDistribution.lua": "3bdfc1ad982d731cc0a688b8a4dcf749fba1687e79aa504c2667fd002777d013",
+      "sigils/itemRuleValidation.lua": "0d442d8a80f27fdeb361fc3237791ecc0a037adc021706228fd2a7b7d30d72c8",
+      "sigils/itemSchedule.lua": "c454a3f926b6afa6a20997013fb106395e63f4e005c0a43df4e8580a451fc963",
+      "sigils/itemTransport.lua": "67d7099cbe490e4b2b5138cd030ebd622a5ce725a0394680be157154ea0e768c",
+      "sigils/logging.lua": "cbde99a880f66f19b4ba8e2ceb5408c646b47a08463cb61c1f6a9f4c676dec08",
+      "sigils/machine.lua": "0936a010e54ae96d06c05a289ae94c987f6f38de8ab12a21dd19b25357d8a669",
+      "sigils/machineMergePlan.lua": "6c38801e3c45645f85ad7618cbd24f142797615e4260e86f12559ae08c77eeca",
+      "sigils/machines/chest.lua": "f194ff1645669c530ab9dfc57cf5f836aae645e373e6aa9302411e142eb96a6b",
+      "sigils/machines/fluidtank.lua": "592ee87f4f0ebef743e6d3fdbd0dc25a723b060e6ac4b6af9ae5fca8f193dd8e",
+      "sigils/machines/generic.lua": "9254f1f941faad7fa2023d1844cf5decc55ce762e07eaac810d7f18f25018f4b",
+      "sigils/machines/packager.lua": "c25ecf308f7ede1381ab742ce19187be85322239242e24a0fd20f63da7c37b5b",
+      "sigils/monitor.lua": "2c28295f55aa615c40f5b341092d48b57e7a34fce507ad98b79948c9fb64340d",
+      "sigils/nameRules.lua": "56efaa6e603c0b862b0e7d0550bba5794eec770ad7871e78a0b1062c3c1c8719",
+      "sigils/nickname.lua": "ea62595f91dcd1456b9420659588738f8b83c0a2ac6c68d01e15070e4c63d433",
+      "sigils/packageAddress.lua": "799cb43b788e29d05670b13267ed44ab9f97944babab9a34f60ee489b2ff012c",
+      "sigils/packageEndpoint.lua": "90a411caf83c63cbfff916f229530f0580daafdeca91044dc9292e8fbb4decd1",
+      "sigils/packageMake.lua": "0fff47b77772e33ecf753c27a2c300b65966af02f6a371f35883ce37f437ae5e",
+      "sigils/packageTransport.lua": "82e055983da1e34ee5b29d5a402abc5651dfcf385379a33d7fdffebe8944498c",
+      "sigils/pipe.lua": "4aa51f336f75afbafea4e96db588ab870bdc4c19e23fbb43f0942df674936b7d",
+      "sigils/pipeBatcher.lua": "88e2426978399380d017794da3c8313484e06edd1d542607c212a3ed81dcf209",
+      "sigils/pipeModes/fluid.lua": "d1ebad15762fce7fe37cc6762e6b3f4ea2fca16a358ff22b2f2ac36830c948da",
+      "sigils/pipeModes/natural.lua": "1b305ce264eb033073514004a52cd1fa41e982fccb1b315c465a7e8f7fda3c90",
+      "sigils/pipeModes/spread.lua": "a7e963d22a80a4e0f8a064b39d9ddea2bfeaab158bdc7f262ac5873bdda4e5fc",
+      "sigils/pipeMonitor.lua": "0fc31aeba4f830f88ea07a8447d22d48d8d7fdce82796893830bdbcb855cfbaa",
+      "sigils/recipe.lua": "90bd3e2ab8138c34a1391d2bcffadfdaec835a89a1c478020cfed0f905981d3b",
+      "sigils/safety.lua": "12fe293f19c986b2224fda4929aeb0d96c6c665a54e5c5a74350e78211f8e85b",
+      "sigils/slotCodec.lua": "72615782f4f98411090edf883982c3996a055389b4a5c6f776f1351447d155b9",
+      "sigils/slotRuntime.lua": "bc9a3dafbad9f49df07c4efb0512ad1dd7049397465399956a15bf9d97831cfe",
+      "sigils/startupGuard.lua": "6c4bcf5f14028cb3731374bc4f736afe6c7e9a71dce5f2ebaf0be3f8899f27ca",
+      "sigils/stockMonitor.lua": "fbca98e701b14f5debd18e4f470ad6193ac34096b9cb7009ff009adcb2a8b60d",
+      "sigils/stockPolicy.lua": "f8af6fd0229fa48cc536ae1fbc6ab36476d305c1d619714b710323d910a70721",
+      "sigils/stockRules.lua": "4841567eaecb2253595d32ed32ac691ff49a824c9c4fccfee383b9929a807083",
+      "sigils/stockSnapshot.lua": "0492f554d25b8be7b137b1bbc21052653a51e59c057bdbca873c21af3ec1bfc7",
+      "sigils/utils.lua": "a67bdca1dc110c56ac40ef0b436b53b046470938664a2186df671cc7c4ea8fb1",
+      "sigils/websocket.lua": "b54717d1e09647ac2cef4a492a21c8420e1e363f4dc2d42cc6dc3e27539a2f2b",
+      "sigils/wire.lua": "2713f32e3a58a8b9c4e0602a5cb895e229f921ac089a97b75fba6529981de19e"
+    },
+    "luaBytes": 381947,
+    "matchedDumps": 58,
+    "other": {
+      "README-v4.3.txt": "bd6ecd9a984402fa8857e8397d389cfd94c26dafac538f3b007fe897bbd122a2",
+      "backup-factory.lua": "547850b63e9ee0fd2acc65ffdd14fd6beec871fb519e5a50d801c60f10ffa432"
+    },
+    "priorCandidateSHA256": "a8f4c601e716f3074ee26a48bfdcd31bff334b5ea9e3fbc6ea002c312b9fb718",
+    "reviewSHA256": "a013fcc8936c06c5462fdedfa450b656d972eb158fe6882fd81d175b60b87421",
+    "source": {
+      "sigils.lua": "9d73b20db87f9680a8736632342634fb596f97d75c26227b6ba7f8f50ee7d672",
+      "sigils/CacheMap.lua": "12ede7d2cc7d3acfa1054a737b0fbea6530f291008a472b2346baccfbac9df2e",
+      "sigils/FibonacciHeap.lua": "be2fa4d121a12a25c28f82e5ddfda1acbedcfb38d0bd4db491c35e61d0d2caaf",
+      "sigils/ItemDetailAndLimitCache.lua": "07338dcf36a50fc28f37e4f88d242d26074e9176121d9331f4ee13b89f3cadfc",
+      "sigils/PeripheralCache.lua": "6fedb8c031340e430c879357192d91e3ef45524d3d431e4375a98879468f404b",
+      "sigils/PipeGraph.lua": "69298ced8bc11cd72447b2114f42f7d2d40f074d7d6344dabc2feaf0cd189283",
+      "sigils/PipeSaturation.lua": "1305b53974cd04a9b1384815560d91d893e2fea6d657627ed8fdbe057e5599b9",
+      "sigils/Set.lua": "47d89012d8e40496db9a972d757657749ff49b46f14aeb92c2fe1b24097809fb",
+      "sigils/atlas.lua": "63f0f0d114bacbb48c197a13396951fac25c516b246d4509a01fd49f1ade6107",
+      "sigils/batchValidation.lua": "228173d5895cde94552b11a1f61db96a3f46978d6ac041888079b717d45782db",
+      "sigils/capacity.lua": "bae986e926bdc8cc8054f245e62aeefb43bb69b58b8f4ea693b518432b180ed0",
+      "sigils/concurrencyPool.lua": "28e124956f22a75ac26287de2761675110f8d4a1316bddbce36a6551b50bf105",
+      "sigils/concurrent.lua": "30893a511df5bcf410b93d8d7090f994dcc9dcab1787617806b32e35f4ee9a4d",
+      "sigils/controller.lua": "9958102937ca4acdbc2591b62bdd6793e89d45e28d84b9c5c6c5e4938b4f3f45",
+      "sigils/distribution.lua": "93d3cbced6cbff7036dfd9fbf90ad59ad72b24447cfdcf4d9770445dbf47bd6d",
+      "sigils/distributionInventory.lua": "09ca75946a457117fe4ababc107f88433c01e10a7105a79ec7c5c3934a1840df",
+      "sigils/distributionRules.lua": "099287fb771d4cae0c9f1a6c0a41cbbd193586568f6d9d2f4e4bd51688ecfe51",
+      "sigils/distributionTransport.lua": "2fb7e9247198d6110a6f708db660c4ff548ec5ec54338874a572ae932eb21fbd",
+      "sigils/factory.lua": "21f4b937f42be96dd9063023390ecaa548a7c81debb07f843814e981bf3140c4",
+      "sigils/filter.lua": "c891f79bbdcf905fcc6c05b80cae4f52898b7afbed8b4251b08af2585ab37ee6",
+      "sigils/frames.lua": "da0cee2f008def6eba4c1d3fe72c535dc19354a0706c19afed8f0af4da5b6875",
+      "sigils/glob.lua": "15a7bac31b835009196ba11fe28ef0c38801d2058e38327f649559287cb1279d",
+      "sigils/itemDistribution.lua": "3bdfc1ad982d731cc0a688b8a4dcf749fba1687e79aa504c2667fd002777d013",
+      "sigils/itemRuleValidation.lua": "0d442d8a80f27fdeb361fc3237791ecc0a037adc021706228fd2a7b7d30d72c8",
+      "sigils/itemSchedule.lua": "c454a3f926b6afa6a20997013fb106395e63f4e005c0a43df4e8580a451fc963",
+      "sigils/itemTransport.lua": "67d7099cbe490e4b2b5138cd030ebd622a5ce725a0394680be157154ea0e768c",
+      "sigils/logging.lua": "110b162cea86eed883f705e3b7bd94b6adb7629784601976cb256690f9f96705",
+      "sigils/machine.lua": "0936a010e54ae96d06c05a289ae94c987f6f38de8ab12a21dd19b25357d8a669",
+      "sigils/machineMergePlan.lua": "6c38801e3c45645f85ad7618cbd24f142797615e4260e86f12559ae08c77eeca",
+      "sigils/machines/chest.lua": "f194ff1645669c530ab9dfc57cf5f836aae645e373e6aa9302411e142eb96a6b",
+      "sigils/machines/fluidtank.lua": "592ee87f4f0ebef743e6d3fdbd0dc25a723b060e6ac4b6af9ae5fca8f193dd8e",
+      "sigils/machines/generic.lua": "9254f1f941faad7fa2023d1844cf5decc55ce762e07eaac810d7f18f25018f4b",
+      "sigils/machines/packager.lua": "c25ecf308f7ede1381ab742ce19187be85322239242e24a0fd20f63da7c37b5b",
+      "sigils/monitor.lua": "622e38c27540760cebc320cb168e51d5f906593b85b0a278ec6b1567efb488a8",
+      "sigils/nameRules.lua": "56efaa6e603c0b862b0e7d0550bba5794eec770ad7871e78a0b1062c3c1c8719",
+      "sigils/nickname.lua": "ea62595f91dcd1456b9420659588738f8b83c0a2ac6c68d01e15070e4c63d433",
+      "sigils/packageAddress.lua": "799cb43b788e29d05670b13267ed44ab9f97944babab9a34f60ee489b2ff012c",
+      "sigils/packageEndpoint.lua": "90a411caf83c63cbfff916f229530f0580daafdeca91044dc9292e8fbb4decd1",
+      "sigils/packageMake.lua": "e1ec2baff90fb0a94ff3d48fb122a2fff0f948799b3f4264db718965c3a9e422",
+      "sigils/packageTransport.lua": "52ec1a63ad221061b53b2e05674368f71be213128bff6e086c4edac91e38fc2d",
+      "sigils/pipe.lua": "930d14532983e3fd324d5be124646982673aeb8f013b0fdf74540a5baf113968",
+      "sigils/pipeBatcher.lua": "2bead2fa885785c3231fa91e660cd17f7d0bc96bd76436c072785d2a38ed0353",
+      "sigils/pipeModes/fluid.lua": "a02e80097c8be53f87ef1eee0f37ecf4502201dc6a5f4f9853994c13bc983498",
+      "sigils/pipeModes/natural.lua": "1b305ce264eb033073514004a52cd1fa41e982fccb1b315c465a7e8f7fda3c90",
+      "sigils/pipeModes/spread.lua": "a7e963d22a80a4e0f8a064b39d9ddea2bfeaab158bdc7f262ac5873bdda4e5fc",
+      "sigils/pipeMonitor.lua": "ea7af193ee8efebc92d63dc381c942253b521de33fae3b91fc5de390b014c62d",
+      "sigils/recipe.lua": "9d350bef99d639544b96a162cd026b376215215206748867395f47e175f7f7d6",
+      "sigils/safety.lua": "d2e630cdbb8d522c06b787c7e083cc891d300ac3bc4a033f8816921b61ad294d",
+      "sigils/slotCodec.lua": "90b8f7bc8a180de4004c9e357372c32816f23c5b83a38c2da729488b72dc2175",
+      "sigils/slotRuntime.lua": "bc9a3dafbad9f49df07c4efb0512ad1dd7049397465399956a15bf9d97831cfe",
+      "sigils/startupGuard.lua": "b92c7d5bb70f8778774527ea6761461067f9273c1690a71036ba6278ed7e4256",
+      "sigils/stockMonitor.lua": "fbca98e701b14f5debd18e4f470ad6193ac34096b9cb7009ff009adcb2a8b60d",
+      "sigils/stockPolicy.lua": "f8af6fd0229fa48cc536ae1fbc6ab36476d305c1d619714b710323d910a70721",
+      "sigils/stockRules.lua": "f7eb5d91bf6153038719e68fe50ab969ca6333821b2a318105720473ec93d621",
+      "sigils/stockSnapshot.lua": "2139f976a2964d1be4c59a8d4c39ef9d77d100de3878e9bca37828e482a3dca5",
+      "sigils/utils.lua": "a67bdca1dc110c56ac40ef0b436b53b046470938664a2186df671cc7c4ea8fb1",
+      "sigils/websocket.lua": "b54717d1e09647ac2cef4a492a21c8420e1e363f4dc2d42cc6dc3e27539a2f2b",
+      "sigils/wire.lua": "2713f32e3a58a8b9c4e0602a5cb895e229f921ac089a97b75fba6529981de19e"
+    },
+    "template": "a8466ab688c71f5f8b54f321b8a1fbb658b9e6649d0e377dd6c787e418f783da"
+  },
+  "launcherSHA256": "b33613eb3b96341e69c5d5cf1e1ec97434a4ad54ec1fab5b47282e055dcb6666",
+  "lua": "Lua 5.2",
+  "lupa": "2.8",
+  "node": "v24.16.0",
+  "python": "3.13.15",
+  "scope": "current CC offline only; fresh P173 12 gates + generation, groups, frame bridge, diagnostics, P178 matrix, doctest; no live verdict",
+  "startUTC": "2026-12-25T11:19:07.275712+00:00"
+}

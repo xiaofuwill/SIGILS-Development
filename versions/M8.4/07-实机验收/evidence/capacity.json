@@ -1,0 +1,47 @@
+{
+  "afterBytes": 381947,
+  "allocationDelta": -7242,
+  "beforeBytes": 389189,
+  "changed": {
+    "sigils.lua": -118,
+    "sigils/controller.lua": -4259,
+    "sigils/distribution.lua": -1037,
+    "sigils/distributionInventory.lua": -220,
+    "sigils/factory.lua": 1281,
+    "sigils/filter.lua": -2045,
+    "sigils/logging.lua": 149,
+    "sigils/pipe.lua": -940,
+    "sigils/pipeMonitor.lua": 656,
+    "sigils/safety.lua": 895,
+    "sigils/startupGuard.lua": -1572,
+    "sigils/stockSnapshot.lua": -32
+  },
+  "extraMarker": 524,
+  "historicalLastMax": 195553,
+  "legacyBuildFormula": {
+    "fixed": 394062,
+    "gate": 189000,
+    "imageDelta": -9566,
+    "markerReserve": 1024,
+    "maxcfg": 197979,
+    "originalFixed": 402604,
+    "originalMaxcfg": 195132,
+    "passed": true,
+    "remainingFixed": 26938
+  },
+  "matchedDumps": 58,
+  "scenarios": [
+    {
+      "extraLog": 0,
+      "fixed": 394623,
+      "maxcfg": 197792,
+      "spareFixed": 26377
+    },
+    {
+      "extraLog": 8192,
+      "fixed": 402815,
+      "maxcfg": 195061,
+      "spareFixed": 18185
+    }
+  ]
+}

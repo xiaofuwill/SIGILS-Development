@@ -1,0 +1,55 @@
+{
+  "added": {
+    "probe.ts": "646095e813030f8c1908c150f6cd99659b66af5ed5e5fa7799afaeb91cc10dd4"
+  },
+  "cases": {
+    "tests/p1712.test.ts": [
+      "disconnect aborts once; only fresh join and snapshot unlock; no write replay",
+      "bad snapshot retains old state until timeout; late reply ignored; second read restores",
+      "malformed success and wrong response type do not settle writes; timeout blocks late success",
+      "invalid frame with write pending closes and freezes; reconnect never duplicates edit",
+      "SessionClose stops automatic reconnect and aborts pending read",
+      "IdleTimeout stops automatic reconnect and aborts pending read",
+      "missing heartbeat reply closes by the next heartbeat and starts reconnect",
+      "mixed batch: valid layout plus incomplete pipe update publishes neither",
+      "BOUNDARY: empty diff for GroupEdit-only batch is accepted (not a universal semantic check)",
+      "REPRO: changed displayed destination in error; resync and edit still use original wire"
+    ]
+  },
+  "dependencyPrePost": {
+    "entries": 5807,
+    "inventory": "542891e8b8ef8a3d20eada1807f209a456ce23a90abb2fdfd5eccda8492545b6",
+    "launchers": 63,
+    "workspaceLinks": 5
+  },
+  "dependencyUnchanged": true,
+  "failed": 0,
+  "files": 1,
+  "guardDenials": 0,
+  "node": "v24.16.0",
+  "passed": 10,
+  "prior": {
+    "B17.1-Web-candidate.zip": "b105562c8aff6575b5b746ef0fadb2cf48a15e687ec67b7a0bfd8f1cd58451ca",
+    "g32reg.py": "75fdb30ddac0e7ea7c2dc8fbd605d4f774c0fe985d1728eaee42ee7999d2b75f",
+    "web.json": "e7ef3a85aa45cc679251f80058ee040295fbbf8c5ba537dbb20355b6f3700a4b"
+  },
+  "python": "3.13.15",
+  "scriptSHA256": "c6d5f434440f8545673b7c15ee03c4259b9f0b7d88ddffdeb77945feaa037dce",
+  "skipped": 0,
+  "sourceUnchanged": true,
+  "syntheticB7": [
+    "0318c7e556460a09a33bcb64e0a7dbd2e1690d7eeae970e9541595adacede5df",
+    "0d46a55557f3605fe6e77c72816fc18d27b5c32d4deb6073276daa967a07ce12"
+  ],
+  "tests": {
+    "tests/p1712.test.ts": 10
+  },
+  "tools": {
+    "jsdom": "26.1.0",
+    "react": "18.3.1",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9",
+    "ws": "8.22.2"
+  }
+}

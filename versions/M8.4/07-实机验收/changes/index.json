@@ -1,0 +1,53 @@
+{
+  "backups": {
+    "B1712-CC-before.zip": "3b520bf0b7ed26d05d9b97e11c085690a93492fc484894df9d194f3b11a4e8d6",
+    "B1712-Web-before.zip": "b61c43660751a9b66b93ff647e0818536b3b836f6d506ca0b25083c961334129",
+    "B1712-before.zip": "232626f4f9fd9e796d26f38289994718e1b2caf571b9c3ee5918b8282f0b5834"
+  },
+  "changed": {
+    "CC/sigils/distributionInventory.lua": [
+      "aae0e1b3f53c371bf87d2858f106fe5dfd1598fa9c7c5beefbd13ff87785f38c",
+      "09ca75946a457117fe4ababc107f88433c01e10a7105a79ec7c5c3934a1840df"
+    ],
+    "CC/sigils/filter.lua": [
+      "885736eacbfe38ce6f50e31e5e8ecd56ddb7b69c460e628e8efb69686af71731",
+      "c891f79bbdcf905fcc6c05b80cae4f52898b7afbed8b4251b08af2585ab37ee6"
+    ],
+    "Web/SIGILS-Web/apps/web/src/App.tsx": [
+      "06b880c1cb5de9944777e8dcfd76595e49a86766050514717cd34997c9ac1eba",
+      "0d1ceae1d2351aafff9fea01ff933a29130f168f2a43e0ba57a89c45ecaaec62"
+    ],
+    "Web/SIGILS-Web/apps/web/src/ItemMonitor.test.tsx": [
+      "2b85825340be8e2e2668d0163b01ff0eab6fbfe916530523e985fc3cc113bc46",
+      "52f283f40342719e8076d7da3ee1845d95796e2a25300c9a71266af10540ac19"
+    ],
+    "Web/SIGILS-Web/apps/web/src/LabPanel.tsx": [
+      "e1dbc65ea5f74c04218e917beda4e2bc6fc87d57244c78cbc113bdad77469bd5",
+      "1df1afb795e80af966b4f547fb87c2122c28696196d78fada37367ad3072c9bd"
+    ],
+    "Web/SIGILS-Web/apps/web/src/confirmation.ts": [
+      "2d60ca55531b611923a27a6392c6fc4b50cb49b540a130d3d01876806552cf56",
+      "41b1a7f06ee35da1ad416a56b5c24a3f82e6f1ae89635f0fafe2aa1444fa54de"
+    ],
+    "Web/SIGILS-Web/apps/web/src/websocket/useSigilsConnection.ts": [
+      "9486584ec77df77eceb6447b9408e3e6ca4a79f55263dc27ac019b0c8cdb6c2e",
+      "eade88cfb6d25d6a20dc1fe7872c590ad6d3173dafe026c35552050ffda2f761"
+    ],
+    "Web/SIGILS-Web/tests/b1712-target.test.ts": [
+      null,
+      "2389db4e1f4a070513fb3c8fe98227c6ffd3b2d93912e7f6ccbc63d3ddc84a93"
+    ],
+    "tools/b1711.py": [
+      "5cf9cdb2a02f9befcf1038dcf0948a0eae27ae3478f1c571a7aba5388cc682f6",
+      "8ef1c3b4d73e1575853fd5f2ecc252070ef05be8e82ee7374b7f0d9401af8dd5"
+    ],
+    "tools/b1711_cold.py": [
+      "52c8ac7ddfbb9bdb99c97cfb0bb18b7c6fad332971a16cf79235bddd8c42b74f",
+      "df94564eccadd1ae768735aacef9b8bf8e746d4eecd13adfc77ce3c03d67b0c8"
+    ],
+    "tools/b1711_confirm.py": [
+      "14177a13feced4036b58a4086737aace5356475509b14c4fa2aad585989dfeda",
+      "d15569807fb40ac4ca75fcab5d7ae7275b2005895b8eae10a5b1e71ed00e4b0c"
+    ]
+  }
+}

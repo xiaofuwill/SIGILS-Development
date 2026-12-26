@@ -1,0 +1,77 @@
+{
+  "old": [
+    "quit",
+    [
+      "E",
+      "Q"
+    ],
+    [
+      "end-editor",
+      "quit"
+    ]
+  ],
+  "corrected": [
+    "done",
+    [
+      "E",
+      "Q",
+      "paste",
+      "Enter"
+    ],
+    [
+      "end-editor",
+      "quit",
+      "paste",
+      "boot",
+      "restarted"
+    ]
+  ],
+  "blocked": {
+    "init-wrong": "init",
+    "init-bad": "init",
+    "init-tmp": "init",
+    "init-cap": "init",
+    "init-detach": "init",
+    "init-drop": "init",
+    "init-halt": "init",
+    "init-busy": "init",
+    "edit-wrong": "edit",
+    "edit-bad": "edit",
+    "edit-tmp": "edit",
+    "edit-cap": "edit",
+    "edit-detach": "edit",
+    "edit-drop": "edit",
+    "edit-halt": "edit",
+    "edit-busy": "edit",
+    "quit-wrong": "quit",
+    "quit-bad": "quit",
+    "quit-tmp": "quit",
+    "quit-cap": "quit",
+    "quit-detach": "quit",
+    "quit-drop": "quit",
+    "quit-halt": "quit",
+    "quit-busy": "quit",
+    "paste-wrong": "paste",
+    "paste-bad": "paste",
+    "paste-tmp": "paste",
+    "paste-cap": "paste",
+    "paste-detach": "paste",
+    "paste-drop": "paste",
+    "paste-halt": "paste",
+    "paste-busy": "paste",
+    "boot-wrong": "boot",
+    "boot-bad": "boot",
+    "boot-tmp": "boot",
+    "boot-cap": "boot",
+    "boot-detach": "boot",
+    "boot-drop": "boot",
+    "boot-halt": "boot",
+    "prompt": "boot"
+  },
+  "files": {
+    "b1711.py": "8ef1c3b4d73e1575853fd5f2ecc252070ef05be8e82ee7374b7f0d9401af8dd5",
+    "b1711_confirm.py": "d15569807fb40ac4ca75fcab5d7ae7275b2005895b8eae10a5b1e71ed00e4b0c",
+    "b1711_cold.py": "df94564eccadd1ae768735aacef9b8bf8e746d4eecd13adfc77ce3c03d67b0c8"
+  },
+  "marker": "d8f0b9241c8b37adccbee49e3470f795eb5622735b1910e9c1f20f809a70f08d"
+}
