@@ -1,0 +1,41 @@
+/* The frame and slot grid keep the same measured dimensions at every zoom. */
+.m85 .machine-node:not(.is-missing,.is-drop-target) {border-color:#555b5d;background:linear-gradient(#242627b8,#1b1d1e70 48px,#1b1d1e33);box-shadow:inset 0 1px #fff1}
+.m85 .machine-node:not(.is-missing,.is-drop-target):hover {border-color:#8c9292}
+.m85 .react-flow__node:is(.selected,.is-located,.dragging) .machine-node:not(.is-drop-target) {border-color:var(--signal);box-shadow:inset 0 0 0 1px #ffdb5026,0 0 10px #ffdb5033}
+.m85 .machine-node .machine-title {letter-spacing:.01em}
+.m85 .machine-node .machine-meta {color:#c0c5c7;line-height:16px;font-variant-numeric:tabular-nums}
+.m85 .machine-node.is-missing .machine-meta {max-width:calc(100% - 66px)}
+.m85 .machine-node .machine-fold {top:5px;right:9px;line-height:18px;padding-inline:7px}
+.m85:is([data-tier=compact],[data-tier=full],[data-tier=summary]) .group-node:not(.is-stock) {box-shadow:inset 0 1px #ffffff18,inset 0 -2px #0006,0 2px 4px #0006}
+.m85 .group-slot {box-shadow:inset 1px 2px 2px #0006,inset -1px -1px #ffffff0b;background:linear-gradient(#0001,#ffffff04),var(--slot-bg)}
+.m85 .group-slot.slot-draggable:hover {border-color:var(--signal);box-shadow:inset 0 0 0 1px #ffec8b30}
+.m85 .region-node {background:color-mix(in srgb,var(--region-color) 6%,transparent)}
+.m85 .is-folded>.region-node {background:color-mix(in srgb,var(--region-color) 9%,#141718)}
+.m85 .region-titlebar {background:color-mix(in srgb,var(--region-color) 10%,#181a1b)}
+.m85 .region-titlebar::before {content:'';width:8px;height:8px;flex:none;background:var(--region-color);box-shadow:0 0 0 2px #151616}
+.m85 .react-flow__edge .pipe-tag .react-flow__edge-textbg {fill:#171b1ef7;stroke:#596065;rx:3px}
+.m85 .react-flow__edge.pipe-fluid .pipe-tag .react-flow__edge-textbg {stroke:#537249}
+.m85 [data-route-id]:is([data-state=waiting],[data-state=empty],[data-state=idle]) .react-flow__edge-path {opacity:.64;stroke-dasharray:5 5}
+.m85 .react-flow__edge.pipe-disabled:not(.pipe-missing) [data-route-id] .react-flow__edge-path {stroke:#72787c!important;opacity:.75}
+.m85 .react-flow__edge [data-route-id][data-state=blocked] .react-flow__edge-path {stroke:#ffad49!important;stroke-dasharray:9 3}
+.m85 .react-flow__edge [data-route-id][data-state=blocked] :is(.pipe-status,.status-light,.wire-arrow) {fill:#ffb457}
+.m85 .react-flow__edge [data-route-id][data-state=blocked] .react-flow__edge-textbg {stroke:#c88942}
+.m85 .react-flow__edge [data-route-id]:is([data-state=error],[data-state=missing]) .react-flow__edge-path {stroke:#ff6767!important;stroke-dasharray:6 4}
+.m85 .react-flow__edge [data-route-id]:is([data-state=error],[data-state=missing]) .react-flow__edge-textbg {stroke:#e36666}
+.m85 .react-flow__edge .pipe-alert {fill:#ff9e92;font:900 15px var(--mono)}
+.m85 .react-flow__edge.is-active-pipe .wire-casing {stroke:var(--signal);stroke-width:7;opacity:.84}
+.m85 .react-flow__edge.is-active-pipe [data-route-id] .react-flow__edge-path {animation:none;opacity:1;filter:none}
+.m85 .react-flow__edge.is-active-pipe [data-route-id] .pipe-tag .react-flow__edge-textbg {stroke:var(--signal);stroke-width:2.5;fill:#292715}
+.m85 .react-flow__edge .pipe-flow {opacity:.74}
+@keyframes sigils-receipt {from{opacity:.64}to{opacity:0}}
+.m85 [data-motion=light] .pipe-flow {animation:sigils-receipt .4s ease-out forwards}
+.m85:has(.drag-guides) .react-flow__node.dragging .machine-node:not(.is-drop-target) {outline:none;box-shadow:none;border-color:#868472}
+.m85:has(.wire-ghost,.port-preview,.drag-guides) .route-hint {display:none}
+.m85 .rule-top header .save-flash {color:#a7e499}
+@keyframes sigils-blocked {0%,100%{opacity:1}50%{opacity:.56}}
+@keyframes sigils-saved {from{background:#74bd603d;box-shadow:0 0 0 4px #74bd603d}to{background:transparent;box-shadow:0 0 0 4px transparent}}
+@media(prefers-reduced-motion:no-preference){
+  .m85 button:not(.pipe-end),.m85 .group-slot,.m85 .machine-node {transition:border-color .13s,background-color .13s,color .13s,box-shadow .13s}
+  .m85 .rule-top header .save-flash {animation:sigils-saved .85s ease-out}
+  .m85:not(.hide-animation) .react-flow__edge:not(.is-active-pipe) [data-state=blocked][data-motion=full] .react-flow__edge-path {animation:sigils-blocked 2.8s ease-in-out infinite}
+}

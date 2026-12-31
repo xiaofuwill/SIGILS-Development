@@ -1,6 +1,21 @@
 # 更新记录（CHANGELOG）
 
-本文件记录本仓库归档的版本。版本号沿用原工作区的里程碑命名（M7.x / M8.x；早期快照使用作者当时的 CC v3–v4.3、M0–M7-UTF8 等名称），不表示上游 fechan/SIGILS 的版本号。日期均为 2026 年，时区为 Asia/Shanghai。
+本文件记录本仓库归档的版本。版本号沿用原工作区的里程碑命名（M7.x 至 M10.x、Local；早期快照使用作者当时的 CC v3–v4.3、M0–M7-UTF8 等名称），不表示上游 fechan/SIGILS 的版本号。日期均为 2026 年，时区为 Asia/Shanghai。
+
+## [Local 1.2.1 R1](versions/Local-1.2.1/README.md) · 2026-12-31
+
+- 修正 Windows 网页首次连接的默认中继端口和版本标识。网页入口 `8388`，CC 与网页共用中继 `3286`。三个 CC 附件与原 1.2.1 相同。
+- 公开[五个附件](https://github.com/xiaofuwill/SIGILS-Development/releases/tag/v1.2.1-r1)、[摘要](versions/Local-1.2.1/SHA256SUMS.txt)、[网页差异](versions/Local-1.2.1/web-delta.mjs)和回归测试。R1 通过内嵌资源、中继、虚拟主控和 Chrome 复验，未做真实工厂运行测试。
+
+## Local 1.1 至 1.2.1 · 2026 年 12 月
+
+- 1.1 允许短暂读失败的设备重新上线后自动复查。未确认运输保持隔离。
+- 1.2.1 在网页加入复查、复核、取消和确认恢复。主控重新读取库存，不重发旧运输。槽位上限保持不变，超限仅拒绝本次编辑。1.2 保留作本地回退。
+
+## M8.5 至 M10.3 · 2026 年 12 月
+
+- [M8.5](versions/M8.5/README.md) 改进库存与分配监控。[M8.6](versions/M8.6/README.md) 提升大图操作速度，验证断线后的重新同步。[M8.7 R2](versions/M8.7-R2/README.md) 修正路线切换误锁，并在测试副本补测储罐与分配。
+- M9 和 M9.6 验证私有中继、监控与恢复。[M10.2](versions/M10.2/README.md) 提供手机只读预览。M10.3 验证私有站点部署和回退。详见[开发记录](docs/DEVELOPMENT.md)。
 
 ## [M8.4](versions/M8.4/README.md) — 2026-12-25
 

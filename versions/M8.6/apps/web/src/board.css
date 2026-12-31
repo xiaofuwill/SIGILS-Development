@@ -1,0 +1,57 @@
+.canvas-app .react-flow { background:#050505; }
+.board-surface { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.board-outline { stroke:#666; stroke-width:1.5; }
+
+.canvas-app .react-flow__minimap.board-map { width:148px; padding:6px; background:#1a1a1a; }
+.board-map svg { display:block; width:100%; aspect-ratio:1; touch-action:none; cursor:crosshair; }
+.board-map .map-window { cursor:grab; }
+.board-map div { display:flex; justify-content:space-between; font-size:11px; line-height:18px; padding-top:3px; color:#bcbcbc; }
+.board-map b { color:var(--signal); }
+.board-map div { flex-wrap:wrap; gap:0 3px; font-variant-numeric:tabular-nums; }
+.canvas-app .react-flow__controls-button { color:#ddd; }
+.canvas-app.pick-once .react-flow__pane, .canvas-app.pick-once .react-flow__node { cursor:crosshair; }
+.canvas-app .react-flow__controls-button[aria-pressed="true"] { color:#111; background:var(--signal); }
+.canvas-app .react-flow__controls-button:enabled:hover { color:#111; }
+@media(min-width:930px) {
+  .canvas-app .float-col { max-height:calc(var(--available) - 192px - var(--gap)); }
+}
+@media(max-width:929px) {
+  .canvas-app .react-flow__minimap.board-map { width:118px; }
+  .canvas-app .react-flow__controls-button { padding:5px; }
+}
+.machine-node .machine-fold { font: 11px/17px var(--mono); color:var(--signal); border:1px solid #747442; padding:0 6px; background:#29291a; position:absolute; right:8px; top:4px; }
+.machine-node .machine-fold:hover { color:#111; background:var(--signal); }
+.machine-node:has(.machine-fold) .machine-title { padding-right:67px; }
+.machine-node.is-missing:has(.machine-fold) .node-missing { top:25px; }
+
+.m85 .selection-marquee.pipe-marquee {border-color:#65d5d2;background:#4ababa21}
+.pipe-marquee span {position:absolute;top:3px;left:3px;white-space:nowrap;background:#142528;color:#91e5e1;border:1px solid #397a7d;font:12px/22px var(--mono);padding:0 7px}
+.m85 .board-map .map-extent {border:0;background:transparent;color:#ccc;font:inherit;cursor:pointer;padding:0 3px}
+.m85 .board-map .map-extent:hover {color:var(--signal);background:#30302a}
+.m85 .board-map .map-tooltip {position:absolute;bottom:calc(100% + 4px);right:0;background:#1c1c1c;border:1px solid #555;border-left:2px solid var(--signal);pointer-events:none;width:max-content;max-width:min(310px,80vw);overflow-wrap:anywhere;color:#eee;padding:6px 9px;font-size:12px}
+.m85 .board-map .map-window {pointer-events:none}
+.m85 .react-flow__controls:has(.viewpoint-menu) {z-index:24}
+.m85 .react-flow__controls .viewpoint-toggle[aria-expanded=true] {color:var(--signal);background:#383826}
+.m85 .react-flow__controls .viewpoint-menu {margin:0;left:calc(100% + 8px);bottom:0;width:min(334px,100vw - 74px);max-height:calc(100dvh - var(--foot) - 96px);overflow:auto;overscroll-behavior:contain;background:#1b1b1b;box-shadow:0 6px 18px #0007;border:1px solid #595959;border-top:2px solid var(--signal);padding:11px;color:#eee;font-size:13px;pointer-events:all}
+.m85 .viewpoint-menu :is(header,form,section),.m85 .viewpoint-jump {display:flex;align-items:center;gap:5px;justify-content:space-between}
+.m85 .viewpoint-menu header {margin-bottom:7px;color:var(--signal)}
+.m85 .viewpoint-menu>small {display:block;margin:8px 0 0}
+.m85 .viewpoint-menu small {color:#bdbdbd;flex:none;font-size:11px}
+.m85 .viewpoint-menu section {border-top:1px solid #393939;margin-top:8px;padding-top:7px}
+.m85 .viewpoint-menu :is(button,input) {font:inherit;padding:4px 6px;border:1px solid #515151;background:#292929;color:#eee;min-height:30px}
+.m85 .viewpoint-menu input,.m85 .viewpoint-jump {flex:1;min-width:0;background:#141414}
+.m85 .viewpoint-jump span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m85 .viewpoint-menu button:enabled:hover {color:var(--signal);border-color:var(--signal)}
+.m85 .viewpoint-menu button:disabled {opacity:.55}
+.m85 .viewpoint-menu button.remove {color:var(--danger)}
+@media(max-width:929px){
+  .canvas-app.m85[data-side=closed] .react-flow__minimap.board-map {display:block;bottom:calc(var(--foot) + 56px);width:108px}
+  .m85 .react-flow__controls .viewpoint-menu {left:0;bottom:calc(100% + 8px);width:min(340px,100vw - 20px);max-height:calc(100dvh - var(--foot) - 120px)}
+  .m85 .viewpoint-menu :is(button,input) {min-height:38px}
+  .m85 .viewpoint-menu input {font-size:16px}
+  .m85 .react-flow__controls {max-width:calc(100vw - 16px)}
+  .m85 .react-flow__controls .react-flow__controls-button {min-width:0;box-sizing:border-box}
+}
+@media(max-height:490px){.canvas-app.m85[data-side=closed] .react-flow__minimap.board-map {bottom:calc(var(--foot) + 8px)}}
+
+

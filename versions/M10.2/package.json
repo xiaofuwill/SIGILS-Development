@@ -1,0 +1,23 @@
+{
+  "name": "sigils-m10-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "demo": "node demo.mjs",
+    "preview": "node src/main.mjs preview",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "selfsigned": "5.5.0"
+  }
+}

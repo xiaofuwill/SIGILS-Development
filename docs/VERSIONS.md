@@ -1,6 +1,6 @@
 # 版本、修订与兼容性
 
-`versions/` 下的阶段文件夹、Git tag 与 GitHub Release 一一对应；`early/` 的早期开发快照只按目录归档，不单独打 tag 或发布 Release。版本号沿用原工作区的里程碑命名，不是上游 fechan/SIGILS 的版本号。日期均为 2026 年，Asia/Shanghai（部分早期快照只有 ZIP 条目时间，见 early/README.md）。
+M7.3 至 M8.4 与 Local 1.2.1 R1 各有独立的 Git tag 和 GitHub Release。M8.5、M8.6、M8.7 R2 和 M10.2 按目录收录。`early/` 的早期开发快照只按目录归档，不单独打 tag 或发布 Release。版本号沿用原工作区的里程碑命名，不是上游 fechan/SIGILS 的版本号。日期均为 2026 年，Asia/Shanghai（部分早期快照只有 ZIP 条目时间，见 early/README.md）。
 
 ## 版本总表
 
@@ -15,6 +15,11 @@
 | [M8.2](../versions/M8.2/README.md) | `sigils-M8.2` | `v8.2` | 2026-12-18 | 源码快照（无 R 修订） | 虚拟工厂试用（分配组/五策略）；仅源码，无 01-部署 | 未真机验收；未更新 214 |
 | [M8.3](../versions/M8.3/README.md) | `sigils-M8.3` | `v8.3` | 2026-12-18～19 | 源码快照（无 R 修订） | 隔离开发验收（单管规则/组矩阵/监控）；仅源码，无 01-部署 | 未真机验收；未更新 214 |
 | [M8.4](../versions/M8.4/README.md) | `sigils-M8.4` | [v8.4](https://github.com/xiaofuwill/SIGILS-Development/releases/tag/v8.4) | 2026-12-19～25 | B17.13 | 本地物流开发版，离线冻结 | ATLAS 实机仅覆盖修订前组合，未替换 214 |
+| [M8.5](../versions/M8.5/README.md) | `SIGILS-M8.5` | 目录快照 | 2026-12-26 | 界面预览 | 编辑器与测试 | 模拟工厂 |
+| [M8.6](../versions/M8.6/README.md) | `SIGILS-M8.6` | 目录快照 | 2026-12-26 | 本机联调 | 编辑器、中继与测试 | 大图与断线回归 |
+| [M8.7 R2](../versions/M8.7-R2/README.md) | `SIGILS-M8.7` | 目录快照 | 2026-12-26 | R2 | 运输主控 | 临时载入测试副本 |
+| [M10.2](../versions/M10.2/README.md) | `SIGILS-M10` | 目录快照 | 2026 年 12 月 | 只读预览 | 源码、测试及 HTML | 手机视口模拟 |
+| [Local 1.2.1](../versions/Local-1.2.1/README.md) | Windows 本地版 | [v1.2.1-r1](https://github.com/xiaofuwill/SIGILS-Development/releases/tag/v1.2.1-r1) | 2026-12-31 | R1 | Windows 与 CC 附件 | 离线复验与 Chrome 模拟主控 |
 
 ## 早期开发快照（early/）
 
@@ -64,6 +69,18 @@ M7.x 与 M8.0 的 GitHub Release 附件使用各版本最新修订的 deploy 与
 详细说明见各版本 README 及原始验收文档。
 
 ## 兼容性与升级
+
+### 本地版和历史联调环境
+
+| 组合 | 网页 | 中继 | 配套要求 |
+|---|---|---|---|
+| Local 1.2.1 R1 | `127.0.0.1:8388` | `127.0.0.1:3286` | 用 1.2.1 主控和 L1 记录。同版升级 R1 只需换 Web |
+| M8.6 与 M8.7 R2 | 本机 Vite 构建 | 网页和主控默认 3285 | 中继启动前设置 `PORT=3285`。未指定时服务端使用 3080 |
+| M10.2 只读预览 | `localhost:8390` | 本机适配器使用 3285 | 连接时需占用唯一编辑器名额。离线 HTML 无此要求 |
+
+M9、M9.6 和 M10.3 的私有部署仅保留[方案与验收摘要](DEVELOPMENT.md)。不同阶段的会话、工厂、运输标记不可随意交叉使用。安装和更新请按[本地版说明](../versions/Local-1.2.1/README.md)执行。
+
+### 历史版本
 
 - **同版配套**：Web、中继与 CC 程序必须使用同一版本；不要交叉混用。M7.4 相对 M7.3-Lab 更换了 Web 与 CC，需成套升级。
 - **早期快照**：`early/` 属于 M7 之前的历史迭代，不能与 M7.x/M8.x 或当前程序混用；M5–M6 交付的 Web、relay 与 CC 包也需同版。早期 0.2 测试部署默认连接 `ws://10.41.125.187:3000`，浏览器默认 5173；早期资料没有阶段 MANIFEST 与真机验收。M0–M4 包本身未经完整构建，后续 M4.1 才修复基线。

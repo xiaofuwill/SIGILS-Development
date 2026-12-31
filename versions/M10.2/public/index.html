@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1119"><title>SIGILS · 工厂监控</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="bar"><div class="brand"><img src="/mark.svg" width="34" height="34" alt="">SIGILS<span>工厂监控</span></div><span class="tag" id="state">只读</span><button id="account" class="quiet" hidden>设备</button></div></header>
+<main>
+<section id="gate" class="gate">
+  <div class="cover"><div class="kicker">SIGILS &nbsp; / &nbsp; FACTORY</div><h1>工厂运行概况</h1><p>随时查看机器、库存与物流状态</p>
+  <svg class="scene" viewBox="0 0 440 218" role="img" aria-label="用管道连接的储罐、仓库和运输节点示意图">
+    <defs>
+      <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 28 0l28 14-28 14Z" stroke="#274451" stroke-width=".8" fill="none"/></pattern>
+      <g id="crate" stroke="#62dbbb" stroke-width="1.5" stroke-linejoin="round"><path d="m0 0 30-15 30 15v37L30 52 0 37Z" fill="#133734"/><path d="m0 0 30-15 30 15-30 15Z" fill="#215650"/><path d="M30 15v37M0 8l30 15 30-15M0 29l30 15 30-15" fill="none"/><path d="M10 14v10m8-6v10m28-9 8-4" stroke-width="3"/></g>
+      <g id="tank" stroke="#80b8ff" stroke-width="1.5"><path d="M0 0v49a32 14 0 0 0 64 0V0" fill="#182f4a"/><ellipse cx="32" cy="0" rx="32" ry="14" fill="#28496a"/><ellipse cx="32" cy="0" rx="13" ry="5" fill="#14283a"/><path d="M0 13a32 14 0 0 0 64 0M0 39a32 14 0 0 0 64 0M12 21v29" fill="none"/><path d="M40 34v12" stroke-width="5"/></g>
+    </defs>
+    <path d="M0 140 236 22l204 102-190 95H148Z" fill="url(#grid)"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m97 127 113 56 113-56M170 164l91-46-39-20m-10 85 65-32" stroke="#284951" stroke-width="12"/><path d="m97 127 113 56 113-56M170 164l91-46-39-20" stroke="#6ae6c3" stroke-width="2.4" stroke-dasharray="5 6"/></g>
+    <use href="#tank" x="57" y="71"/><use href="#crate" x="170" y="49"/><use href="#crate" x="134" y="68"/><use href="#crate" x="206" y="68"/><use href="#crate" x="170" y="86"/><use href="#crate" x="170" y="47"/><use href="#tank" x="294" y="72"/>
+    <g fill="#ffb563" stroke="#172722" stroke-width="3"><circle cx="170" cy="164" r="6"/><circle cx="256" cy="160" r="6"/><circle cx="89" cy="46" r="5"/></g>
+  </svg></div>
+  <div class="card auth">
+    <section id="sign" hidden><h2>登录 SIGILS</h2><p>使用已绑定的通行密钥验证身份。</p><button id="login" class="primary fill">使用通行密钥登录</button><button id="bind" class="quiet fill">首次使用 · 绑定设备</button></section>
+    <form id="enroll" hidden><h2>绑定设备</h2><p>邀请仅可使用一次，10 分钟内有效。</p><label>设备名称<input id="label" maxlength="32" required placeholder="例如，我的手机" autocomplete="off"></label><label>邀请凭据<input id="invite" type="password" required maxlength="43" autocomplete="off" placeholder="粘贴设备邀请"></label><button class="primary fill">创建通行密钥</button><button id="back" type="button" class="quiet fill">返回登录</button></form>
+    <form id="pair" hidden><h2>连接工厂</h2><p>在游戏主控按 E，输入屏幕上的四位字母。请先断开同一会话的桌面编辑器。只读查看约 10 分钟后需重新配对。</p><label>游戏配对码<input id="code" type="password" autocapitalize="characters" autocomplete="off" spellcheck="false" required maxlength="4" pattern="[a-zA-Z]{4}" placeholder="••••"></label><button class="primary fill">只读连接</button><small>此端不会保存或修改游戏配置。</small></form>
+    <div id="working"><h2>正在连接</h2><p id="step" role="status">正在核对设备状态…</p><button id="cancel" hidden class="quiet">取消连接</button></div>
+    <p id="error" role="alert" hidden></p>
+  </div>
+</section>
+<section id="monitor" hidden>
+  <div class="heading"><div><div class="kicker">FACTORY &nbsp; / &nbsp; LIVE</div><h1>工厂概览</h1></div><button class="quiet" id="leave">断开连接</button></div>
+  <div class="strip"><span id="health" role="status"></span><span id="clock"></span></div>
+  <div id="totals" class="totals"></div>
+  <section class="card board"><nav aria-label="工厂数据"><button data-tab="stocks">库存</button><button data-tab="fluids">流体</button><button data-tab="pipes">管道</button><button data-tab="machines">机器</button></nav>
+  <div class="filter"><input type="search" id="search" aria-label="搜索名称或编号" placeholder="搜索名称或编号"><span id="matches"></span></div>
+  <div id="list"></div><div id="pages"><button id="prev" class="quiet">上一页</button><span id="page"></span><button id="next" class="quiet">下一页</button></div></section>
+  <p class="fine" id="note"></p>
+</section>
+</main>
+<dialog id="settings"><div class="heading"><h2>设备与访问</h2><button id="done" class="quiet">完成</button></div><p id="self"></p><section id="owner" hidden><div id="devices"></div><button id="issue" class="fill">邀请只读设备</button><label id="gift" hidden>十分钟内有效，仅交给受邀人<input id="giftcode" type="password" readonly><button id="copy" class="quiet fill">复制邀请凭据</button></label></section><p id="failure" role="alert"></p><button id="logout" class="quiet fill">退出登录</button></dialog>
+</body></html>

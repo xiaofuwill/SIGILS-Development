@@ -1,0 +1,6 @@
+SIGILS Local   /   Windows 1.0
+SIGILS by Frederick Chan   https://fredchan.org/SIGILS/
+Local distribution adapted from the project V2 controller.
+Changes include device discovery, first-run configuration, recovery and local session settings.
+Keep this file with the client distribution.
+            

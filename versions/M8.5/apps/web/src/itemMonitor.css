@@ -1,0 +1,23 @@
+.item-monitor, .im-diagnostic, .im-checks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: 12px/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.item-monitor { gap: 8px; margin: 8px 0; }
+.im-row { padding: 8px; border: 1px solid var(--line); }
+.im-row > strong, .im-line strong { color: var(--signal); }
+.im-diagnostic { margin-top: 5px; }
+.im-line, .im-readings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; justify-content: space-between; }
+.im-note, .im-clock, .im-check span { font: 11px/1.5 var(--mono); color: var(--muted); }
+.im-clock strong { display: block; color: #ffbe8b; }
+.im-reason { padding: 1px 5px; border: 1px solid var(--line); color: var(--signal); }
+.im-reason[data-reason="moving"], .im-check[data-result="true"] span { color: #a6df92; }
+.im-reason:is([data-reason="error"], [data-reason="missing"], [data-reason="blocked"]), .im-check[data-result="false"] span { color: #ff9898; }
+.im-check, .im-readings { padding: 4px 6px; background: var(--bg); }
+.im-readings b { color: #9ed4e7; }
+.im-receipts { border-top: 1px dotted var(--line); padding-top: 4px; color: #d4d4d4; font-size: 11px; }

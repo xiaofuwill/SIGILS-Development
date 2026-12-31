@@ -17,6 +17,7 @@
 - 修改自 2026 年 8 月起（`early/CC-v3` 的 ZIP 条目时间为 2026-08-03 起），覆盖 2026-11 的早期开发快照（`early/`：CC v3–v4.3、Web 编辑器 M0–M7-UTF8、Baseline-B0、Handoff）与 2026-12 的 M7.3-Lab 至 M8.4 九个版本（M8.1、M8.2、M8.3 为仅源码快照），详见 [CHANGELOG.md](CHANGELOG.md)、[early/README.md](early/README.md) 与各版本目录。
 - M7.x 与 M8.0 的部署包与源码包一同归档；M8.1、M8.2 与 M8.3 仅归档源码快照，没有部署包，其 source ZIP 为归档时生成。对应的完整源码随本仓库提供（`02-源码/` 与 source ZIP）。`early/` 保留作者当时交付的原始源码、构建产物、部署包、交付文档与 ZIP；`early/originals/` 是桌面原件的逐字节副本。早期目录中的 `README.md`、归档清单与校验文件为本次归档新增，不是原始交付。
 - [M8.4](versions/M8.4/README.md) 保留 B17.13 原始完整冻结包和独立运行包。对应的 Lua、网页、中继、构建配置与测试见 [02-源码](versions/M8.4/02-源码/)。归档副本按原相对路径合并源码和 Web 测试，未改动输入文件内容。两份 B7 测试样例由包内脚本离线生成。
+- 2026-12-31 追加 M8.5、M8.6、M8.7 R2、M10.2 和 [Local 1.2.1 R1](versions/Local-1.2.1/README.md)。本地版沿用上述 Lua 控制器并修改了设备发现、连接、运输恢复与容量检查。网页基于 M8.6，见[可编辑差异](versions/Local-1.2.1/web-delta.mjs)和[开发记录](docs/DEVELOPMENT.md)。
 - 本项目新增与修改部分的版权归本仓库维护者（GitHub: xiaofuwill）及贡献者所有；上游部分版权归其原作者所有。两部分均按 GPL-3.0 授权。
 
 ## 3. 许可证与再分发
@@ -29,6 +30,7 @@
 
 - 各 `02-源码` 的开发依赖列在 `package-lock.json` 中，未随仓库复制 `node_modules`。M7.x 与 M8.0 的 `01-部署` 中包含必要的第三方运行时文件（例如 `runtime/node_modules/ws`，MIT 许可，其 LICENSE 文件随包保留），并在 `01-部署/licenses/` 下保留了对应的第三方许可文本；M8.1、M8.2 与 M8.3 没有 `01-部署`。`early/` 中的早期快照按其原始交付内容保存，不含开发依赖目录（`node_modules` 等），其中可能包含作者当时的构建产物、CC 部署包与第三方许可文件；早期资料不构成当前部署包。
 - M8.4 网页包含 React、React Flow 等组件，运行中继需另备 ws。依赖版本见 [package-lock.json](versions/M8.4/02-源码/SIGILS-Web/package-lock.json)，相应许可与署名见 [THIRD-PARTY-NOTICES.txt](versions/M8.4/THIRD-PARTY-NOTICES.txt)。
+- M8.5 和 M8.6 随附字体及各自的许可文件。Local 的中继和网页内嵌 ws、React 等组件，许可与署名见 [Web/NOTICE.txt](versions/Local-1.2.1/Web/NOTICE.txt)、[字体声明](versions/Local-1.2.1/Web/FONT-LICENSES.txt)及 [CC 署名](versions/Local-1.2.1/.sigils/CREDITS.txt)。M10.2 的依赖见[锁文件](versions/M10.2/package-lock.json)。
 - 部署包中依赖的 Minecraft、CC:Tweaked 及相关模组属于第三方项目，未包含在本仓库中。
 
 ## 5. 无关联声明

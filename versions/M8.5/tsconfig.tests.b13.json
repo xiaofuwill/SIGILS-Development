@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.tests.json",
+  "compilerOptions": { "strict": true },
+  "include": ["apps/web/src/vite-env.d.ts", "tests/b13-recipe.test.tsx", "tests/merge-verification-runtime.test.ts"],
+  "exclude": []
+}

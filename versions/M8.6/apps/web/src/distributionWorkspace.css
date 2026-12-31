@@ -1,0 +1,27 @@
+.canvas-app .dist-col {width:min(394px,calc(100vw - 24px));max-height:var(--available)}
+.dist-sticky {position:sticky;top:0;z-index:2;background:var(--panel);padding-top:4px}
+.dist-inspector {border-top:2px solid var(--signal);box-shadow:0 8px 32px #0006}
+.dist-head,.dist-batch,.dist-tabs,.dist-lab {display:flex;align-items:center;gap:6px}
+.dist-head strong {font-size:14px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dist-head span {font-size:11px;color:var(--muted)}
+.dist-head .secondary-button {padding:1px 8px;font-size:16px}
+.dist-batch>button,.dist-tabs>button,.dist-lab>button {flex:1}
+.dist-tabs {border-bottom:1px solid var(--line);margin:10px 0}
+.dist-tabs button {padding:7px;color:var(--muted);background:transparent;border:0;border-bottom:2px solid transparent}
+.dist-tabs [aria-pressed=true] {color:var(--signal);background:#25251d;border-color:var(--signal)}
+.dist-actions .link-row {margin:0;color:#94dfe5}
+.dist-actions .wide-button {margin:0}
+.dist-batch,.dist-issues {margin-top:8px}
+.dist-issues {color:#ffbe8b;max-height:25vh;overflow:auto}
+.dist-issues button {margin:4px 4px 0 0;max-width:100%;overflow-wrap:anywhere}
+.dist-lab:empty {display:none}
+.dist-badge {cursor:pointer;pointer-events:all}
+.dist-badge rect {fill:#20363c}
+.dist-badge text {fill:#a6eaf6;pointer-events:none;font:700 12px var(--mono)}
+.dist-badge:is(:hover,:focus-visible) rect {fill:#565637;stroke:var(--signal)}
+.dist-badge:is([data-state=disabled],[data-state=paused]) rect {fill:#383838}
+.dist-badge:is([data-state=disabled],[data-state=paused]) text {fill:#ccc}
+.dist-badge:is([data-state=missing],[data-state=error]) rect {fill:#6c3333}
+.dist-badge:is([data-state=missing],[data-state=error]) text {fill:#ffd6d6}
+@media (max-width:900px){.canvas-app:has(.dist-col) .float-panel.left {display:none}}
+@media (max-width:600px){.canvas-app:has(.dist-col) .react-flow__panel.float-panel.right {margin-top:var(--top)}}

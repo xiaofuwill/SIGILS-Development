@@ -1,0 +1,10 @@
+# Example only. Edit the EXISTING computercraft-server.toml, do not replace it.
+# In the existing [http] table set both enabled = true and websocket_enabled = true.
+# Place the following block before the first [[http.rules]] block, above the $private deny.
+# For LAN, change only the host to the Windows relay IPv4 address.
+[[http.rules]]
+    host = "127.0.0.1"
+    port = 3286
+    action = "allow"
+    max_websocket_message = 131072
+                                                               	  	 

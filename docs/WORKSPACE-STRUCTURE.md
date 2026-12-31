@@ -4,9 +4,21 @@
 
 - 初次归档于 2026-12-18，M8.2 与 M8.3 追加于 12 月 19 日，M8.4 追加于 12 月 26 日（Asia/Shanghai）。原阶段目录、ZIP 与验收记录只读保留。
 - 发布工作在独立 Git 克隆内完成。只提交选定的项目交付文件、校验清单和阅读说明，构建缓存、临时目录及原工作区其他项目留在本地。
-- 进入[版本目录](../versions/README.md)可查看 M7.3-Lab 至 M8.4 共九个阶段。M8.1 至 M8.3 为源码快照，M8.4 以 B17.13 最终冻结包为准。
+- 进入[版本目录](../versions/README.md)可查看 M7.3-Lab 至 M8.4 的九个历史阶段，以及 12 月 31 日追加的五个目录。M8.1 至 M8.3 为源码快照，M8.4 以 B17.13 最终冻结包为准。
 - [早期快照](../early/README.md)包含 CC v3–v4.3、Web 编辑器 M0–M7-UTF8、Baseline-B0 和 Handoff。
 - 早期归档保留两个历史资料目录的 172 个原始文件，逐字节复制到 [early/originals/](../early/originals/)，解压副本与新增导读单独存放。
+
+## 2026-12-31 追加内容
+
+| 项目 | 可复用内容 | 归档处理 |
+|---|---|---|
+| [M8.5](../versions/M8.5/README.md) 和 [M8.6](../versions/M8.6/README.md) | `apps`、`packages`、测试、配置、锁文件与字体 | 不收录 `dist`、安装依赖和现场拓扑 |
+| [M8.7 R2](../versions/M8.7-R2/README.md) | CC 运输主控的 58 个原文件 | 保留隐藏目录，实测与首版长时观测分开 |
+| M9、M9.6、M10.3 | [开发与验收记录](DEVELOPMENT.md) | 保留架构、试验范围与已知限制，省略私有部署和运维现场 |
+| [M10.2](../versions/M10.2/README.md) | 本机只读站点、离线体验、测试和依赖锁 | 私有站点改为保留示例域名，不含账户数据 |
+| [Local 1.2.1 R1](../versions/Local-1.2.1/README.md) | 完整主控、安装器、Web、网页差异与测试 | 五个成品在 [Release](https://github.com/xiaofuwill/SIGILS-Development/releases/tag/v1.2.1-r1)，仓库保留[外部摘要](../versions/Local-1.2.1/SHA256SUMS.txt) |
+
+旧阶段按原始清单保留。新增目录按可复验范围整理，未上传私人存档、在线配置、地址清单、凭据或原始运行日志。
 
 ## 原工作区顶层结构
 

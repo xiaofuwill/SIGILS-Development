@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.tests.json",
+  "compilerOptions": { "strict": true },
+  "include": ["tests/**/*", "apps/server/src/**/*", "apps/server/test/**/*", "apps/web/src/**/*", "packages/*/src/**/*"],
+  "exclude": []
+}

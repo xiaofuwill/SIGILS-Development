@@ -1,0 +1,27 @@
+/* Local OFL fonts. Original license texts are distributed in public/licenses. */
+@font-face {
+  font-family: "Minecraft";
+  src: url("./fonts/Minecraft.otf") format("opentype");
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF;
+}
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("./fonts/fusion-pixel-12px-monospaced-zh_hans.otf.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Also cover dialogs mounted directly on the body. */
+:root:has(> body > #root > .m85:not(.hide-pixel)) {
+  --mono: "Minecraft", "Fusion Pixel", var(--system-mono);
+  font-synthesis: none;
+}
+
+/* Use native sizes for the brand and the small Chinese form captions. */
+.m85:not(.hide-pixel) .brand { font-size: 18px; }
+.m85:not(.hide-pixel) :is(.field-label, .muted, .notice, .error, .pipe-policy summary span,
+  .rule-top header span, .rule-source, .machine-fold, .pipe-status) { font-size: 12px; }
+.m85:not(.hide-pixel)[data-tier=full] .machine-title .device-name {
+  font-size: 14px;
+  letter-spacing: normal;
+}
